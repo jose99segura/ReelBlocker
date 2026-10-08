@@ -101,11 +101,11 @@ Each species is one more habit. 5 to collect.
 ---
 
 ### scarcity_founder (vertical TikTok — founder)
-**ES:** Precio de lanzamiento: 4,99 €. Sube a 6,99 € el 1 de marzo de 2027. Sin suscripción. Pago único.
+**ES:** Precio de lanzamiento: 5,99 €. Sube a 8,99 € el 1 de enero de 2027. Sin suscripción. Pago único.
 No es un truco de marketing — es la fecha en el código.
 #founder #preciodelandzamiento #basta #appdehabitos
 
-**EN:** Launch price: €4.99. Rises to €6.99 on March 1, 2027. No subscription. One-time payment.
+**EN:** Launch price: €5.99. Rises to €8.99 on January 1, 2027. No subscription. One-time payment.
 Not a marketing trick — it's the date in the code.
 #founder #launchprice #basta #habitapp #nodaylist
 

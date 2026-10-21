@@ -109,6 +109,10 @@ dependencies {
     // abra la app (ver StreakWorker). Desacopla la racha de los ON_RESUME.
     implementation 'androidx.work:work-runtime-ktx:2.9.1'
 
+    // QR encoder for the store link on share cards and the invite sheet.
+    // Core only (pure Java, no camera/scanner UI).
+    implementation 'com.google.zxing:core:3.5.3'
+
     // Confetti en la evolucion de la mascota (sistema de rachas).
     implementation 'nl.dionsegijn:konfetti-compose:2.0.4'
 

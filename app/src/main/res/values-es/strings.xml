@@ -142,6 +142,15 @@
     <string name="share_card_stat_streak_label">Récord de racha</string>
     <string name="share_card_streak_value">%1$d días</string>
     <string name="share_card_tagline">La app que te saca del vídeo corto</string>
+    <string name="share_card_scan">Escanea para descargarla</string>
+    <string name="settings_row_invite_title">Invita a un amigo</string>
+    <string name="settings_row_invite_subtitle">Comparte Basta! con un enlace o un código QR</string>
+    <string name="invite_sheet_title">Invita a un amigo</string>
+    <string name="invite_sheet_body">Que escanee este código con la cámara de su móvil, o envíale el enlace.</string>
+    <string name="invite_share_button">Compartir enlace</string>
+    <string name="invite_share_text">Uso Basta! para dejar de perderme en Reels y Shorts. Pruébala:</string>
+    <string name="invite_share_chooser">Invitar con…</string>
+    <string name="invite_qr_description">Código QR para descargar Basta! en Google Play</string>
     <string name="share_card_preparing">Preparando…</string>
     <string name="inventory_share_button">Compartir</string>
     <string name="inventory_detail_acquired">Graduada el %1$s</string>

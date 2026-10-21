@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Pause
+import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.School
@@ -119,6 +120,7 @@ fun SettingsScreen(
     val breakRemainingMs = remember(refreshKey) { Breaks.millisRemaining(ctx) }
     var showBreakDialog by remember { mutableStateOf(false) }
     var showWidgetInfo by remember { mutableStateOf(false) }
+    var showInvite by remember { mutableStateOf(false) }
 
     // El hero solo es accionable cuando hay un arreglo de un toque. Si lo que
     // falta es una app apagada, el usuario lo resuelve en la tarjeta de Apps
@@ -315,6 +317,14 @@ fun SettingsScreen(
             }
             SettingsCard {
                 SettingsRow(
+                    icon = Icons.Outlined.PersonAdd,
+                    title = stringResource(R.string.settings_row_invite_title),
+                    subtitle = stringResource(R.string.settings_row_invite_subtitle),
+                    onClick = { showInvite = true },
+                    accent = true
+                )
+                RowDivider()
+                SettingsRow(
                     icon = Icons.Outlined.Info,
                     title = stringResource(R.string.settings_row_version_title),
                     subtitle = stringResource(R.string.settings_row_version_subtitle, versionName)
@@ -510,6 +520,10 @@ fun SettingsScreen(
 
     if (showWidgetInfo) {
         WidgetInfoDialog(onDismiss = { showWidgetInfo = false })
+    }
+
+    if (showInvite) {
+        InviteSheet(onDismiss = { showInvite = false })
     }
 }
 

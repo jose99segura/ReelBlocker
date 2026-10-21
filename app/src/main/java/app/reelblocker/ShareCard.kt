@@ -89,7 +89,7 @@ fun buildGraduationShareBitmap(
         formatTimeSaved(secondsSaved), ctx.getString(R.string.share_card_stat_time_label),
         ctx.getString(R.string.share_card_streak_value, streakRecord), ctx.getString(R.string.share_card_stat_streak_label)
     )
-    drawBrandFooter(ctx, canvas)
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_GRADUATION)
     return bmp
 }
 
@@ -118,7 +118,7 @@ fun buildStatsShareBitmap(
         lifetimeBlocks.toString(), ctx.getString(R.string.share_stats_blocks_label),
         ctx.getString(R.string.share_card_streak_value, streakRecord), ctx.getString(R.string.share_card_stat_streak_label)
     )
-    drawBrandFooter(ctx, canvas)
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_STATS)
     return bmp
 }
 
@@ -138,7 +138,7 @@ private fun drawCardBase(
     eyebrowText: String
 ) {
     val accentInt = accent.toArgb()
-    val glowCy = 700f
+    val glowCy = 630f
 
     canvas.drawRect(
         0f, 0f, CARD_W.toFloat(), CARD_H.toFloat(),
@@ -186,7 +186,7 @@ private fun drawCardBase(
     mascot.recycle()
 
     canvas.drawText(
-        ctx.getString(species.displayNameRes), CARD_CX, 1110f,
+        ctx.getString(species.displayNameRes), CARD_CX, 1040f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = accentInt; textAlign = Paint.Align.CENTER; textSize = 46f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); letterSpacing = 0.04f
@@ -197,14 +197,14 @@ private fun drawCardBase(
 /** Titular grande (blanco) + subtítulo (gris). */
 private fun drawHeadlineCaption(canvas: Canvas, headline: String, caption: String) {
     canvas.drawText(
-        headline, CARD_CX, 1270f,
+        headline, CARD_CX, 1185f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = whiteAlpha(255); textAlign = Paint.Align.CENTER; textSize = 132f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
     )
     canvas.drawText(
-        caption, CARD_CX, 1338f,
+        caption, CARD_CX, 1250f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = GRAY_LIGHT; textAlign = Paint.Align.CENTER; textSize = 46f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
@@ -219,8 +219,8 @@ private fun drawTwoChips(
     leftValue: String, leftLabel: String,
     rightValue: String, rightLabel: String
 ) {
-    val chipTop = 1430f
-    val chipBottom = 1655f
+    val chipTop = 1318f
+    val chipBottom = 1543f
     val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = whiteAlpha(16) }
     val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeWidth = 2f; color = accent.copy(alpha = 0.45f).toArgb()
@@ -247,39 +247,75 @@ private fun drawTwoChips(
     canvas.drawText(rightLabel, rightChip.centerX(), labelBaseline, labelPaint)
 }
 
-/** Lema + tagline + CTA "Disponible en Google Play" con el logo. */
-private fun drawBrandFooter(ctx: Context, canvas: Canvas) {
+/** Lema + tagline + fila con QR al store y CTA "Disponible en Google Play". */
+private fun drawBrandFooter(ctx: Context, canvas: Canvas, campaign: String) {
     canvas.drawText(
-        ctx.getString(R.string.share_card_motto), CARD_CX, 1715f,
+        ctx.getString(R.string.share_card_motto), CARD_CX, 1610f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = whiteAlpha(245); textAlign = Paint.Align.CENTER; textSize = 52f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
     )
     canvas.drawText(
-        ctx.getString(R.string.share_card_tagline), CARD_CX, 1772f,
+        ctx.getString(R.string.share_card_tagline), CARD_CX, 1662f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = GRAY_MUTED; textAlign = Paint.Align.CENTER; textSize = 34f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
         }
     )
+    drawStoreQrRow(ctx, canvas, Invite.storeLink(campaign))
+}
+
+/**
+ * Bottom row: QR of the store link on a white plate, then logo + "Get it on
+ * Google Play" over a "scan to download" hint. Centred as one group so every
+ * locale's CTA length fits.
+ */
+private fun drawStoreQrRow(ctx: Context, canvas: Canvas, link: String) {
+    val plate = 200f
+    val plateTop = 1696f
+    val quiet = 14f
+    val gap = 36f
+    val rowCy = plateTop + plate / 2f
+
     val ctaText = ctx.getString(R.string.share_card_get_on_play)
+    val scanText = ctx.getString(R.string.share_card_scan)
     val ctaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = whiteAlpha(230); textAlign = Paint.Align.LEFT; textSize = 36f
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); letterSpacing = 0.02f
     }
-    val iconSize = 62
-    val icon = appIconRounded(ctx, iconSize, 16f)
-    val gap = 18f
-    val iconAdvance = if (icon != null) iconSize + gap else 0f
-    val startX = CARD_CX - (iconAdvance + ctaPaint.measureText(ctaText)) / 2f
-    val ctaCenterY = 1858f
+    val scanPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = GRAY_MUTED; textAlign = Paint.Align.LEFT; textSize = 30f
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+    }
+    val iconSize = 54
+    val icon = appIconRounded(ctx, iconSize, 14f)
+    val iconAdvance = if (icon != null) iconSize + 14f else 0f
+    val textW = maxOf(iconAdvance + ctaPaint.measureText(ctaText), scanPaint.measureText(scanText))
+    val startX = CARD_CX - (plate + gap + textW) / 2f
+
+    canvas.drawRoundRect(
+        RectF(startX, plateTop, startX + plate, plateTop + plate), 24f, 24f,
+        Paint(Paint.ANTI_ALIAS_FLAG).apply { color = whiteAlpha(255) }
+    )
+    val qr = Invite.qrBitmap(link)
+    // No filtering: modules must stay hard-edged when scaled up.
+    canvas.drawBitmap(
+        qr, null,
+        RectF(startX + quiet, plateTop + quiet, startX + plate - quiet, plateTop + plate - quiet),
+        Paint().apply { isFilterBitmap = false }
+    )
+    qr.recycle()
+
+    val textX = startX + plate + gap
+    val ctaCenterY = rowCy - 26f
     if (icon != null) {
-        canvas.drawBitmap(icon, startX, ctaCenterY - iconSize / 2f, null)
+        canvas.drawBitmap(icon, textX, ctaCenterY - iconSize / 2f, null)
         icon.recycle()
     }
     val fm = ctaPaint.fontMetrics
-    canvas.drawText(ctaText, startX + iconAdvance, ctaCenterY - (fm.ascent + fm.descent) / 2f, ctaPaint)
+    canvas.drawText(ctaText, textX + iconAdvance, ctaCenterY - (fm.ascent + fm.descent) / 2f, ctaPaint)
+    canvas.drawText(scanText, textX, rowCy + 52f, scanPaint)
 }
 
 /** Segundos → "Xh Ym" / "Ym" / "—". Misma lógica que formatRecoveredFull (StatsScreen). */
@@ -337,7 +373,7 @@ suspend fun shareGraduationImage(
         R.string.graduation_share_text,
         daysReached,
         ctx.getString(species.displayNameRes)
-    )
+    ) + "\n" + Invite.storeLink(Invite.CAMPAIGN_GRADUATION)
     val chooser = ctx.getString(R.string.graduation_share_chooser)
     try {
         val uri = withContext(Dispatchers.Default) {
@@ -370,7 +406,8 @@ suspend fun shareStatsImage(
     streakRecord: Int
 ) {
     val hours = (lifetimeBlocks * Stats.SECONDS_PER_BLOCK) / 3600
-    val caption = ctx.getString(R.string.share_stats_caption, lifetimeBlocks, hours)
+    val caption = ctx.getString(R.string.share_stats_caption, lifetimeBlocks, hours) +
+        "\n" + Invite.storeLink(Invite.CAMPAIGN_STATS)
     val chooser = ctx.getString(R.string.share_stats_chooser)
     try {
         val uri = withContext(Dispatchers.Default) {

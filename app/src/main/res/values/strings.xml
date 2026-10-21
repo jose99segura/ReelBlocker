@@ -135,6 +135,15 @@
     <string name="share_card_stat_streak_label">Streak record</string>
     <string name="share_card_streak_value">%1$d days</string>
     <string name="share_card_tagline">The app that pulls you out of short video</string>
+    <string name="share_card_scan">Scan to download</string>
+    <string name="settings_row_invite_title">Invite a friend</string>
+    <string name="settings_row_invite_subtitle">Share Basta! with a link or a QR code</string>
+    <string name="invite_sheet_title">Invite a friend</string>
+    <string name="invite_sheet_body">Let them scan this code with their phone camera, or send them the link.</string>
+    <string name="invite_share_button">Share link</string>
+    <string name="invite_share_text">I use Basta! to stop getting lost in Reels and Shorts. Try it:</string>
+    <string name="invite_share_chooser">Invite with…</string>
+    <string name="invite_qr_description">QR code to download Basta! from Google Play</string>
     <string name="share_card_preparing">Preparing…</string>
     <string name="inventory_share_button">Share</string>
     <string name="inventory_detail_acquired">Graduated %1$s</string>

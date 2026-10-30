@@ -560,13 +560,13 @@ Máx. 500 caracteres por idioma.
 </es-ES>
 <es-419>
 • Invita a un amigo: comparte Basta! con un código QR o un enlace por WhatsApp, correo o donde quieras.
-• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye con vosotros.
+• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye contigo.
 • En el Bestiario: nuevas especies llegan en 2027.
 • Mejoras y correcciones.
 </es-419>
 <es-US>
 • Invita a un amigo: comparte Basta! con un código QR o un enlace por WhatsApp, correo o donde quieras.
-• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye con vosotros.
+• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye contigo.
 • En el Bestiario: nuevas especies llegan en 2027.
 • Mejoras y correcciones.
 </es-US>
@@ -613,8 +613,8 @@ Máx. 500 caracteres por idioma.
 • Melhorias e correções.
 </pt-BR>
 <pt-PT>
-• Convide um amigo: compartilhe o Basta! com um QR code ou um link pelo WhatsApp, e-mail ou onde quiser.
-• Novo «Ideias e problemas» nas Configurações: conte o que falta ou o que não funciona. O Basta! é feito com você.
+• Convide um amigo: partilhe o Basta! com um código QR ou uma ligação pelo WhatsApp, e-mail ou onde quiser.
+• Novo «Ideias e problemas» nas Definições: diga-nos o que falta ou o que não funciona. O Basta! é feito consigo.
 • No Bestiário: novas espécies chegam em 2027.
 • Melhorias e correções.
 </pt-PT>

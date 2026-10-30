@@ -44,6 +44,7 @@ import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Stars
 import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Button
@@ -121,6 +122,7 @@ fun SettingsScreen(
     var showBreakDialog by remember { mutableStateOf(false) }
     var showWidgetInfo by remember { mutableStateOf(false) }
     var showInvite by remember { mutableStateOf(false) }
+    var showFeedback by remember { mutableStateOf(false) }
 
     // El hero solo es accionable cuando hay un arreglo de un toque. Si lo que
     // falta es una app apagada, el usuario lo resuelve en la tarjeta de Apps
@@ -325,6 +327,13 @@ fun SettingsScreen(
                 )
                 RowDivider()
                 SettingsRow(
+                    icon = Icons.Outlined.Feedback,
+                    title = stringResource(R.string.settings_row_feedback_title),
+                    subtitle = stringResource(R.string.settings_row_feedback_subtitle),
+                    onClick = { showFeedback = true }
+                )
+                RowDivider()
+                SettingsRow(
                     icon = Icons.Outlined.Info,
                     title = stringResource(R.string.settings_row_version_title),
                     subtitle = stringResource(R.string.settings_row_version_subtitle, versionName)
@@ -524,6 +533,10 @@ fun SettingsScreen(
 
     if (showInvite) {
         InviteSheet(onDismiss = { showInvite = false })
+    }
+
+    if (showFeedback) {
+        FeedbackSheet(onDismiss = { showFeedback = false })
     }
 }
 

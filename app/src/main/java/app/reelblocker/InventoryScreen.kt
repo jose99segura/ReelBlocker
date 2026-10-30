@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -148,6 +149,21 @@ fun InventoryScreen(
                     detail = it
                 }
             )
+
+            // Teaser for the next species drop. New species are Pro (see the
+            // Free/Pro split rule), so Free users get a way into the paywall.
+            SettingsCard {
+                SettingsRow(
+                    icon = Icons.Outlined.AutoAwesome,
+                    title = stringResource(R.string.inventory_coming_title),
+                    subtitle = stringResource(
+                        if (isPro) R.string.inventory_coming_subtitle_pro
+                        else R.string.inventory_coming_subtitle_free
+                    ),
+                    onClick = if (isPro) null else onOpenPaywall,
+                    accent = true
+                )
+            }
 
             Spacer(Modifier.height(24.dp))
         }

@@ -56,7 +56,10 @@ object Feedback {
             Kind.IDEA -> ctx.getString(R.string.feedback_body_idea)
             Kind.PROBLEM -> ctx.getString(R.string.feedback_body_problem) + "\n\n\n\n---\n" + diagnostics(ctx)
         }
-        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+        // Subject and body go both in the mailto URI and as extras: Gmail reads
+        // the extras, some other mail apps only read the URI.
+        val uri = Uri.parse("mailto:$EMAIL?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}")
+        val intent = Intent(Intent.ACTION_SENDTO, uri).apply {
             putExtra(Intent.EXTRA_EMAIL, arrayOf(EMAIL))
             putExtra(Intent.EXTRA_SUBJECT, subject)
             putExtra(Intent.EXTRA_TEXT, body)

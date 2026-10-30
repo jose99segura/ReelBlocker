@@ -261,6 +261,9 @@
     <string name="inventory_slot_locked_name">—</string>
     <string name="inventory_slot_locked_caption">Noch zu entdecken</string>
     <string name="inventory_slot_pro_caption">Mit Pro freischalten</string>
+    <string name="inventory_coming_title">Neue Arten kommen 2027</string>
+    <string name="inventory_coming_subtitle_pro">Schon in deinem Pro enthalten, ohne Aufpreis</string>
+    <string name="inventory_coming_subtitle_free">Alle neuen Arten sind in Pro enthalten. Tippe, um Pro zu sehen</string>
     <string name="cd_inventory_slot_locked_pro">%1$s gesperrt. Tippe, um es mit Pro freizuschalten.</string>
     <string name="cd_inventory_slot_locked_pro_generic">Gesperrtes Maskottchen. Tippe, um es mit Pro freizuschalten.</string>
 

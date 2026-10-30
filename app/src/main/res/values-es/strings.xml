@@ -269,6 +269,9 @@
     <string name="inventory_slot_locked_name">—</string>
     <string name="inventory_slot_locked_caption">Por descubrir</string>
     <string name="inventory_slot_pro_caption">Desbloquear con Pro</string>
+    <string name="inventory_coming_title">Nuevas especies llegan en 2027</string>
+    <string name="inventory_coming_subtitle_pro">Ya incluidas en tu Pro, sin coste extra</string>
+    <string name="inventory_coming_subtitle_free">Todas las especies nuevas se incluyen en Pro. Toca para ver Pro</string>
     <string name="cd_inventory_slot_locked_pro">%1$s bloqueada. Toca para desbloquear con Pro.</string>
     <string name="cd_inventory_slot_locked_pro_generic">Mascota bloqueada. Toca para desbloquear con Pro.</string>
 

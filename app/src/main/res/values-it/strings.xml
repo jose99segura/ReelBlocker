@@ -264,6 +264,9 @@
     <string name="inventory_slot_locked_name">—</string>
     <string name="inventory_slot_locked_caption">Da scoprire</string>
     <string name="inventory_slot_pro_caption">Sblocca con Pro</string>
+    <string name="inventory_coming_title">Nuove specie in arrivo nel 2027</string>
+    <string name="inventory_coming_subtitle_pro">Già incluse nel tuo Pro, senza costi aggiuntivi</string>
+    <string name="inventory_coming_subtitle_free">Tutte le nuove specie sono incluse in Pro. Tocca per vedere Pro</string>
     <string name="cd_inventory_slot_locked_pro">%1$s: specie bloccata. Tocca per sbloccare con Pro.</string>
     <string name="cd_inventory_slot_locked_pro_generic">Mascotte bloccata. Tocca per sbloccare con Pro.</string>
 

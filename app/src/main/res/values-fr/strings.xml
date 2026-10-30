@@ -264,6 +264,9 @@
     <string name="inventory_slot_locked_name">—</string>
     <string name="inventory_slot_locked_caption">À découvrir</string>
     <string name="inventory_slot_pro_caption">Débloquer avec Pro</string>
+    <string name="inventory_coming_title">De nouvelles espèces arrivent en 2027</string>
+    <string name="inventory_coming_subtitle_pro">Déjà incluses dans ton Pro, sans coût supplémentaire</string>
+    <string name="inventory_coming_subtitle_free">Toutes les nouvelles espèces sont incluses dans Pro. Touche pour voir Pro</string>
     <string name="cd_inventory_slot_locked_pro">%1$s : verrouillé. Touche pour débloquer avec Pro.</string>
     <string name="cd_inventory_slot_locked_pro_generic">Mascotte verrouillée. Touche pour débloquer avec Pro.</string>
 

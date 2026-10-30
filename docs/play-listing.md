@@ -547,6 +547,81 @@ Basta! Retome sua atenção.
 
 ---
 
+## Notas de la versión 2.0.7 (versionCode 207)
+
+Máx. 500 caracteres por idioma.
+
+```
+<es-ES>
+• Invita a un amigo: comparte Basta! con un código QR o un enlace por WhatsApp, correo o donde quieras.
+• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye con vosotros.
+• En el Bestiario: nuevas especies llegan en 2027.
+• Mejoras y correcciones.
+</es-ES>
+<es-419>
+• Invita a un amigo: comparte Basta! con un código QR o un enlace por WhatsApp, correo o donde quieras.
+• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye con vosotros.
+• En el Bestiario: nuevas especies llegan en 2027.
+• Mejoras y correcciones.
+</es-419>
+<es-US>
+• Invita a un amigo: comparte Basta! con un código QR o un enlace por WhatsApp, correo o donde quieras.
+• Nuevo apartado «Ideas y problemas» en Ajustes: cuéntanos qué echas en falta o qué falla. Basta! se construye con vosotros.
+• En el Bestiario: nuevas especies llegan en 2027.
+• Mejoras y correcciones.
+</es-US>
+<en-US>
+• Invite a friend: share Basta! with a QR code or a link via WhatsApp, email or anywhere else.
+• New "Ideas & problems" in Settings: tell us what you miss or what isn't working. Basta! is built with you.
+• In the Bestiary: new species arrive in 2027.
+• Improvements and fixes.
+</en-US>
+<en-GB>
+• Invite a friend: share Basta! with a QR code or a link via WhatsApp, email or anywhere else.
+• New "Ideas & problems" in Settings: tell us what you miss or what isn't working. Basta! is built with you.
+• In the Bestiary: new species arrive in 2027.
+• Improvements and fixes.
+</en-GB>
+<fr-FR>
+• Invite un ami : partage Basta! avec un QR code ou un lien par WhatsApp, e-mail ou ailleurs.
+• Nouveau « Idées et problèmes » dans les Réglages : dis-nous ce qui te manque ou ce qui ne marche pas. Basta! se construit avec toi.
+• Dans le Bestiaire : de nouvelles espèces arrivent en 2027.
+• Améliorations et corrections.
+</fr-FR>
+<fr-CA>
+• Invite un ami : partage Basta! avec un QR code ou un lien par WhatsApp, e-mail ou ailleurs.
+• Nouveau « Idées et problèmes » dans les Réglages : dis-nous ce qui te manque ou ce qui ne marche pas. Basta! se construit avec toi.
+• Dans le Bestiaire : de nouvelles espèces arrivent en 2027.
+• Améliorations et corrections.
+</fr-CA>
+<de-DE>
+• Freunde einladen: Teile Basta! per QR-Code oder Link über WhatsApp, E-Mail oder wo du willst.
+• Neu in den Einstellungen: „Ideen und Probleme“. Sag uns, was dir fehlt oder was nicht funktioniert. Basta! entsteht mit dir.
+• Im Bestiarium: Neue Arten kommen 2027.
+• Verbesserungen und Fehlerbehebungen.
+</de-DE>
+<it-IT>
+• Invita un amico: condividi Basta! con un codice QR o un link via WhatsApp, e-mail o dove vuoi.
+• Nuovo «Idee e problemi» nelle Impostazioni: dicci cosa ti manca o cosa non funziona. Basta! si costruisce con te.
+• Nel Bestiario: nuove specie in arrivo nel 2027.
+• Miglioramenti e correzioni.
+</it-IT>
+<pt-BR>
+• Convide um amigo: compartilhe o Basta! com um QR code ou um link pelo WhatsApp, e-mail ou onde quiser.
+• Novo «Ideias e problemas» nas Configurações: conte o que falta ou o que não funciona. O Basta! é feito com você.
+• No Bestiário: novas espécies chegam em 2027.
+• Melhorias e correções.
+</pt-BR>
+<pt-PT>
+• Convide um amigo: compartilhe o Basta! com um QR code ou um link pelo WhatsApp, e-mail ou onde quiser.
+• Novo «Ideias e problemas» nas Configurações: conte o que falta ou o que não funciona. O Basta! é feito com você.
+• No Bestiário: novas espécies chegam em 2027.
+• Melhorias e correções.
+</pt-PT>
+```
+
+---
+
 ## Notas de la versión 2.0.6 (versionCode 206)
 
 Sustituye a la 2.0.5, que seguía en revisión al enviarla (no llegó a

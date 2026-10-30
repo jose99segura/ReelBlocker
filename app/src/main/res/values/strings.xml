@@ -261,6 +261,9 @@
     <string name="inventory_slot_locked_name">—</string>
     <string name="inventory_slot_locked_caption">To discover</string>
     <string name="inventory_slot_pro_caption">Unlock with Pro</string>
+    <string name="inventory_coming_title">New species arrive in 2027</string>
+    <string name="inventory_coming_subtitle_pro">Already included in your Pro, at no extra cost</string>
+    <string name="inventory_coming_subtitle_free">Every new species is included in Pro. Tap to see Pro</string>
     <string name="cd_inventory_slot_locked_pro">%1$s locked. Tap to unlock with Pro.</string>
     <string name="cd_inventory_slot_locked_pro_generic">Locked mascot. Tap to unlock with Pro.</string>
 

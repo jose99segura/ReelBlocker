@@ -547,6 +547,59 @@ Basta! Retome sua atenção.
 
 ---
 
+## Notas de la versión 2.0.8 (versionCode 208)
+
+Máx. 500 caracteres por idioma.
+
+```
+<es-ES>
+• Instagram: Basta! ahora también cierra los Reels que se ven manteniendo pulsado un vídeo en Buscar o en un perfil. Gracias a quien nos avisó desde «Ideas y problemas».
+• Mejoras y correcciones.
+</es-ES>
+<es-419>
+• Instagram: Basta! ahora también cierra los Reels que se ven manteniendo presionado un video en Buscar o en un perfil. Gracias a quien nos avisó desde «Ideas y problemas».
+• Mejoras y correcciones.
+</es-419>
+<es-US>
+• Instagram: Basta! ahora también cierra los Reels que se ven manteniendo presionado un video en Buscar o en un perfil. Gracias a quien nos avisó desde «Ideas y problemas».
+• Mejoras y correcciones.
+</es-US>
+<en-US>
+• Instagram: Basta! now also closes Reels watched by long-pressing a video in Search or on a profile. Thanks to the person who told us through "Ideas & problems".
+• Improvements and fixes.
+</en-US>
+<en-GB>
+• Instagram: Basta! now also closes Reels watched by long-pressing a video in Search or on a profile. Thanks to the person who told us through "Ideas & problems".
+• Improvements and fixes.
+</en-GB>
+<fr-FR>
+• Instagram : Basta! ferme désormais aussi les Reels regardés en appuyant longuement sur une vidéo dans Rechercher ou sur un profil. Merci à la personne qui nous l'a signalé via « Idées et problèmes ».
+• Améliorations et corrections.
+</fr-FR>
+<fr-CA>
+• Instagram : Basta! ferme désormais aussi les Reels regardés en appuyant longuement sur une vidéo dans Rechercher ou sur un profil. Merci à la personne qui nous l'a signalé via « Idées et problèmes ».
+• Améliorations et corrections.
+</fr-CA>
+<de-DE>
+• Instagram: Basta! schließt jetzt auch Reels, die man durch langes Drücken auf ein Video in der Suche oder in einem Profil ansieht. Danke an die Person, die uns über „Ideen und Probleme“ darauf hingewiesen hat.
+• Verbesserungen und Fehlerbehebungen.
+</de-DE>
+<it-IT>
+• Instagram: Basta! ora chiude anche i Reel guardati tenendo premuto un video in Cerca o su un profilo. Grazie a chi ce l'ha segnalato da «Idee e problemi».
+• Miglioramenti e correzioni.
+</it-IT>
+<pt-BR>
+• Instagram: o Basta! agora também fecha os Reels vistos ao pressionar e segurar um vídeo em Pesquisar ou em um perfil. Obrigado a quem nos avisou por «Ideias e problemas».
+• Melhorias e correções.
+</pt-BR>
+<pt-PT>
+• Instagram: o Basta! agora também fecha os Reels vistos ao manter premido um vídeo em Pesquisar ou num perfil. Obrigado a quem nos avisou através de «Ideias e problemas».
+• Melhorias e correções.
+</pt-PT>
+```
+
+---
+
 ## Notas de la versión 2.0.7 (versionCode 207)
 
 Máx. 500 caracteres por idioma.

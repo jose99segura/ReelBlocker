@@ -67,6 +67,14 @@ class HintConfigTest {
         val p = HintConfig.parse("""{ "youtube_shorts": ["x"] }""")
         assertEquals(HintConfig.DEFAULT_INSTAGRAM_REELS, p.instagramReels)
         assertEquals(HintConfig.DEFAULT_INSTAGRAM_STORIES, p.instagramStories)
+        assertEquals(HintConfig.DEFAULT_INSTAGRAM_PEEK, p.instagramPeek)
         assertTrue(p.youtubeShorts.contains("x"))
+    }
+
+    @Test
+    fun vista_previa_ig_se_funde_con_su_default() {
+        val p = HintConfig.parse("""{ "instagram_peek": ["peek_extra"] }""")
+        assertTrue(p.instagramPeek.containsAll(HintConfig.DEFAULT_INSTAGRAM_PEEK))
+        assertTrue(p.instagramPeek.contains("peek_extra"))
     }
 }

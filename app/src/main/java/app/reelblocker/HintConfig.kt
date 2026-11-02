@@ -30,6 +30,7 @@ import java.net.URL
  *   "v": 1,
  *   "instagram_reels":   ["clips_viewer", "clips_swipe_refresh"],
  *   "instagram_stories": ["reel_viewer", "story_viewer"],
+ *   "instagram_peek":    ["music_attribution_label_marquee"],  (solo con popup context_menu)
  *   "youtube_shorts":    ["reel_watch_player", ...],
  *   "facebook_reels":    ["reel", ...],          (content-description, no ids)
  *   "tiktok_feed":       ["video_player_progress", ...]
@@ -64,6 +65,16 @@ object HintConfig {
         "reel_viewer",
         "story_viewer"
     )
+    // Vista previa por pulsacion larga en una rejilla (Buscar, perfil): una
+    // tarjeta flotante que reproduce el reel entero, con un menu contextual en
+    // un PopupWindow aparte. La tarjeta vive en la ventana principal; el
+    // marquee de musica solo aparece si es un reel (las fotos no lo tienen,
+    // aunque lleven musica). Como ese id tambien existe en reels del feed de
+    // Inicio, el servicio SOLO lo usa con el popup "context_menu" abierto.
+    // Capturado en dispositivo (com.instagram.android, 2026-11-02).
+    val DEFAULT_INSTAGRAM_PEEK = listOf(
+        "music_attribution_label_marquee"
+    )
     val DEFAULT_YOUTUBE_SHORTS = listOf(
         "reel_watch_player",
         "reel_watch_fragment_root",
@@ -93,6 +104,7 @@ object HintConfig {
     data class Parsed(
         val instagramReels: List<String>,
         val instagramStories: List<String>,
+        val instagramPeek: List<String>,
         val youtubeShorts: List<String>,
         val facebookReels: List<String>,
         val tiktokFeed: List<String>
@@ -101,6 +113,7 @@ object HintConfig {
     private val DEFAULTS = Parsed(
         DEFAULT_INSTAGRAM_REELS,
         DEFAULT_INSTAGRAM_STORIES,
+        DEFAULT_INSTAGRAM_PEEK,
         DEFAULT_YOUTUBE_SHORTS,
         DEFAULT_FACEBOOK_REELS,
         DEFAULT_TIKTOK_FEED
@@ -127,6 +140,7 @@ object HintConfig {
 
     fun instagramReels(ctx: Context): List<String> = current(ctx).instagramReels
     fun instagramStories(ctx: Context): List<String> = current(ctx).instagramStories
+    fun instagramPeek(ctx: Context): List<String> = current(ctx).instagramPeek
     fun youtubeShorts(ctx: Context): List<String> = current(ctx).youtubeShorts
     fun facebookReels(ctx: Context): List<String> = current(ctx).facebookReels
     fun tiktokFeed(ctx: Context): List<String> = current(ctx).tiktokFeed
@@ -143,6 +157,7 @@ object HintConfig {
             Parsed(
                 merge(DEFAULT_INSTAGRAM_REELS, o.optJSONArray("instagram_reels")),
                 merge(DEFAULT_INSTAGRAM_STORIES, o.optJSONArray("instagram_stories")),
+                merge(DEFAULT_INSTAGRAM_PEEK, o.optJSONArray("instagram_peek")),
                 merge(DEFAULT_YOUTUBE_SHORTS, o.optJSONArray("youtube_shorts")),
                 merge(DEFAULT_FACEBOOK_REELS, o.optJSONArray("facebook_reels")),
                 merge(DEFAULT_TIKTOK_FEED, o.optJSONArray("tiktok_feed"))

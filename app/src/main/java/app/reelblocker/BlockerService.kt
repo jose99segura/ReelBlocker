@@ -66,6 +66,10 @@ class BlockerService : AccessibilityService() {
         // estas reseteamos el estado de CONSUMED/ARMED a READY. ModalActivity
         // y TransparentModalActivity NO cuentan: la primera hostea los DMs,
         // la segunda hostea el visor de reels recibido por DM.
+        // Menu contextual (PopupWindow) que acompaña a la vista previa por
+        // pulsacion larga: Me gusta / Compartir / Ver perfil / Denunciar.
+        private val INSTAGRAM_PEEK_MENU_HINTS = listOf("context_menu")
+
         private val INSTAGRAM_EXIT_CLASSNAMES = listOf(
             "InstagramMainActivity",
             "MainTabActivity"
@@ -287,6 +291,7 @@ class BlockerService : AccessibilityService() {
         }
 
         val matched = findFullscreenMatch(root, hints)
+            ?: if (pkg == PKG_INSTAGRAM) findInstagramPeekReel(root) else null
         if (matched != null) {
             handleReelsDetected(pkg, matched)
         } else {
@@ -560,6 +565,56 @@ class BlockerService : AccessibilityService() {
      * señal limpia de on/off. El arbol del feed es grande (videos precargados),
      * por eso el tope de nodos es mas alto que en IG/YT.
      */
+    /**
+     * Vista previa por pulsacion larga en una rejilla de Instagram (Buscar,
+     * perfil): reproduce el reel entero en una tarjeta flotante sin pasar por
+     * clips_viewer. Con la vista previa abierta, la ventana activa ([root]) es
+     * el PopupWindow del menu contextual y la tarjeta esta en la ventana
+     * principal, asi que hay que mirar en TODAS las ventanas de IG. Exigir el
+     * menu abierto evita confundirlo con un reel del feed de Inicio, que
+     * tambien lleva el marquee de musica.
+     */
+    private fun findInstagramPeekReel(root: AccessibilityNodeInfo): String? {
+        // Filtro barato: el popup del menu es una tarjeta pequeña. Si la ventana
+        // activa ocupa toda la pantalla es la principal y no hay vista previa;
+        // asi no se recorre el arbol grande en cada evento normal de IG.
+        val bounds = Rect()
+        root.getBoundsInScreen(bounds)
+        if (bounds.width() >= displayWidth && bounds.height() >= displayHeight) return null
+        if (!containsAnyHint(root, INSTAGRAM_PEEK_MENU_HINTS)) return null
+        val hints = HintConfig.instagramPeek(this)
+        if (hints.isEmpty()) return null
+        for (w in windows) {
+            val r = w.root ?: continue
+            if (r.packageName?.toString() != PKG_INSTAGRAM) continue
+            findVisibleHintId(r, hints)?.let { return it }
+        }
+        return null
+    }
+
+    /** Primer nodo VISIBLE cuyo id contiene una pista; sin requisito de tamaño. */
+    private fun findVisibleHintId(
+        root: AccessibilityNodeInfo,
+        hints: List<String>
+    ): String? {
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
+        queue.add(root)
+        var visited = 0
+        val maxNodes = 2500
+        while (queue.isNotEmpty() && visited < maxNodes) {
+            val node = queue.removeFirst()
+            visited++
+            val id = node.viewIdResourceName
+            if (id != null && node.isVisibleToUser && hints.any { id.contains(it, ignoreCase = true) }) {
+                return id
+            }
+            for (i in 0 until node.childCount) {
+                node.getChild(i)?.let { queue.add(it) }
+            }
+        }
+        return null
+    }
+
     private fun findHintId(
         root: AccessibilityNodeInfo,
         hints: List<String>

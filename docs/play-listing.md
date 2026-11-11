@@ -547,6 +547,61 @@ Basta! Retome sua atenção.
 
 ---
 
+## Notas de la versión 2.0.9 (versionCode 209)
+
+Máx. 500 caracteres por idioma. Mismo icono que la ficha de Play (huevo con
+la «!» y el móvil bloqueado), para que quien descarga la app la reconozca en
+su pantalla de inicio.
+
+```
+<es-ES>
+• Nuevo icono: el huevo de tu mascota, ahora también en tu pantalla de inicio.
+• Mejoras y correcciones.
+</es-ES>
+<es-419>
+• Nuevo ícono: el huevo de tu mascota, ahora también en tu pantalla de inicio.
+• Mejoras y correcciones.
+</es-419>
+<es-US>
+• Nuevo ícono: el huevo de tu mascota, ahora también en tu pantalla de inicio.
+• Mejoras y correcciones.
+</es-US>
+<en-US>
+• New icon: your pet's egg, now on your home screen too.
+• Improvements and fixes.
+</en-US>
+<en-GB>
+• New icon: your pet's egg, now on your home screen too.
+• Improvements and fixes.
+</en-GB>
+<fr-FR>
+• Nouvelle icône : l'œuf de ta mascotte, désormais aussi sur ton écran d'accueil.
+• Améliorations et corrections.
+</fr-FR>
+<fr-CA>
+• Nouvelle icône : l'œuf de ta mascotte, désormais aussi sur ton écran d'accueil.
+• Améliorations et corrections.
+</fr-CA>
+<de-DE>
+• Neues Symbol: das Ei deines Maskottchens, jetzt auch auf deinem Startbildschirm.
+• Verbesserungen und Fehlerbehebungen.
+</de-DE>
+<it-IT>
+• Nuova icona: l'uovo della tua mascotte, ora anche nella schermata Home.
+• Miglioramenti e correzioni.
+</it-IT>
+<pt-BR>
+• Novo ícone: o ovo do seu mascote, agora também na sua tela inicial.
+• Melhorias e correções.
+</pt-BR>
+<pt-PT>
+• Novo ícone: o ovo da tua mascote, agora também no teu ecrã principal.
+• Melhorias e correções.
+</pt-PT>
+```
+
+---
+
 ## Notas de la versión 2.0.8 (versionCode 208)
 
 Máx. 500 caracteres por idioma.

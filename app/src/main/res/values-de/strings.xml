@@ -189,7 +189,7 @@
     <string name="stats_metric_record_value_plural">%1$d Tage</string>
     <string name="stats_metric_record_caption">Erreicht am %1$s</string>
     <string name="stats_pro_upsell_title">Eine tägliche Pause mit Pro</string>
-    <string name="stats_pro_upsell_body">1 Pause von zehn Minuten, ohne die Serie zu verlieren. Für die Tage, an denen das Leben etwas anderes verlangt.</string>
+    <string name="stats_pro_upsell_body">Bis zu 3 Pausen am Tag, ohne die Serie zu verlieren – du entscheidest, wie streng. Für die Tage, an denen das Leben etwas anderes verlangt.</string>
 
     <!-- ===== Advanced stats (Pro) ===== -->
     <string name="stats_section_advanced">Erweiterte Statistiken</string>
@@ -357,19 +357,45 @@
 
     <!-- ==================== Break (Pro) ==================== -->
     <string name="settings_row_break_title">Pause einlegen</string>
-    <string name="settings_row_break_subtitle_available">10-Min.-Pause · Verfügbar</string>
+    <string name="settings_row_break_subtitle_available_one">%1$d-Min.-Pause · Verfügbar</string>
+    <string name="settings_row_break_subtitle_available_many">%1$d-Min.-Pause · Heute noch %2$d von %3$d</string>
     <string name="settings_row_break_subtitle_in_use">Noch %1$s · Beenden</string>
     <string name="settings_row_break_subtitle_consumed">Heute schon genutzt</string>
-    <string name="break_dialog_title">Schutz für 10 Minuten pausieren</string>
+    <plurals name="break_dialog_title">
+        <item quantity="one">Schutz für %d Minute pausieren</item>
+        <item quantity="other">Schutz für %d Minuten pausieren</item>
+    </plurals>
     <string name="break_dialog_body">Die Serie reißt nicht. Das Maskottchen macht ein Nickerchen. Wir sagen dir Bescheid, wenn es wieder da ist.</string>
     <string name="break_dialog_confirm">Pause starten</string>
     <string name="break_dialog_cancel">Abbrechen</string>
     <string name="break_home_label">🌙 In Pause · %1$s</string>
+    <string name="break_settings_title">Deine Pausen</string>
+    <string name="break_settings_body">Weniger und kürzere Pausen festigen die Gewohnheit schneller. Basta! startet streng: 1 Pause von 10 Minuten am Tag.</string>
+    <string name="break_settings_per_day_label">Pausen pro Tag</string>
+    <string name="break_settings_duration_label">Dauer</string>
+    <string name="break_settings_minutes">%d Min.</string>
+    <string name="break_settings_done">Fertig</string>
+    <plurals name="break_settings_summary">
+        <item quantity="one">%1$d Pause am Tag · %2$d Min.</item>
+        <item quantity="other">%1$d Pausen am Tag · %2$d Min.</item>
+    </plurals>
+
+    <!-- Rate card (home) -->
+    <string name="rate_card_title">Hilft dir Basta!?</string>
+    <string name="rate_card_body">Eine Bewertung bei Google Play hilft anderen, die App zu finden. Dauert 10 Sekunden.</string>
+    <string name="rate_card_button">Basta! bewerten</string>
+    <string name="rate_card_dismiss_cd">Ausblenden</string>
+
+    <!-- Service killed by the system (streak kept) -->
+    <string name="service_killed_title">Dein Handy hat Basta! geschlossen</string>
+    <string name="service_killed_body">Deine Serie ist sicher: Du hast nichts ausgeschaltet. Aber solange die App geschlossen war, wurden Reels nicht blockiert. Damit das nicht wieder passiert, nimm Basta! von der Akkubeschränkung aus und erlaube den automatischen Start.</string>
+    <string name="service_killed_battery">Akkubeschränkung aufheben</string>
+    <string name="service_killed_reactivate">Wieder einschalten</string>
 
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Hol dir zurück, was dir das Scrollen gestohlen hat.</string>
-    <string name="paywall_feature_break">Eine tägliche 10-Min.-Pause — die Serie reißt nicht, das Maskottchen stirbt nicht</string>
+    <string name="paywall_feature_break">Tägliche Pausen nach deinem Maß (1–3, 5–15 Min.) — die Serie reißt nicht, das Maskottchen stirbt nicht</string>
     <string name="paywall_feature_dm">Reels erlauben, die Freunde dir per DM schicken</string>
     <string name="paywall_feature_stories">Stories blockieren (optional)</string>
     <string name="paywall_emotional">Kein Algorithmus. Kein Tracking. Niemand, der von deiner Aufmerksamkeit lebt.</string>

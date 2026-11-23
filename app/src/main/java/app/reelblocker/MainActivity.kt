@@ -215,6 +215,8 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     var homeRefresh by remember { mutableIntStateOf(0) }
     // Estado de "desactivación externa" para el diálogo post-facto.
     var externalDisableInfo by remember { mutableStateOf<ExternalDisableInfo?>(null) }
+    // The system killed the accessibility service (streak kept, explain the fix).
+    var serviceKilledNotice by remember { mutableStateOf(false) }
     // Subida de nivel de perfil pendiente de celebrar. Se evalúa en ON_RESUME y
     // tras consumir una graduación, nunca a la vez que la ceremonia del día 21.
     var levelUp by remember { mutableStateOf<Profile.LevelUp?>(null) }
@@ -226,7 +228,11 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
             if (e == Lifecycle.Event.ON_RESUME) {
                 val wasProtecting = Streak.wasProtecting(ctx)
                 val nowProtecting = Streak.shouldBeProtecting(ctx)
-                if (wasProtecting && !nowProtecting) {
+                if (wasProtecting && !nowProtecting && isServiceKilledBySystem(ctx)) {
+                    // The phone killed the service; the user turned nothing off.
+                    // Keep the streak and explain how to stop it happening.
+                    serviceKilledNotice = true
+                } else if (wasProtecting && !nowProtecting) {
                     val priorState = Streak.current(ctx)
                     val priorSpecies = Collection.currentSpecies(ctx)
                     Streak.breakStreak(ctx, reason = "strict_disabled")
@@ -365,6 +371,20 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
             )
         }
 
+        if (serviceKilledNotice && pendingGraduation == null && !showPaywall) {
+            ServiceKilledDialog(
+                onFixBattery = {
+                    serviceKilledNotice = false
+                    requestBatteryExemption(ctx)
+                },
+                onReactivate = {
+                    serviceKilledNotice = false
+                    openAccessibilitySettings(ctx)
+                },
+                onDismiss = { serviceKilledNotice = false }
+            )
+        }
+
         // Subida de rango: espera a que no haya ceremonia ni paywall delante.
         levelUp?.takeIf { it.isRankUp && pendingGraduation == null && !showPaywall }?.let { lu ->
             RankUpSheet(
@@ -436,6 +456,7 @@ private fun HomeScreen(
     val today = remember(refreshKey) { Stats.read(ctx) }
     val totalBlocks = remember(refreshKey) { Stats.totalBlocks(ctx) }
     var showHowItWorks by remember { mutableStateOf(false) }
+    var showRateCard by remember(refreshKey) { mutableStateOf(RateCard.isVisible(ctx)) }
 
     Scaffold(
         topBar = {
@@ -517,6 +538,20 @@ private fun HomeScreen(
                 today = today.total,
                 totalBlocks = totalBlocks
             )
+
+            // ===== RATING — our own card, free of the Play review dialog's quota =====
+            if (showRateCard) {
+                RateAppCard(
+                    onRate = {
+                        RateCard.rate(ctx)
+                        showRateCard = false
+                    },
+                    onDismiss = {
+                        RateCard.dismiss(ctx)
+                        showRateCard = false
+                    }
+                )
+            }
 
             // ===== TIP cita =====
             TipQuote(
@@ -749,7 +784,8 @@ private fun ExternalDisableDialog(info: ExternalDisableInfo, onDismiss: () -> Un
 
 // ===== Helpers de servicio/sistema (internal para que las usen otras pantallas) =====
 
-internal fun isAccessibilityEnabled(ctx: Context): Boolean {
+/** Is Basta! switched on in the system's accessibility settings (running or not)? */
+internal fun isAccessibilityRegistered(ctx: Context): Boolean {
     val expected = "${ctx.packageName}/${BlockerService::class.java.name}"
     val enabled = Settings.Secure.getString(
         ctx.contentResolver,
@@ -757,11 +793,21 @@ internal fun isAccessibilityEnabled(ctx: Context): Boolean {
     ) ?: return false
     val splitter = TextUtils.SimpleStringSplitter(':')
     splitter.setString(enabled)
-    var registered = false
     while (splitter.hasNext()) {
-        if (splitter.next().equals(expected, ignoreCase = true)) { registered = true; break }
+        if (splitter.next().equals(expected, ignoreCase = true)) return true
     }
-    if (!registered) return false
+    return false
+}
+
+/**
+ * Switched on in settings but not actually running: the system or the phone's
+ * battery manager killed the service. The user did not turn anything off.
+ */
+internal fun isServiceKilledBySystem(ctx: Context): Boolean =
+    isAccessibilityRegistered(ctx) && !isAccessibilityEnabled(ctx)
+
+internal fun isAccessibilityEnabled(ctx: Context): Boolean {
+    if (!isAccessibilityRegistered(ctx)) return false
     // El registro en Ajustes no basta: el sistema puede matar el proceso del
     // servicio sin des-registrarlo. Verificamos que el servicio está realmente
     // corriendo (onServiceConnected reciente) o que la desconexión es tan breve

@@ -117,6 +117,9 @@ class BlockerService : AccessibilityService() {
         // servicio en este tiempo. Pasado este margen, el proceso principal
         // considera la protección caída aunque el registro siga activo.
         internal const val SERVICE_GRACE_MS = 30_000L
+
+        // How often, at most, the service itself ticks the daily streak.
+        private const val STREAK_TICK_INTERVAL_MS = 60L * 60 * 1000
     }
 
     private var lastActionTime = 0L
@@ -144,6 +147,8 @@ class BlockerService : AccessibilityService() {
     private var lastFbDumpTime = 0L
     // Rate-limit del chequeo de salud (deteccion rota) ante actividad IG/YT.
     private var lastHealthCheck = 0L
+    // Last time the service ticked the streak (elapsedRealtime).
+    private var lastStreakTick = 0L
 
     /**
      * Log verbose solo en builds debug. El lambda evita construir el string
@@ -163,6 +168,28 @@ class BlockerService : AccessibilityService() {
             .putLong(KEY_SERVICE_DISCONNECTED_MS, 0L)
             .apply()
         Log.d(TAG, "==> Servicio CONECTADO  pantalla=${displayWidth}x${displayHeight}")
+        tickStreakIfProtecting()
+    }
+
+    /**
+     * Advances the daily streak from the service itself. The service is the
+     * component most likely to be alive: on phones with aggressive battery
+     * managers (seen on Alcatel/TCL) the 6-hour [StreakWorker] can be deferred
+     * past midnight, and if the user also skips opening the app for a day,
+     * [Streak.tick] sees a gap and resets the streak to 1 even though
+     * protection never stopped. Same-day ticks are no-ops, so throttling to
+     * once per [STREAK_TICK_INTERVAL_MS] only saves the prefs read.
+     */
+    private fun tickStreakIfProtecting() {
+        lastStreakTick = SystemClock.elapsedRealtime()
+        try {
+            if (Streak.shouldBeProtecting(this)) {
+                Streak.tick(this)
+                StreakWidget.refresh(this)
+            }
+        } catch (e: Exception) {
+            Log.d(TAG, "tickStreakIfProtecting failed", e)
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -176,6 +203,10 @@ class BlockerService : AccessibilityService() {
         logv { "Evento pkg=$rawPkg${if (pkg != rawPkg) " (->$pkg)" else ""} tipo=${event.eventType}" }
 
         if (pkg != PKG_INSTAGRAM && pkg != PKG_YOUTUBE && pkg != PKG_FACEBOOK && pkg != PKG_TIKTOK) return
+
+        if (SystemClock.elapsedRealtime() - lastStreakTick >= STREAK_TICK_INTERVAL_MS) {
+            tickStreakIfProtecting()
+        }
 
         // Descanso Pro activo: el servicio sigue conectado (la racha cuenta el
         // día) pero no disparamos back durante la pausa.

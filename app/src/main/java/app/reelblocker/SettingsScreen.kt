@@ -43,10 +43,12 @@ import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Stars
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -77,6 +79,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -119,7 +122,11 @@ fun SettingsScreen(
     val currentSpecies = remember(refreshKey) { Collection.currentSpecies(ctx) }
     val breakAvailable = remember(refreshKey) { Breaks.isAvailableToday(ctx) }
     val breakRemainingMs = remember(refreshKey) { Breaks.millisRemaining(ctx) }
+    val breakPerDay = remember(refreshKey) { Breaks.perDay(ctx) }
+    val breakDurationMin = remember(refreshKey) { Breaks.durationMin(ctx) }
+    val breaksLeft = remember(refreshKey) { Breaks.remainingToday(ctx) }
     var showBreakDialog by remember { mutableStateOf(false) }
+    var showBreakSettings by remember { mutableStateOf(false) }
     var showWidgetInfo by remember { mutableStateOf(false) }
     var showInvite by remember { mutableStateOf(false) }
     var showFeedback by remember { mutableStateOf(false) }
@@ -226,6 +233,9 @@ fun SettingsScreen(
                     isPro = false,
                     breakRemainingMs = breakRemainingMs,
                     breakAvailable = breakAvailable,
+                    durationMin = Breaks.DEFAULT_DURATION_MIN,
+                    breaksLeft = breaksLeft,
+                    perDay = Breaks.DEFAULT_PER_DAY,
                     onOpenPaywall = onOpenPaywall,
                     onStartBreak = { showBreakDialog = true },
                     onRefresh = { refreshKey++ }
@@ -289,9 +299,21 @@ fun SettingsScreen(
                         isPro = true,
                         breakRemainingMs = breakRemainingMs,
                         breakAvailable = breakAvailable,
+                        durationMin = breakDurationMin,
+                        breaksLeft = breaksLeft,
+                        perDay = breakPerDay,
                         onOpenPaywall = onOpenPaywall,
                         onStartBreak = { showBreakDialog = true },
                         onRefresh = { refreshKey++ }
+                    )
+                    RowDivider()
+                    SettingsRow(
+                        icon = Icons.Outlined.Tune,
+                        title = stringResource(R.string.break_settings_title),
+                        subtitle = pluralStringResource(
+                            R.plurals.break_settings_summary, breakPerDay, breakPerDay, breakDurationMin
+                        ),
+                        onClick = { showBreakSettings = true }
                     )
                     RowDivider()
                     SettingsRow(
@@ -487,7 +509,7 @@ fun SettingsScreen(
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = stringResource(R.string.break_dialog_title),
+                    text = pluralStringResource(R.plurals.break_dialog_title, breakDurationMin, breakDurationMin),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Black,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -525,6 +547,22 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    if (showBreakSettings) {
+        BreakSettingsSheet(
+            perDay = breakPerDay,
+            durationMin = breakDurationMin,
+            onPerDayChange = {
+                Breaks.setPerDay(ctx, it)
+                refreshKey++
+            },
+            onDurationChange = {
+                Breaks.setDurationMin(ctx, it)
+                refreshKey++
+            },
+            onDismiss = { showBreakSettings = false }
+        )
     }
 
     if (showWidgetInfo) {
@@ -624,6 +662,9 @@ private fun BreakRow(
     isPro: Boolean,
     breakRemainingMs: Long?,
     breakAvailable: Boolean,
+    durationMin: Int,
+    breaksLeft: Int,
+    perDay: Int,
     onOpenPaywall: () -> Unit,
     onStartBreak: () -> Unit,
     onRefresh: () -> Unit
@@ -636,7 +677,9 @@ private fun BreakRow(
             stringResource(R.string.settings_row_break_subtitle_in_use, mmss)
         }
         !breakAvailable -> stringResource(R.string.settings_row_break_subtitle_consumed)
-        else -> stringResource(R.string.settings_row_break_subtitle_available)
+        // Non-Pro sees the default offer, not a live count.
+        !isPro || perDay == 1 -> stringResource(R.string.settings_row_break_subtitle_available_one, durationMin)
+        else -> stringResource(R.string.settings_row_break_subtitle_available_many, durationMin, breaksLeft, perDay)
     }
     SettingsRow(
         icon = Icons.Outlined.Pause,
@@ -923,6 +966,79 @@ private fun AppIcon(icon: android.graphics.drawable.Drawable?, fallbackLetter: S
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha)
             )
+        }
+    }
+}
+
+/**
+ * Pro break settings: how many breaks a day and how long each lasts. Strict
+ * by default; the copy nudges toward fewer, shorter breaks without forbidding
+ * looser ones.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BreakSettingsSheet(
+    perDay: Int,
+    durationMin: Int,
+    onPerDayChange: (Int) -> Unit,
+    onDurationChange: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 48.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.break_settings_title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Black
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.break_settings_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(24.dp))
+            Text(
+                text = stringResource(R.string.break_settings_per_day_label),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Breaks.PER_DAY_OPTIONS.forEach { option ->
+                    FilterChip(
+                        selected = option == perDay,
+                        onClick = { onPerDayChange(option) },
+                        label = { Text(option.toString()) }
+                    )
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            Text(
+                text = stringResource(R.string.break_settings_duration_label),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Breaks.DURATION_OPTIONS_MIN.forEach { option ->
+                    FilterChip(
+                        selected = option == durationMin,
+                        onClick = { onDurationChange(option) },
+                        label = { Text(stringResource(R.string.break_settings_minutes, option)) }
+                    )
+                }
+            }
+            Spacer(Modifier.height(28.dp))
+            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.break_settings_done))
+            }
         }
     }
 }

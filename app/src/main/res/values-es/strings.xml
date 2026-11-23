@@ -196,7 +196,7 @@
     <string name="stats_metric_record_value_plural">%1$d días</string>
     <string name="stats_metric_record_caption">Alcanzado el %1$s</string>
     <string name="stats_pro_upsell_title">Un respiro diario con Pro</string>
-    <string name="stats_pro_upsell_body">1 descanso de 10 min sin perder la racha. Para los días que la vida pide otra cosa.</string>
+    <string name="stats_pro_upsell_body">Hasta 3 descansos al día sin perder la racha, y tú decides lo estricto. Para los días que la vida pide otra cosa.</string>
 
     <!-- ===== Estadísticas avanzadas (Pro) ===== -->
     <string name="stats_section_advanced">Estadísticas avanzadas</string>
@@ -365,19 +365,45 @@
 
     <!-- ==================== Descanso (Break) Pro ==================== -->
     <string name="settings_row_break_title">Pedir una Pausa</string>
-    <string name="settings_row_break_subtitle_available">10 min de pausa · Disponible</string>
+    <string name="settings_row_break_subtitle_available_one">%1$d min de pausa · Disponible</string>
+    <string name="settings_row_break_subtitle_available_many">%1$d min de pausa · Te quedan %2$d de %3$d hoy</string>
     <string name="settings_row_break_subtitle_in_use">%1$s restantes · Terminar</string>
     <string name="settings_row_break_subtitle_consumed">Descanso usado hoy</string>
-    <string name="break_dialog_title">Pausar protección 10 minutos</string>
+    <plurals name="break_dialog_title">
+        <item quantity="one">Pausar protección %d minuto</item>
+        <item quantity="other">Pausar protección %d minutos</item>
+    </plurals>
     <string name="break_dialog_body">La racha no se rompe. La mascota dormita. Te avisaremos al volver.</string>
     <string name="break_dialog_confirm">Empezar pausa</string>
     <string name="break_dialog_cancel">Cancelar</string>
     <string name="break_home_label">🌙 En pausa · %1$s</string>
+    <string name="break_settings_title">Tus descansos</string>
+    <string name="break_settings_body">Menos descansos y más cortos crean el hábito antes. Basta! empieza estricto: 1 descanso de 10 minutos al día.</string>
+    <string name="break_settings_per_day_label">Descansos al día</string>
+    <string name="break_settings_duration_label">Duración</string>
+    <string name="break_settings_minutes">%d min</string>
+    <string name="break_settings_done">Listo</string>
+    <plurals name="break_settings_summary">
+        <item quantity="one">%1$d descanso al día · %2$d min</item>
+        <item quantity="other">%1$d descansos al día · %2$d min</item>
+    </plurals>
+
+    <!-- Rate card (home) -->
+    <string name="rate_card_title">¿Basta! te está ayudando?</string>
+    <string name="rate_card_body">Una valoración en Google Play ayuda a que otras personas la encuentren. Son 10 segundos.</string>
+    <string name="rate_card_button">Valorar Basta!</string>
+    <string name="rate_card_dismiss_cd">Ocultar</string>
+
+    <!-- Service killed by the system (streak kept) -->
+    <string name="service_killed_title">Tu móvil ha cerrado Basta!</string>
+    <string name="service_killed_body">Tu racha está a salvo: tú no has desactivado nada. Pero mientras estaba cerrada, los Reels no se bloqueaban. Para que no vuelva a pasar, quita los límites de batería a Basta! y permite que se inicie automáticamente.</string>
+    <string name="service_killed_battery">Quitar límites de batería</string>
+    <string name="service_killed_reactivate">Volver a activarla</string>
 
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Recupera lo que el scroll te ha robado.</string>
-    <string name="paywall_feature_break">1 descanso diario de 10 min sin romper la racha ni matar la mascota</string>
+    <string name="paywall_feature_break">Descansos diarios a tu medida (1–3, de 5–15 min) sin romper la racha ni matar la mascota</string>
     <string name="paywall_feature_dm">Permitir Reels desde DM de amigos</string>
     <string name="paywall_feature_stories">Bloquear Historias (opcional)</string>
     <string name="paywall_emotional">Sin algoritmo. Sin tracking. Sin nadie viviendo de tu atención.</string>

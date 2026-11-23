@@ -189,7 +189,7 @@
     <string name="stats_metric_record_value_plural">%1$d days</string>
     <string name="stats_metric_record_caption">Reached on %1$s</string>
     <string name="stats_pro_upsell_title">A daily break with Pro</string>
-    <string name="stats_pro_upsell_body">1 ten-minute break without losing the streak. For the days life asks for something else.</string>
+    <string name="stats_pro_upsell_body">Up to 3 breaks a day without losing the streak — you choose how strict. For the days life asks for something else.</string>
 
     <!-- ===== Advanced stats (Pro) ===== -->
     <string name="stats_section_advanced">Advanced stats</string>
@@ -357,19 +357,45 @@
 
     <!-- ==================== Break (Pro) ==================== -->
     <string name="settings_row_break_title">Request a Pause</string>
-    <string name="settings_row_break_subtitle_available">10-min pause · Available</string>
+    <string name="settings_row_break_subtitle_available_one">%1$d-min pause · Available</string>
+    <string name="settings_row_break_subtitle_available_many">%1$d-min pause · %2$d of %3$d left today</string>
     <string name="settings_row_break_subtitle_in_use">%1$s left · End</string>
     <string name="settings_row_break_subtitle_consumed">Used today</string>
-    <string name="break_dialog_title">Pause protection for 10 minutes</string>
+    <plurals name="break_dialog_title">
+        <item quantity="one">Pause protection for %d minute</item>
+        <item quantity="other">Pause protection for %d minutes</item>
+    </plurals>
     <string name="break_dialog_body">The streak doesn\'t break. The mascot dozes off. We\'ll let you know when it\'s back.</string>
     <string name="break_dialog_confirm">Start pause</string>
     <string name="break_dialog_cancel">Cancel</string>
     <string name="break_home_label">🌙 On break · %1$s</string>
+    <string name="break_settings_title">Your breaks</string>
+    <string name="break_settings_body">Fewer and shorter breaks build the habit faster. Basta! starts strict: 1 break of 10 minutes a day.</string>
+    <string name="break_settings_per_day_label">Breaks per day</string>
+    <string name="break_settings_duration_label">Length</string>
+    <string name="break_settings_minutes">%d min</string>
+    <string name="break_settings_done">Done</string>
+    <plurals name="break_settings_summary">
+        <item quantity="one">%1$d break a day · %2$d min</item>
+        <item quantity="other">%1$d breaks a day · %2$d min</item>
+    </plurals>
+
+    <!-- Rate card (home) -->
+    <string name="rate_card_title">Is Basta! helping you?</string>
+    <string name="rate_card_body">A rating on Google Play helps other people find it. It takes 10 seconds.</string>
+    <string name="rate_card_button">Rate Basta!</string>
+    <string name="rate_card_dismiss_cd">Hide</string>
+
+    <!-- Service killed by the system (streak kept) -->
+    <string name="service_killed_title">Your phone closed Basta!</string>
+    <string name="service_killed_body">Your streak is safe: you didn\'t turn anything off. But while it was closed, Reels weren\'t blocked. To stop it happening, let Basta! run without battery limits and allow it to start automatically.</string>
+    <string name="service_killed_battery">Remove battery limits</string>
+    <string name="service_killed_reactivate">Turn it back on</string>
 
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Reclaim what scrolling stole from you.</string>
-    <string name="paywall_feature_break">One 10-min daily break — streak doesn\'t break, mascot doesn\'t die</string>
+    <string name="paywall_feature_break">Daily breaks you set yourself (1–3, 5–15 min) — streak doesn\'t break, mascot doesn\'t die</string>
     <string name="paywall_feature_dm">Allow Reels sent from friends\' DMs</string>
     <string name="paywall_feature_stories">Block Stories (optional)</string>
     <string name="paywall_emotional">No algorithm. No tracking. Nobody living off your attention.</string>

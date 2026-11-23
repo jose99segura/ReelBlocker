@@ -192,7 +192,7 @@
     <string name="stats_metric_record_value_plural">%1$d jours</string>
     <string name="stats_metric_record_caption">Atteint le %1$s</string>
     <string name="stats_pro_upsell_title">Une pause quotidienne avec Pro</string>
-    <string name="stats_pro_upsell_body">1 pause de dix minutes sans perdre ta série. Pour les jours où la vie demande autre chose.</string>
+    <string name="stats_pro_upsell_body">Jusqu’à 3 pauses par jour sans perdre ta série, et c’est toi qui choisis le niveau d’exigence. Pour les jours où la vie demande autre chose.</string>
 
     <!-- ===== Advanced stats (Pro) ===== -->
     <string name="stats_section_advanced">Statistiques avancées</string>
@@ -361,19 +361,47 @@
 
     <!-- ==================== Break (Pro) ==================== -->
     <string name="settings_row_break_title">Demander une pause</string>
-    <string name="settings_row_break_subtitle_available">Pause de 10 min · Disponible</string>
+    <string name="settings_row_break_subtitle_available_one">Pause de %1$d min · Disponible</string>
+    <string name="settings_row_break_subtitle_available_many">Pause de %1$d min · Il t’en reste %2$d sur %3$d aujourd’hui</string>
     <string name="settings_row_break_subtitle_in_use">%1$s restantes · Terminer</string>
     <string name="settings_row_break_subtitle_consumed">Utilisée aujourd’hui</string>
-    <string name="break_dialog_title">Mettre la protection en pause 10 minutes</string>
+    <plurals name="break_dialog_title">
+        <item quantity="one">Mettre la protection en pause %d minute</item>
+        <item quantity="many">Mettre la protection en pause %d minutes</item>
+        <item quantity="other">Mettre la protection en pause %d minutes</item>
+    </plurals>
     <string name="break_dialog_body">La série n’est pas rompue. La mascotte fait une sieste. On te prévient quand elle reprend.</string>
     <string name="break_dialog_confirm">Lancer la pause</string>
     <string name="break_dialog_cancel">Annuler</string>
     <string name="break_home_label">🌙 En pause · %1$s</string>
+    <string name="break_settings_title">Tes pauses</string>
+    <string name="break_settings_body">Moins de pauses, et plus courtes, ancrent l’habitude plus vite. Basta! démarre strict : 1 pause de 10 minutes par jour.</string>
+    <string name="break_settings_per_day_label">Pauses par jour</string>
+    <string name="break_settings_duration_label">Durée</string>
+    <string name="break_settings_minutes">%d min</string>
+    <string name="break_settings_done">OK</string>
+    <plurals name="break_settings_summary">
+        <item quantity="one">%1$d pause par jour · %2$d min</item>
+        <item quantity="many">%1$d pauses par jour · %2$d min</item>
+        <item quantity="other">%1$d pauses par jour · %2$d min</item>
+    </plurals>
+
+    <!-- Rate card (home) -->
+    <string name="rate_card_title">Basta! t’aide ?</string>
+    <string name="rate_card_body">Une note sur Google Play aide d’autres personnes à la trouver. Ça prend 10 secondes.</string>
+    <string name="rate_card_button">Noter Basta!</string>
+    <string name="rate_card_dismiss_cd">Masquer</string>
+
+    <!-- Service killed by the system (streak kept) -->
+    <string name="service_killed_title">Ton téléphone a fermé Basta!</string>
+    <string name="service_killed_body">Ta série est sauve : tu n’as rien désactivé. Mais pendant qu’elle était fermée, les Reels n’étaient pas bloqués. Pour éviter que ça se reproduise, retire les limites de batterie pour Basta! et autorise son démarrage automatique.</string>
+    <string name="service_killed_battery">Retirer les limites de batterie</string>
+    <string name="service_killed_reactivate">La réactiver</string>
 
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Reprends ce que le scroll t’a volé.</string>
-    <string name="paywall_feature_break">Une pause quotidienne de 10 min — la série ne se rompt pas, la mascotte ne meurt pas</string>
+    <string name="paywall_feature_break">Des pauses quotidiennes à ta mesure (1 à 3, de 5 à 15 min) — la série ne se rompt pas, la mascotte ne meurt pas</string>
     <string name="paywall_feature_dm">Autoriser les Reels envoyés en message privé par tes amis</string>
     <string name="paywall_feature_stories">Bloquer les Stories (facultatif)</string>
     <string name="paywall_emotional">Pas d’algorithme. Pas de pistage. Personne ne vit de ton attention.</string>

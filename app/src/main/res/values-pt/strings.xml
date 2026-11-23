@@ -192,7 +192,7 @@
     <string name="stats_metric_record_value_plural">%1$d dias</string>
     <string name="stats_metric_record_caption">Alcançado em %1$s</string>
     <string name="stats_pro_upsell_title">Uma pausa diária com o Pro</string>
-    <string name="stats_pro_upsell_body">1 pausa de dez minutos sem perder a sequência. Para os dias em que a vida pede outra coisa.</string>
+    <string name="stats_pro_upsell_body">Até 3 pausas por dia sem perder a sequência, e você escolhe o quão rígido quer ser. Para os dias em que a vida pede outra coisa.</string>
 
     <!-- ===== Advanced stats (Pro) ===== -->
     <string name="stats_section_advanced">Estatísticas avançadas</string>
@@ -361,19 +361,47 @@
 
     <!-- ==================== Break (Pro) ==================== -->
     <string name="settings_row_break_title">Pedir uma pausa</string>
-    <string name="settings_row_break_subtitle_available">Pausa de 10 min · Disponível</string>
+    <string name="settings_row_break_subtitle_available_one">Pausa de %1$d min · Disponível</string>
+    <string name="settings_row_break_subtitle_available_many">Pausa de %1$d min · Restam %2$d de %3$d hoje</string>
     <string name="settings_row_break_subtitle_in_use">Faltam %1$s · Encerrar</string>
     <string name="settings_row_break_subtitle_consumed">Usada hoje</string>
-    <string name="break_dialog_title">Pausar a proteção por 10 minutos</string>
+    <plurals name="break_dialog_title">
+        <item quantity="one">Pausar a proteção por %d minuto</item>
+        <item quantity="many">Pausar a proteção por %d minutos</item>
+        <item quantity="other">Pausar a proteção por %d minutos</item>
+    </plurals>
     <string name="break_dialog_body">A sequência não se rompe. A mascote tira um cochilo. Avisamos quando ela voltar.</string>
     <string name="break_dialog_confirm">Iniciar pausa</string>
     <string name="break_dialog_cancel">Cancelar</string>
     <string name="break_home_label">🌙 Em pausa · %1$s</string>
+    <string name="break_settings_title">Suas pausas</string>
+    <string name="break_settings_body">Menos pausas, e mais curtas, criam o hábito mais rápido. O Basta! começa rígido: 1 pausa de 10 minutos por dia.</string>
+    <string name="break_settings_per_day_label">Pausas por dia</string>
+    <string name="break_settings_duration_label">Duração</string>
+    <string name="break_settings_minutes">%d min</string>
+    <string name="break_settings_done">Pronto</string>
+    <plurals name="break_settings_summary">
+        <item quantity="one">%1$d pausa por dia · %2$d min</item>
+        <item quantity="many">%1$d pausas por dia · %2$d min</item>
+        <item quantity="other">%1$d pausas por dia · %2$d min</item>
+    </plurals>
+
+    <!-- Rate card (home) -->
+    <string name="rate_card_title">O Basta! está te ajudando?</string>
+    <string name="rate_card_body">Uma avaliação no Google Play ajuda outras pessoas a encontrá-lo. Leva 10 segundos.</string>
+    <string name="rate_card_button">Avaliar o Basta!</string>
+    <string name="rate_card_dismiss_cd">Ocultar</string>
+
+    <!-- Service killed by the system (streak kept) -->
+    <string name="service_killed_title">Seu celular fechou o Basta!</string>
+    <string name="service_killed_body">Sua sequência está salva: você não desativou nada. Mas enquanto ele estava fechado, os Reels não eram bloqueados. Para não acontecer de novo, tire os limites de bateria do Basta! e permita que ele inicie automaticamente.</string>
+    <string name="service_killed_battery">Tirar limites de bateria</string>
+    <string name="service_killed_reactivate">Reativar</string>
 
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Recupere o que a rolagem roubou de você.</string>
-    <string name="paywall_feature_break">Uma pausa diária de 10 min — a sequência não se rompe, a mascote não morre</string>
+    <string name="paywall_feature_break">Pausas diárias do seu jeito (1–3, de 5 a 15 min) — a sequência não se rompe, a mascote não morre</string>
     <string name="paywall_feature_dm">Permitir Reels enviados por amigos por mensagem direta</string>
     <string name="paywall_feature_stories">Bloquear Stories (opcional)</string>
     <string name="paywall_emotional">Sem algoritmo. Sem rastreamento. Ninguém vivendo da sua atenção.</string>

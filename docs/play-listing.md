@@ -547,6 +547,72 @@ Basta! Retome sua atenção.
 
 ---
 
+## Notas de la versión 2.1.0 (versionCode 210)
+
+Máx. 500 caracteres por idioma. La primera nota responde a la reseña del
+Alcatel 5H Plus (18-11-2026): la racha se perdía en móviles que cierran las
+apps en segundo plano.
+
+```
+<es-ES>
+• Tu racha ya no se pierde si tu móvil cierra Basta! en segundo plano. Si pasa, te explicamos cómo evitarlo.
+• Pro: elige tus descansos, hasta 3 al día de 5, 10 o 15 minutos.
+• Mejoras y correcciones.
+</es-ES>
+<es-419>
+• Tu racha ya no se pierde si tu celular cierra Basta! en segundo plano. Si pasa, te explicamos cómo evitarlo.
+• Pro: elige tus descansos, hasta 3 al día de 5, 10 o 15 minutos.
+• Mejoras y correcciones.
+</es-419>
+<es-US>
+• Tu racha ya no se pierde si tu celular cierra Basta! en segundo plano. Si pasa, te explicamos cómo evitarlo.
+• Pro: elige tus descansos, hasta 3 al día de 5, 10 o 15 minutos.
+• Mejoras y correcciones.
+</es-US>
+<en-US>
+• Your streak no longer resets if your phone closes Basta! in the background. If it happens, we show you how to prevent it.
+• Pro: set your own breaks, up to 3 a day of 5, 10 or 15 minutes.
+• Improvements and fixes.
+</en-US>
+<en-GB>
+• Your streak no longer resets if your phone closes Basta! in the background. If it happens, we show you how to prevent it.
+• Pro: set your own breaks, up to 3 a day of 5, 10 or 15 minutes.
+• Improvements and fixes.
+</en-GB>
+<fr-FR>
+• Ta série n'est plus perdue si ton téléphone ferme Basta! en arrière-plan. Si ça arrive, on t'explique comment l'éviter.
+• Pro : choisis tes pauses, jusqu'à 3 par jour de 5, 10 ou 15 minutes.
+• Améliorations et corrections.
+</fr-FR>
+<fr-CA>
+• Ta série n'est plus perdue si ton téléphone ferme Basta! en arrière-plan. Si ça arrive, on t'explique comment l'éviter.
+• Pro : choisis tes pauses, jusqu'à 3 par jour de 5, 10 ou 15 minutes.
+• Améliorations et corrections.
+</fr-CA>
+<de-DE>
+• Deine Serie geht nicht mehr verloren, wenn dein Handy Basta! im Hintergrund schließt. Falls doch, zeigen wir dir, wie du es verhinderst.
+• Pro: Wähle deine Pausen selbst, bis zu 3 am Tag mit 5, 10 oder 15 Minuten.
+• Verbesserungen und Fehlerbehebungen.
+</de-DE>
+<it-IT>
+• La tua serie non si perde più se il telefono chiude Basta! in background. Se succede, ti spieghiamo come evitarlo.
+• Pro: scegli le tue pause, fino a 3 al giorno da 5, 10 o 15 minuti.
+• Miglioramenti e correzioni.
+</it-IT>
+<pt-BR>
+• Sua sequência não se perde mais se o celular fechar o Basta! em segundo plano. Se acontecer, mostramos como evitar.
+• Pro: escolha suas pausas, até 3 por dia de 5, 10 ou 15 minutos.
+• Melhorias e correções.
+</pt-BR>
+<pt-PT>
+• A tua sequência já não se perde se o telemóvel fechar o Basta! em segundo plano. Se acontecer, mostramos como evitar.
+• Pro: escolhe as tuas pausas, até 3 por dia de 5, 10 ou 15 minutos.
+• Melhorias e correções.
+</pt-PT>
+```
+
+---
+
 ## Notas de la versión 2.0.9 (versionCode 209)
 
 Máx. 500 caracteres por idioma. Mismo icono que la ficha de Play (huevo con

@@ -30,12 +30,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -51,21 +55,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Paywall full-screen del único SKU one-time (Basta! Pro). El precio se
- * lee de [Premium.priceLabel] (set por Play Billing tras queryProductDetails)
- * con fallback a [Premium.fallbackPrice]. No hay tiers, ni trial, ni selección:
- * la decisión es comprar o no.
+ * Full-screen Pro paywall.
  *
- * Durante la ventana Founder (hasta [Premium.FOUNDER_CUTOFF_MS]) se renderiza
- * un banner de ancla mostrando que el precio sube tras esa fecha, para que
- * la oferta actual se perciba como ventajosa sin trucos.
+ * During the Founder window (until [Premium.FOUNDER_CUTOFF_MS]) there is one
+ * offer: lifetime Pro at the Founder price, plus a banner announcing the
+ * prices that apply from the cutoff. From the cutoff the user picks between
+ * the annual subscription and lifetime Pro. Prices come from Play Billing
+ * ([Premium.annualPriceLabel], [Premium.priceLabel]) with constant fallbacks.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PremiumPaywallScreen(
     onClose: () -> Unit,
     onContinueFree: () -> Unit,
-    onPurchase: () -> Unit,
+    onPurchase: (Premium.Plan) -> Unit,
     onRestore: () -> Unit,
     nextFreeSpecies: MascotSpecies? = null
 ) {
@@ -74,8 +77,13 @@ internal fun PremiumPaywallScreen(
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // Fallback: si no se pasó la especie, leer la actual desde Collection.
     val freeSpecies = nextFreeSpecies ?: Collection.currentSpecies(ctx)
-    val price = Premium.priceLabel ?: Premium.fallbackPrice()
-    val inFounderWindow = System.currentTimeMillis() < Premium.FOUNDER_CUTOFF_MS
+    val inFounderWindow = Premium.isFounderWindow(System.currentTimeMillis())
+    val lifetimePrice = Premium.priceLabel ?: Premium.fallbackPrice()
+    val annualPrice = Premium.annualPriceLabel ?: Premium.ANNUAL_PRICE
+    // Annual is preselected after the cutoff; before it, only lifetime exists.
+    var selectedPlan by remember {
+        mutableStateOf(if (inFounderWindow) Premium.Plan.LIFETIME else Premium.Plan.ANNUAL)
+    }
 
     Scaffold(
         topBar = {
@@ -96,10 +104,15 @@ internal fun PremiumPaywallScreen(
         },
         bottomBar = {
             StickyCta(
-                price = price,
+                price = if (selectedPlan == Premium.Plan.ANNUAL)
+                    stringResource(R.string.price_per_year, annualPrice) else lifetimePrice,
+                caption = stringResource(
+                    if (selectedPlan == Premium.Plan.ANNUAL) R.string.paywall_annual_terms
+                    else R.string.paywall_one_time
+                ),
                 onPurchase = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    onPurchase()
+                    onPurchase(selectedPlan)
                 }
             )
         }
@@ -138,6 +151,14 @@ internal fun PremiumPaywallScreen(
             if (inFounderWindow) {
                 Spacer(Modifier.height(20.dp))
                 FounderAnchorBanner()
+            } else {
+                Spacer(Modifier.height(20.dp))
+                PlanPicker(
+                    selected = selectedPlan,
+                    annualPrice = annualPrice,
+                    lifetimePrice = lifetimePrice,
+                    onSelect = { selectedPlan = it }
+                )
             }
 
             Spacer(Modifier.height(28.dp))
@@ -367,6 +388,7 @@ private fun ComparisonCell(text: String, isCheck: Boolean, accent: Boolean) {
 @Composable
 private fun StickyCta(
     price: String,
+    caption: String,
     onPurchase: () -> Unit
 ) {
     Surface(
@@ -399,18 +421,19 @@ private fun StickyCta(
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                text = stringResource(R.string.paywall_one_time),
+                text = caption,
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
             )
         }
     }
 }
 
 /**
- * Banner de ancla mostrado en el paywall solo durante la ventana Founder.
- * Comunica que el precio actual es promocional ("sube a 8,99€ a partir del 1 ene 2027")
- * sin trucos: la fecha de cutoff es pública y fija en [Premium.FOUNDER_CUTOFF_MS].
+ * Anchor banner shown only during the Founder window. Announces the prices
+ * from the cutoff (annual or lifetime) against today's Founder price, with no
+ * tricks: the cutoff date is public and fixed in [Premium.FOUNDER_CUTOFF_MS].
  */
 @Composable
 private fun FounderAnchorBanner() {
@@ -459,8 +482,12 @@ private fun FounderAnchorBanner() {
                 Text(
                     text = stringResource(
                         R.string.paywall_founder_banner_body,
-                        Premium.POST_FOUNDER_PRICE,
-                        cutoffDate
+                        cutoffDate,
+                        Premium.ANNUAL_PRICE,
+                        Premium.LIFETIME_PRICE,
+                        // All three from the same constants so the sentence
+                        // never mixes the local currency with euros.
+                        Premium.FOUNDER_PRICE
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -516,5 +543,86 @@ private fun PaywallPrivacyBullet(text: String) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+/**
+ * Plan choice shown from the cutoff: annual subscription or lifetime. Two
+ * selectable cards; the CTA below buys whichever is selected.
+ */
+@Composable
+private fun PlanPicker(
+    selected: Premium.Plan,
+    annualPrice: String,
+    lifetimePrice: String,
+    onSelect: (Premium.Plan) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        PlanOption(
+            title = stringResource(R.string.plan_annual_title),
+            price = stringResource(R.string.price_per_year, annualPrice),
+            note = stringResource(R.string.plan_annual_note),
+            selected = selected == Premium.Plan.ANNUAL,
+            onClick = { onSelect(Premium.Plan.ANNUAL) }
+        )
+        PlanOption(
+            title = stringResource(R.string.plan_lifetime_title),
+            price = lifetimePrice,
+            note = stringResource(R.string.plan_lifetime_note),
+            selected = selected == Premium.Plan.LIFETIME,
+            onClick = { onSelect(Premium.Plan.LIFETIME) }
+        )
+    }
+}
+
+@Composable
+private fun PlanOption(
+    title: String,
+    price: String,
+    note: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Surface(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(
+                width = if (selected) 2.dp else 1.dp,
+                color = if (selected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.outlineVariant,
+                shape = shape
+            ),
+        shape = shape,
+        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+                else MaterialTheme.colorScheme.surface
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RadioButton(selected = selected, onClick = null)
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = price,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
     }
 }

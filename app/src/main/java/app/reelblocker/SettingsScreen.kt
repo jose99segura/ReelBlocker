@@ -616,7 +616,10 @@ private fun ProUpsellCard(onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = stringResource(R.string.settings_row_pro_off_subtitle),
+                    text = stringResource(
+                        if (Premium.isFounderWindow(System.currentTimeMillis())) R.string.settings_row_pro_off_subtitle
+                        else R.string.settings_row_pro_off_subtitle_plans
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                 )

@@ -332,6 +332,7 @@
     <string name="settings_row_pro_on_subtitle_generic">Hai accesso a tutte le opzioni avanzate</string>
     <string name="settings_row_pro_off_title">Scopri i vantaggi Pro</string>
     <string name="settings_row_pro_off_subtitle">Pagamento unico — nessun abbonamento</string>
+    <string name="settings_row_pro_off_subtitle_plans">Annuale o pagamento unico, scegli tu</string>
     <string name="settings_row_restore_title">Ripristina acquisto</string>
     <string name="settings_row_restore_subtitle">Se hai già pagato Pro su un altro dispositivo o dopo una reinstallazione</string>
 
@@ -458,7 +459,15 @@
     <string name="cd_paywall_close">Chiudi</string>
 
     <string name="paywall_founder_banner_title">Edizione Founder</string>
-    <string name="paywall_founder_banner_body">Il prezzo sale a %1$s dal %2$s</string>
+    <string name="paywall_founder_banner_body">Dal %1$s: %2$s/anno o %3$s a vita. Diventa Founder oggi per %4$s, per sempre.</string>
+
+    <!-- Plans from the Founder cutoff (annual + lifetime) -->
+    <string name="price_per_year">%1$s/anno</string>
+    <string name="paywall_annual_terms">Si rinnova ogni anno. Annulla quando vuoi su Google Play.</string>
+    <string name="plan_annual_title">Annuale</string>
+    <string name="plan_annual_note">Tutto Pro, si rinnova ogni anno</string>
+    <string name="plan_lifetime_title">A vita</string>
+    <string name="plan_lifetime_note">Paghi una volta, Pro per sempre</string>
     <string name="settings_app_status_blocking">Blocca i Reels</string>
     <string name="settings_app_status_disabled">Disattivato</string>
     <string name="settings_app_status_show_advanced">Opzioni avanzate</string>

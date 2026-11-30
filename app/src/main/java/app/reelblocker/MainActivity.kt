@@ -320,8 +320,8 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
             PremiumPaywallScreen(
                 onClose = { showPaywall = false },
                 onContinueFree = { showPaywall = false },
-                onPurchase = {
-                    (ctx as? Activity)?.let { Premium.launchPurchase(it) }
+                onPurchase = { plan ->
+                    (ctx as? Activity)?.let { Premium.launchPurchase(it, plan) }
                     showPaywall = false
                 },
                 onRestore = {

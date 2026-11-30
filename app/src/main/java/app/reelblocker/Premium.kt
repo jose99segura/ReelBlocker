@@ -37,25 +37,34 @@ object Premium {
     private const val KEY_PURCHASE_DATE_MS = "pro_purchase_date_ms"
     private const val KEY_IS_FOUNDER = "pro_is_founder"
 
-    /** Precio durante la ventana Founder (display fallback). */
+    /** Lifetime price during the Founder window (display fallback). */
     const val FOUNDER_PRICE = "5,99 €"
 
-    /** Precio post-cutoff. Anchor mostrado en el banner Founder y fallback
-     *  cuando la ventana ha pasado. */
-    const val POST_FOUNDER_PRICE = "8,99 €"
-
     /**
-     * Fallback display si Play Billing aún no ha devuelto ProductDetails.
-     * Se ajusta automáticamente cuando la ventana Founder pasa, para que el
-     * fallback siempre coincida con lo que Play Console debería estar
-     * cobrando (el dev tiene que subir Play Console al pasar la ventana).
+     * From [FOUNDER_CUTOFF_MS] Pro is sold two ways: an annual subscription
+     * and the existing one-time product at a higher lifetime price. These are
+     * display fallbacks and the anchor in the Founder banner; the real prices
+     * come from Play Billing. Play Console must match them: basta_pro goes to
+     * 24,99 € on 2027-01-01 and basta_pro_annual is created at 14,99 €/year.
      */
-    fun fallbackPrice(): String =
-        if (System.currentTimeMillis() < FOUNDER_CUTOFF_MS) FOUNDER_PRICE
-        else POST_FOUNDER_PRICE
+    const val LIFETIME_PRICE = "24,99 €"
+    const val ANNUAL_PRICE = "14,99 €"
 
-    /** Product ID configurado en Play Console. */
+    /** The two ways to buy Pro once the Founder window has closed. */
+    enum class Plan { ANNUAL, LIFETIME }
+
+    /** Before the cutoff only the Founder one-time offer is sold. */
+    fun isFounderWindow(nowMs: Long): Boolean = nowMs < FOUNDER_CUTOFF_MS
+
+    /** Lifetime fallback: the Founder price before the cutoff, the full one after. */
+    fun fallbackPrice(nowMs: Long = System.currentTimeMillis()): String =
+        if (isFounderWindow(nowMs)) FOUNDER_PRICE else LIFETIME_PRICE
+
+    /** One-time product (lifetime Pro) configured in Play Console. */
     const val PRO_PRODUCT_ID = "basta_pro"
+
+    /** Annual subscription configured in Play Console (base plan, auto-renewing). */
+    const val ANNUAL_PRODUCT_ID = "basta_pro_annual"
 
     /**
      * Founder Edition cutoff. Cualquier compra de Pro antes de este instante
@@ -75,11 +84,16 @@ object Premium {
     /** Estado vivo para Compose. */
     var isProLive by mutableStateOf(false)
         private set
+    /** Lifetime (one-time) price from Play, formatted. */
     var priceLabel by mutableStateOf<String?>(null)
+        private set
+    /** Annual subscription price from Play, formatted (per year). */
+    var annualPriceLabel by mutableStateOf<String?>(null)
         private set
 
     private var billingClient: BillingClient? = null
     private var productDetails: ProductDetails? = null
+    private var annualDetails: ProductDetails? = null
     private var appContext: Context? = null
 
     // ---- Cache persistente (lo que lee BlockerService) ----
@@ -168,19 +182,10 @@ object Premium {
 
     private fun queryProductDetails() {
         val client = billingClient ?: return
-        val params = QueryProductDetailsParams.newBuilder()
-            .setProductList(
-                listOf(
-                    QueryProductDetailsParams.Product.newBuilder()
-                        .setProductId(PRO_PRODUCT_ID)
-                        .setProductType(BillingClient.ProductType.INAPP)
-                        .build()
-                )
-            )
-            .build()
+        // One query per product type: Play rejects lists that mix INAPP and SUBS.
         // Billing 8+: the callback delivers a QueryProductDetailsResult, which
         // also carries the products Play could not fetch, instead of a bare list.
-        client.queryProductDetailsAsync(params) { result, queryResult ->
+        client.queryProductDetailsAsync(productQuery(PRO_PRODUCT_ID, BillingClient.ProductType.INAPP)) { result, queryResult ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                 val details = queryResult.productDetailsList.firstOrNull()
                 productDetails = details
@@ -188,29 +193,83 @@ object Premium {
                 // the singular getter stays as a fallback for simple products.
                 priceLabel = details?.oneTimePurchaseOfferDetailsList?.firstOrNull()?.formattedPrice
                     ?: details?.oneTimePurchaseOfferDetails?.formattedPrice
-                Log.d(TAG, "ProductDetails: precio=$priceLabel")
+                Log.d(TAG, "ProductDetails lifetime: precio=$priceLabel")
             } else {
-                Log.w(TAG, "queryProductDetails fallo: ${result.responseCode}")
+                Log.w(TAG, "queryProductDetails INAPP fallo: ${result.responseCode}")
+            }
+        }
+        client.queryProductDetailsAsync(productQuery(ANNUAL_PRODUCT_ID, BillingClient.ProductType.SUBS)) { result, queryResult ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                val details = queryResult.productDetailsList.firstOrNull()
+                annualDetails = details
+                // The base plan's last pricing phase is the recurring price
+                // (earlier phases would be intro offers, which we don't run).
+                annualPriceLabel = baseOffer(details)?.pricingPhases?.pricingPhaseList
+                    ?.lastOrNull()?.formattedPrice
+                Log.d(TAG, "ProductDetails annual: precio=$annualPriceLabel")
+            } else {
+                Log.w(TAG, "queryProductDetails SUBS fallo: ${result.responseCode}")
             }
         }
     }
 
-    /** Consulta las compras existentes. Restaura Pro o lo quita si no hay. */
+    private fun productQuery(id: String, type: String) =
+        QueryProductDetailsParams.newBuilder()
+            .setProductList(
+                listOf(
+                    QueryProductDetailsParams.Product.newBuilder()
+                        .setProductId(id)
+                        .setProductType(type)
+                        .build()
+                )
+            )
+            .build()
+
+    /** The auto-renewing base plan offer (no offer id), else whatever Play returned first. */
+    private fun baseOffer(details: ProductDetails?): ProductDetails.SubscriptionOfferDetails? {
+        val offers = details?.subscriptionOfferDetails ?: return null
+        return offers.firstOrNull { it.offerId == null } ?: offers.firstOrNull()
+    }
+
+    /**
+     * Pure ownership rule. Pro is owned if either the lifetime product or the
+     * annual subscription shows up as purchased. A lapsed subscription simply
+     * stops being returned by Play, so it drops out on its own.
+     */
+    fun ownsPro(purchased: List<List<String>>): Boolean =
+        purchased.any { products -> PRO_PRODUCT_ID in products || ANNUAL_PRODUCT_ID in products }
+
+    /**
+     * Queries existing purchases of both types. Restores Pro if either is
+     * owned; revokes it only when both queries succeeded and neither is, so a
+     * failed SUBS query can never strip a lifetime buyer (or the reverse).
+     */
     fun refreshPurchases(ctx: Context) {
         val client = billingClient ?: return
-        val params = QueryPurchasesParams.newBuilder()
+        val inappParams = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.INAPP)
             .build()
-        client.queryPurchasesAsync(params) { result, purchases ->
-            if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryPurchasesAsync
-            val owned = purchases.any {
-                it.products.contains(PRO_PRODUCT_ID) &&
-                    it.purchaseState == Purchase.PurchaseState.PURCHASED
-            }
-            if (owned) {
-                purchases.forEach { handlePurchase(it) }
-            } else {
-                revokePro(ctx)
+        val subsParams = QueryPurchasesParams.newBuilder()
+            .setProductType(BillingClient.ProductType.SUBS)
+            .build()
+        client.queryPurchasesAsync(inappParams) { inappResult, inapp ->
+            if (inappResult.responseCode != BillingClient.BillingResponseCode.OK) return@queryPurchasesAsync
+            client.queryPurchasesAsync(subsParams) { subsResult, subs ->
+                if (subsResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                    // Still honour a lifetime purchase even if SUBS failed.
+                    inapp.forEach { handlePurchase(it) }
+                    return@queryPurchasesAsync
+                }
+                val all = inapp + subs
+                val owned = ownsPro(
+                    all.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+                        .map { it.products }
+                )
+                if (owned) {
+                    all.forEach { handlePurchase(it) }
+                } else {
+                    revokePro(ctx)
+                }
             }
         }
     }
@@ -222,23 +281,39 @@ object Premium {
      * mantener el paywall abierto y enseñar feedback en lugar de cerrarlo en
      * silencio.
      */
-    fun launchPurchase(activity: Activity): Boolean {
+    fun launchPurchase(activity: Activity, plan: Plan = Plan.LIFETIME): Boolean {
         val client = billingClient ?: run {
             Log.w(TAG, "launchPurchase: BillingClient no inicializado")
             return false
         }
-        val details = productDetails ?: run {
-            Log.w(TAG, "launchPurchase: ProductDetails aun no cargado")
-            return false
+        val productParams = when (plan) {
+            Plan.LIFETIME -> {
+                val details = productDetails ?: run {
+                    Log.w(TAG, "launchPurchase: lifetime ProductDetails aun no cargado")
+                    return false
+                }
+                BillingFlowParams.ProductDetailsParams.newBuilder()
+                    .setProductDetails(details)
+                    .build()
+            }
+            Plan.ANNUAL -> {
+                val details = annualDetails ?: run {
+                    Log.w(TAG, "launchPurchase: annual ProductDetails aun no cargado")
+                    return false
+                }
+                // Subscriptions must name the offer (base plan) being bought.
+                val offerToken = baseOffer(details)?.offerToken ?: run {
+                    Log.w(TAG, "launchPurchase: annual sin offerToken")
+                    return false
+                }
+                BillingFlowParams.ProductDetailsParams.newBuilder()
+                    .setProductDetails(details)
+                    .setOfferToken(offerToken)
+                    .build()
+            }
         }
         val params = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(
-                listOf(
-                    BillingFlowParams.ProductDetailsParams.newBuilder()
-                        .setProductDetails(details)
-                        .build()
-                )
-            )
+            .setProductDetailsParamsList(listOf(productParams))
             .build()
         val result = client.launchBillingFlow(activity, params)
         if (result.responseCode != BillingClient.BillingResponseCode.OK) {

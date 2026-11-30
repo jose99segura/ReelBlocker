@@ -808,7 +808,13 @@ private fun LockedCard(tab: StatsTab, onUnlock: () -> Unit, modifier: Modifier =
         StatsTab.APPS -> R.string.stats_locked_apps_title to R.string.stats_locked_apps_body
         else -> R.string.stats_locked_habits_title to R.string.stats_locked_habits_body
     }
-    val price = Premium.priceLabel ?: Premium.fallbackPrice()
+    // Before the cutoff: the Founder lifetime price. After it: the cheapest
+    // entry, the annual plan per year (the paywall then offers both).
+    val price = if (Premium.isFounderWindow(System.currentTimeMillis())) {
+        Premium.priceLabel ?: Premium.fallbackPrice()
+    } else {
+        stringResource(R.string.price_per_year, Premium.annualPriceLabel ?: Premium.ANNUAL_PRICE)
+    }
     Surface(
         modifier = modifier
             .fillMaxWidth()

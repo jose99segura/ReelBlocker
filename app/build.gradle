@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 // Carga keystore.properties si existe (no commiteado). Sin este archivo,
@@ -9,6 +10,24 @@ def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+// RevenueCat public Google SDK key ("goog_..."). Not committed: set
+// revenuecat.apiKey in local.properties (gitignored) or pass
+// -PREVENUECAT_API_KEY=... . Release builds refuse to run without it (below);
+// a debug build without it crashes on launch with a clear message (Premium.init).
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+def revenueCatApiKey = (localProperties.getProperty("revenuecat.apiKey")
+        ?: (project.findProperty("REVENUECAT_API_KEY") ?: "")).toString().trim()
+gradle.taskGraph.whenReady { graph ->
+    def releaseTask = graph.allTasks.any { it.project == project && it.name.toLowerCase().contains("release") }
+    if (releaseTask && !revenueCatApiKey.startsWith("goog_")) {
+        throw new GradleException("RevenueCat API key missing: add revenuecat.apiKey=goog_... to local.properties")
+    }
 }
 
 android {
@@ -24,6 +43,8 @@ android {
         // hotfixes (e.g. 1.1 → 110, hotfix → 111) sin saltos raros.
         versionCode 210
         versionName "2.1.0"
+
+        buildConfigField "String", "REVENUECAT_API_KEY", "\"${revenueCatApiKey}\""
     }
 
     signingConfigs {
@@ -66,16 +87,16 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = '17'
-    }
 
     buildFeatures {
         compose = true
         buildConfig = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = '1.5.14'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
@@ -93,16 +114,19 @@ dependencies {
     implementation 'androidx.compose.material3:material3'
     implementation 'androidx.compose.material:material-icons-extended'
 
-    // Play Billing 9.x (Play requires >= 8.0.0 from 2026-11-01).
-    // Plain 'billing', not 'billing-ktx': the ktx artifact pulls kotlin-stdlib
-    // 2.2.x, which the Kotlin 1.9.24 compiler used here cannot read. Nothing in
-    // this app uses the ktx coroutine extensions, so the Java API is enough.
+    // Play Billing 9.x (Play requires >= 8.0.0 from 2026-11-01). Purchases go
+    // through RevenueCat below; declared explicitly so the version stays pinned
+    // to the one RevenueCat 11.x is built against.
     implementation 'com.android.billingclient:billing:9.1.0'
 
-    // In-app review prompt (day-7 streak milestone). Plain 'review', not
-    // 'review-ktx', for the same reason as billing above: the ktx artifact
-    // needs a newer kotlin-stdlib than this project's Kotlin 1.9.24 compiler
-    // can read. The Task<ReviewInfo> callback API is enough here.
+    // RevenueCat on top of Play Billing: validates purchases with Play and
+    // exposes the "pro" entitlement, so revenue can be verified by third
+    // parties (TrustMRR has no Google Play connector). 11.x pairs with
+    // Billing 9.1.0 and needs Kotlin 2.2 (root build.gradle).
+    implementation 'com.revenuecat.purchases:purchases:11.4.3'
+
+    // In-app review prompt (from day 3 of the streak). Plain 'review': the
+    // Task<ReviewInfo> callback API is enough here.
     implementation 'com.google.android.play:review:2.0.2'
 
     // Trabajo diario en segundo plano: avanza la racha aunque el usuario no

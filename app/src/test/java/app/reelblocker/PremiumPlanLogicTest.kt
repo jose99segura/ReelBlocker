@@ -31,14 +31,22 @@ class PremiumPlanLogicTest {
     }
 
     @Test
-    fun either_product_grants_pro() {
-        assertTrue(Premium.ownsPro(listOf(listOf(Premium.PRO_PRODUCT_ID))))
-        assertTrue(Premium.ownsPro(listOf(listOf(Premium.ANNUAL_PRODUCT_ID))))
+    fun pro_entitlement_grants_pro() {
+        assertTrue(Premium.hasPro(setOf(Premium.ENTITLEMENT_ID)))
+        assertTrue(Premium.hasPro(setOf("other", Premium.ENTITLEMENT_ID)))
     }
 
     @Test
-    fun nothing_owned_means_no_pro() {
-        assertFalse(Premium.ownsPro(emptyList()))
-        assertFalse(Premium.ownsPro(listOf(listOf("some_other_product"))))
+    fun no_pro_entitlement_means_no_pro() {
+        assertFalse(Premium.hasPro(emptySet()))
+        assertFalse(Premium.hasPro(setOf("some_other_entitlement")))
+    }
+
+    @Test
+    fun only_google_public_keys_are_accepted() {
+        assertTrue(Premium.isApiKeyValid("goog_AbCdEfGhIjKlMnOp"))
+        assertFalse(Premium.isApiKeyValid(""))
+        assertFalse(Premium.isApiKeyValid("appl_AbCdEfGhIjKlMnOp"))
+        assertFalse(Premium.isApiKeyValid("goog_"))
     }
 }

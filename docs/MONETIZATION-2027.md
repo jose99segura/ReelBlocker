@@ -23,6 +23,60 @@ Manual steps in Play Console (the user's, not automated):
 3. **2027-01-01:** raise `basta_pro` to 24,99 € (applies the moment it is saved — not before), and
    change the store listing lines that say "one-time payment, no subscription" in every locale.
 
+## RevenueCat (decided 2026-11-30, same January release)
+
+Why: TrustMRR verifies revenue only through Stripe, Lemon Squeezy, Polar, Dodo, Paddle, RevenueCat,
+Superwall, App Store and Creem — not Google Play. Routing Play purchases through RevenueCat makes
+Basta!'s subscription + lifetime revenue verifiable, so it can be listed around February.
+
+What changed in the app:
+
+- `Premium.kt` uses the RevenueCat SDK (`com.revenuecat.purchases:purchases:11.4.3`) instead of
+  BillingClient. Same public API (`isPro`, `isProLive`, `priceLabel`, `annualPriceLabel`,
+  `launchPurchase(activity, plan)`, `restore`, Founder stamping in `grantPro`, the
+  `is_pro_purchased` cache BlockerService reads). Pro = entitlement `pro` active.
+- Prices and packages come from the **current offering**: its `$rc_annual` package (annual) and
+  `$rc_lifetime` package (lifetime).
+- First launch after the update calls `syncPurchases()` once (`revenuecat_synced` pref) so existing
+  one-time buyers and Founders are sent to RevenueCat and keep Pro; Pro is never revoked during that
+  launch.
+- RevenueCat 11.x needs Kotlin 2.2 and Billing 9.1.0: the project moved from Kotlin 1.9.24 to 2.2.21
+  and to the `org.jetbrains.kotlin.plugin.compose` Gradle plugin (no more `composeOptions`).
+- The public SDK key is not committed: `revenuecat.apiKey=goog_...` in `local.properties` (or
+  `-PREVENUECAT_API_KEY=`). Release builds refuse to run without it; a debug build without it
+  crashes on launch with a clear message.
+
+Jose's manual steps (in this order, before the mid-December release):
+
+1. Play Console: create the subscription `basta_pro_annual` (auto-renewing yearly base plan,
+   14,99 €, no trial) and activate it. Keep `basta_pro` as is until 2027-01-01.
+2. RevenueCat: create an account and a project "Basta!", add a **Google Play** app with package
+   `app.reelblocker`.
+3. Google Cloud: create a service account with access to the Play Developer API, download its JSON
+   key, and in Play Console → Users and permissions invite that service account with financial data
+   and order management permissions. Upload the JSON to RevenueCat (Play app → Service account
+   credentials). Credentials can take up to ~36 h to become valid.
+4. RevenueCat → Product catalog: import products `basta_pro` (one-time, **non-consumable**) and
+   `basta_pro_annual` (subscription, base plan).
+5. RevenueCat → Entitlements: create `pro` and attach both products.
+6. RevenueCat → Offerings: create offering `default`, mark it **current**, add package `$rc_annual`
+   → `basta_pro_annual` and package `$rc_lifetime` → `basta_pro`.
+7. RevenueCat → API keys: copy the **public Google** key (`goog_...`) into `local.properties` as
+   `revenuecat.apiKey=goog_...`. Never the secret key.
+8. Optional: RevenueCat → Google Real-Time Developer Notifications (Pub/Sub topic) so renewals and
+   cancellations update in real time.
+9. Test with a licence tester before release: lifetime purchase, annual purchase, restore, and an
+   existing buyer's phone updating from 2.1.0 (Pro must survive).
+10. TrustMRR (around February): connect RevenueCat with a read-only key.
+
+Proposed text for `CLAUDE.md` (not applied — another session asked for it, and CLAUDE.md edits
+should come from Jose or the main session): in "Monetization model", add "Purchases go through
+RevenueCat (entitlement `pro`, current offering with `$rc_annual` and `$rc_lifetime`); the public
+key lives in `local.properties` as `revenuecat.apiKey`." In "Architecture → State", change the
+`Premium.kt` line to "RevenueCat wrapper (on top of Play Billing) for Pro: annual subscription or
+lifetime; caches `is_pro_purchased` for BlockerService." In "Build / run", note Kotlin 2.2.21 with
+the Compose compiler Gradle plugin and the required `revenuecat.apiKey`.
+
 ## Previous status
 
 Originally a proposal: it contradicted the "one-time IAP only, no subscription" rule in `CLAUDE.md`.

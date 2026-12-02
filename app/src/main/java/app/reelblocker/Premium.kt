@@ -87,14 +87,15 @@ object Premium {
      * "Founder · Pro since X" en lugar de "Pro since X"). Crea urgencia
      * legítima al lanzamiento sin truco — la fecha es pública y fija.
      *
-     * 1_798_761_600_000L = 2027-01-01 00:00:00 UTC (the price rises from
+     * Originally 2027-01-01; now 1_797_292_800_000L = 2026-12-15 00:00:00 UTC (the price rises from
      * this instant on). Adjust before release if the launch moves.
      * Sin servidor, esto es lo más honesto que se puede hacer.
      *
      * Verificación rápida del valor:
      *   [DateTimeOffset]::FromUnixTimeMilliseconds(1798761600000).UtcDateTime
      */
-    const val FOUNDER_CUTOFF_MS = 1_798_761_600_000L
+    // 2026-12-15T00:00:00Z: moved forward from 1 January 2027 (decided 2026-12-02).
+    const val FOUNDER_CUTOFF_MS = 1_797_292_800_000L
 
     /** Estado vivo para Compose. */
     var isProLive by mutableStateOf(false)

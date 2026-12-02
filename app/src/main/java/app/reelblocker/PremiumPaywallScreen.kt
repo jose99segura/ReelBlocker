@@ -81,6 +81,7 @@ internal fun PremiumPaywallScreen(
     val freeSpecies = nextFreeSpecies ?: Collection.currentSpecies(ctx)
     // 3.0 sells only the Founder purchase; the plan picker returns in 3.1.
     val inFounderWindow = true
+    val showFounderBanner = Premium.isFounderWindow(System.currentTimeMillis())
     val founderPrice = Premium.priceLabel ?: Premium.FOUNDER_PRICE
     val annualPrice = Premium.annualPriceLabel ?: Premium.ANNUAL_PRICE
     val monthlyPrice = Premium.monthlyPriceLabel ?: Premium.MONTHLY_PRICE
@@ -159,8 +160,12 @@ internal fun PremiumPaywallScreen(
             ProMascotHero()
 
             if (inFounderWindow) {
-                Spacer(Modifier.height(20.dp))
-                FounderAnchorBanner()
+                // After the cutoff this build still sells the lifetime purchase
+                // (3.1 brings the plans), so the dated banner would be stale.
+                if (showFounderBanner) {
+                    Spacer(Modifier.height(20.dp))
+                    FounderAnchorBanner()
+                }
             } else {
                 Spacer(Modifier.height(20.dp))
                 PlanPicker(

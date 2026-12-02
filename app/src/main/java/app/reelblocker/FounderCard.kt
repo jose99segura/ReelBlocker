@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Home card for the last weeks of the Founder window: honest countdown to the
- * public 2027-01-01 price change, CTA opens the paywall. See [FounderCountdown].
+ * public 2026-12-15 price change, CTA opens the paywall. See [FounderCountdown].
  */
 @Composable
 internal fun FounderCountdownCard(

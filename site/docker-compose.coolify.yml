@@ -4,7 +4,9 @@ x-logging: &default-logging
   options: { max-size: "10m", max-file: "3" }
 
 services:
-  web:
+  # Named `app` like the basta-scroll service this replaced, so the domains
+  # Coolify attaches to it carry over.
+  app:
     build:
       context: .
       args:

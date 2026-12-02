@@ -58,7 +58,7 @@ function orgGraph() {
       name: 'Basta!',
       alternateName: ['Basta! Reel Blocker', 'bastareels.com'],
       url: SITE.origin + '/',
-      logo: { '@type': 'ImageObject', url: abs('/img/icon-192.png'), width: 192, height: 192 },
+      logo: { '@type': 'ImageObject', url: abs('/img/icon-512.png'), width: 512, height: 512 },
       email: SITE.email,
       founder: { '@id': PERSON_ID },
       sameAs: [SITE.playBase, SITE.github],
@@ -89,7 +89,7 @@ function appSchema(c) {
     url: SITE.playBase,
     downloadUrl: SITE.playBase,
     installUrl: SITE.playBase,
-    image: abs('/img/icon-192.png'),
+    image: abs('/img/icon-512.png'),
     inLanguage: LANGS,
     author: { '@id': PERSON_ID },
     publisher: { '@id': ORG_ID },
@@ -120,6 +120,12 @@ function breadcrumb(c, trail) {
   };
 }
 
+// ---------- theme (light / dark / follow the OS) ----------
+const THEME_LABEL = { en: 'Switch light/dark mode', es: 'Cambiar modo claro/oscuro', fr: 'Basculer mode clair/sombre', de: 'Hell-/Dunkelmodus wechseln', it: 'Cambia tema chiaro/scuro', pt: 'Alternar modo claro/escuro' };
+// Runs in <head> before first paint so a stored choice never flashes.
+const THEME_BOOT = "try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}";
+const THEME_TOGGLE = "document.querySelector('.theme').addEventListener('click',function(){var d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})";
+
 // ---------- shared chrome ----------
 function playBadge(c, campaign, extraClass = '') {
   return `<a class="play ${extraClass}" href="${esc(playUrl(c.lang, campaign))}" data-umami-event="play-click" data-umami-event-campaign="${esc(campaign)}" rel="noopener">
@@ -134,10 +140,11 @@ function header(c, key) {
   }).join('');
   return `<a class="skip" href="#main">${esc(c.ui.skip)}</a>
 <header class="top"><div class="wrap top-in">
-<a class="brand" href="/${c.lang}/" aria-label="Basta! – ${esc(c.ui.home)}"><img src="/img/icon-96.webp" width="36" height="36" alt=""><span>Basta<b>!</b></span></a>
+<a class="brand" href="/${c.lang}/" aria-label="Basta! – ${esc(c.ui.home)}"><img src="/img/mark-egg.webp" width="30" height="34" alt=""><span>Basta<b>!</b></span></a>
 <nav class="topnav" aria-label="${esc(c.ui.menu)}">
 <a href="/${c.lang}/#how">${esc(c.ui.nav.how)}</a><a href="/${c.lang}/#pricing">${esc(c.ui.nav.pricing)}</a><a href="/${c.lang}/#guides">${esc(c.ui.nav.guides)}</a><a href="/${c.lang}/#faq">${esc(c.ui.nav.faq)}</a>
 </nav>
+<button class="theme" type="button" aria-label="${esc(THEME_LABEL[c.lang])}" title="${esc(THEME_LABEL[c.lang])}"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button>
 <details class="lang"><summary aria-label="${esc(c.ui.langLabel)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8Zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg><span>${c.lang.toUpperCase()}</span></summary><div class="lang-menu">${langLinks}</div></details>
 </div></header>`;
 }
@@ -146,7 +153,7 @@ function footer(c, key) {
   const guides = Object.keys(c.guides).map((g) => `<li><a href="${pathFor(c.lang, g)}">${esc(c.guides[g].navTitle)}</a></li>`).join('');
   const langs = LANGS.map((l) => `<a href="${pathFor(l, key)}" hreflang="${l}" lang="${l}">${esc(content[l].name)}</a>`).join(' · ');
   return `<footer class="foot"><div class="wrap foot-grid">
-<div><a class="brand" href="/${c.lang}/"><img src="/img/icon-96.webp" width="32" height="32" alt="" loading="lazy"><span>Basta<b>!</b></span></a><p>${esc(c.ui.footerTagline)}</p>${playBadge(c, `${pageCampaign(key)}_footer`, 'play-sm')}</div>
+<div><a class="brand" href="/${c.lang}/"><img src="/img/mark-egg.webp" width="30" height="34" alt="" loading="lazy"><span>Basta<b>!</b></span></a><p>${esc(c.ui.footerTagline)}</p>${playBadge(c, `${pageCampaign(key)}_footer`, 'play-sm')}</div>
 <div><h2>${esc(c.ui.guidesTitle)}</h2><ul>${guides}</ul></div>
 <div><h2>Basta!</h2><ul><li><a href="${pathFor(c.lang, 'about')}">${esc(c.ui.about)}</a></li><li><a href="/privacy.html#${c.lang}">${esc(c.ui.privacy)}</a></li><li><a href="${SITE.github}" rel="noopener">${esc(c.ui.source)}</a></li><li><a href="mailto:${SITE.email}">${esc(c.ui.contact)}</a></li></ul></div>
 </div><div class="wrap foot-bottom"><p class="foot-langs">${langs}</p><p>© 2026 Basta! · ${esc(c.ui.madeIn)}</p><p>${esc(c.ui.disclaimer)}</p></div></footer>`;
@@ -172,10 +179,12 @@ function layout({ c, key, title, description, path, schema, body, ogType = 'webs
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(path)}">
 ${alternates(key)}
-<meta name="theme-color" content="#f7f4ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16131f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f22" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<script>${THEME_BOOT}</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="${ogType}">
@@ -207,6 +216,7 @@ ${header(c, key)}
 ${body}
 </main>
 ${footer(c, key)}
+<script>${THEME_TOGGLE}</script>
 </body>
 </html>
 `;
@@ -427,7 +437,7 @@ function rootPage() {
 <title>Basta! – Block Instagram Reels, YouTube Shorts and TikTok on Android</title>
 <meta name="description" content="${esc(content.en.home.description)}">
 <link rel="canonical" href="${SITE.origin}/en/">${alternates('home')}
-<link rel="icon" href="/favicon-48.png"><style>${css}</style></head>
+<link rel="icon" href="/favicon.ico"><style>${css}</style></head>
 <body><main class="wrap narrow center root-pick"><img src="/img/icon-96.webp" width="72" height="72" alt="Basta!"><h1>Basta<b>!</b></h1><ul class="pick">${links}</ul></main></body></html>`;
 }
 
@@ -435,7 +445,7 @@ function notFound() {
   const c = content.en;
   const links = LANGS.map((l) => `<li><a href="/${l}/" lang="${l}">${esc(content[l].name)}</a></li>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Page not found – Basta!</title><link rel="icon" href="/favicon-48.png"><style>${css}</style></head>
+<title>Page not found – Basta!</title><link rel="icon" href="/favicon.ico"><style>${css}</style></head>
 <body><main class="wrap narrow center root-pick"><img src="/img/mascots/clasica_egg.webp" width="140" height="140" alt=""><h1>404</h1><p>${esc(c.ui.notFound)}</p><ul class="pick">${links}</ul></main></body></html>`;
 }
 
@@ -499,11 +509,14 @@ function manifest() {
   return JSON.stringify({
     name: 'Basta!',
     short_name: 'Basta!',
-    icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }],
+    icons: [
+      { src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
     start_url: '/',
     display: 'browser',
-    background_color: '#16131f',
-    theme_color: '#16131f',
+    background_color: '#0b0f22',
+    theme_color: '#0b0f22',
   });
 }
 

@@ -15,7 +15,7 @@ export function privacyPage({ content, LANGS, SITE, css }) {
 <title>Privacy policy – Basta! (Reel Blocker)</title>
 <meta name="description" content="Privacy policy of Basta!, the Android app that closes Reels and Shorts. Runs on your device, no account, no analytics, no ads.">
 <link rel="canonical" href="${SITE.origin}/privacy.html">
-<link rel="icon" href="${SITE.origin}/favicon-48.png">
+<link rel="icon" href="${SITE.origin}/favicon.ico">
 <style>${css}</style>
 </head>
 <body>

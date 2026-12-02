@@ -29,18 +29,18 @@ for (const l of LANGS) {
   const c = (await import(`../src/content/${l}.mjs`)).default;
   const [a, ...rest] = strip(c.home.hero.h1).split(/(?<=\.)\s/);
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 500px at 85% 20%,#6d4aff55,transparent 60%),#16131f;color:#f3f0fa;display:flex}
+body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 500px at 85% 20%,#ff5a3c40,transparent 60%),#0b0f22;color:#f3f0fa;display:flex}
 .l{padding:70px 0 0 80px;width:700px}
 .brand{display:flex;align-items:center;gap:16px;font-weight:900;font-size:44px;letter-spacing:-1.5px}
-.brand img{width:64px;height:64px;border-radius:16px}.brand b{color:#ef4444}
+.brand img{width:64px;height:64px;border-radius:16px}.brand b{color:#ff5a3c}
 h1{font-size:68px;line-height:1.05;letter-spacing:-2.5px;margin:46px 0 26px;font-weight:900}
-h1 span{color:#ffd84d}
+h1 span{background:linear-gradient(100deg,#ff5a3c,#ff9a52);-webkit-background-clip:text;color:transparent}
 p{font-size:28px;color:#c9c1dd;margin:0}
 .r{position:relative;flex:1}
 .r img{position:absolute;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
 .pill{position:absolute;left:80px;bottom:56px;background:#fff;color:#111;font-weight:800;font-size:26px;padding:12px 26px;border-radius:999px}
 </style></head><body>
-<div class="l"><div class="brand"><img src="${img('img/icon-192.png')}"><span>Basta<b>!</b></span></div>
+<div class="l"><div class="brand"><img src="${img('img/icon-512.png')}"><span>Basta<b>!</b></span></div>
 <h1>${a}${rest.length ? `<br><span>${rest.join(' ')}</span>` : ''}</h1>
 <p>${c.home.hero.chips.slice(0, 3).join(' · ')}</p></div>
 <div class="r"><img src="${img('img/mascots/dragon_adult.webp')}" style="width:360px;right:60px;top:150px">

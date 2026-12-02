@@ -806,7 +806,13 @@ private fun AppRow(
                     text = when {
                         !installed -> stringResource(R.string.settings_app_status_not_installed)
                         locked -> stringResource(R.string.settings_app_status_pro_only, label)
-                        else -> if (enabled) stringResource(R.string.settings_app_status_blocking)
+                        else -> if (enabled) stringResource(
+                                    when (pkg) {
+                                        Stats.PKG_YOUTUBE -> R.string.settings_app_status_blocking_shorts
+                                        Stats.PKG_TIKTOK -> R.string.settings_app_status_blocking_feed
+                                        else -> R.string.settings_app_status_blocking
+                                    }
+                                )
                                 else stringResource(R.string.settings_app_status_disabled)
                     },
                     style = MaterialTheme.typography.bodySmall,

@@ -332,7 +332,7 @@
     <string name="settings_row_pro_on_subtitle_generic">Hai accesso a tutte le opzioni avanzate</string>
     <string name="settings_row_pro_off_title">Scopri i vantaggi Pro</string>
     <string name="settings_row_pro_off_subtitle">Pagamento unico — nessun abbonamento</string>
-    <string name="settings_row_pro_off_subtitle_plans">Annuale o pagamento unico, scegli tu</string>
+    <string name="settings_row_pro_off_subtitle_plans">Annuale o mensile, scegli tu</string>
     <string name="settings_row_restore_title">Ripristina acquisto</string>
     <string name="settings_row_restore_subtitle">Se hai già pagato Pro su un altro dispositivo o dopo una reinstallazione</string>
 
@@ -546,6 +546,8 @@
     <string name="price_per_month">%1$s/mese</string>
     <string name="paywall_monthly_terms">Si rinnova ogni mese. Disdici quando vuoi su Google Play.</string>
     <string name="settings_app_status_blocking">Blocca i Reels</string>
+    <string name="settings_app_status_blocking_shorts">Blocca gli Shorts</string>
+    <string name="settings_app_status_blocking_feed">Blocca il feed</string>
     <string name="settings_app_status_disabled">Disattivato</string>
     <string name="settings_app_status_show_advanced">Opzioni avanzate</string>
     <string name="settings_app_status_hide_advanced">Nascondi opzioni avanzate</string>

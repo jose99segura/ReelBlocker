@@ -180,7 +180,7 @@ private fun ProfileLevelSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(12.dp))
-            Button(onClick = {
+            if (ShopNav.ENABLED) Button(onClick = {
                 ShopNav.open = true
                 onDismiss()
             }) {

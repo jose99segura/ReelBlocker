@@ -6,35 +6,29 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.revenuecat.purchases.CustomerInfo
-import com.revenuecat.purchases.LogLevel
-import com.revenuecat.purchases.Offerings
-import com.revenuecat.purchases.Package
-import com.revenuecat.purchases.PurchaseParams
-import com.revenuecat.purchases.Purchases
-import com.revenuecat.purchases.PurchasesConfiguration
-import com.revenuecat.purchases.getCustomerInfoWith
-import com.revenuecat.purchases.getOfferingsWith
-import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
-import com.revenuecat.purchases.purchaseWith
-import com.revenuecat.purchases.restorePurchasesWith
+import com.android.billingclient.api.AcknowledgePurchaseParams
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClientStateListener
+import com.android.billingclient.api.BillingFlowParams
+import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.PendingPurchasesParams
+import com.android.billingclient.api.ProductDetails
+import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchasesUpdatedListener
+import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
 
 /**
- * "Basta! Pro" state + purchases through RevenueCat (on top of Google Play
- * Billing).
+ * Estado de la compra "Basta! Pro" + wrapper de Google Play Billing.
  *
- * RevenueCat is used, rather than BillingClient directly, so subscription and
- * lifetime revenue can be verified by third parties (TrustMRR has no Google
- * Play connector). Play still processes every payment; RevenueCat validates
- * the purchase tokens with Play and exposes one entitlement, [ENTITLEMENT_ID],
- * granted by either product.
+ * Doble naturaleza:
+ *  - SharedPreferences (isPro/grant/revoke): cache persistente. Es la
+ *    fuente de verdad para BlockerService, que corre como servicio aparte.
+ *  - isProLive / priceLabel: estado Compose vivo para que la UI reaccione
+ *    al instante a una compra.
  *
- * Two layers:
- *  - SharedPreferences (isPro/grant/revoke): persistent cache. Source of
- *    truth for BlockerService, which must not wait for the network.
- *  - isProLive / price labels: live Compose state so the UI reacts at once.
- *
- * The public API is the same as the BillingClient version it replaced.
+ * Verificacion local (sin backend): queryPurchasesAsync solo devuelve
+ * compras que Google ya valido. Acknowledge local. Suficiente para esta app.
  */
 object Premium {
     private const val TAG = "BastaBilling"
@@ -42,99 +36,90 @@ object Premium {
     private const val KEY_IS_PRO = "is_pro_purchased"
     private const val KEY_PURCHASE_DATE_MS = "pro_purchase_date_ms"
     private const val KEY_IS_FOUNDER = "pro_is_founder"
-    // Set once the one-off syncPurchases() after the RevenueCat migration ran.
-    private const val KEY_RC_SYNCED = "revenuecat_synced"
 
-    /** One-time Founder price, sold only until [FOUNDER_CUTOFF_MS] (display fallback). */
+    /** Precio durante la ventana Founder (display fallback). */
     const val FOUNDER_PRICE = "5,99 €"
 
-    /**
-     * From [FOUNDER_CUTOFF_MS] Pro is subscription-only: yearly or monthly, no
-     * lifetime. These are display fallbacks and the anchor in the Founder
-     * banner; the real prices come from Play via RevenueCat. Play Console must
-     * match them: basta_pro_annual 19,99 €/year, basta_pro_monthly 2,99 €/month.
-     * basta_pro (one-time) stops being offered at the cutoff; Founders keep it.
-     */
+    /** Precio post-cutoff. Anchor mostrado en el banner Founder y fallback
+     *  cuando la ventana ha pasado. */
+    const val POST_FOUNDER_PRICE = "19,99 €"
+
+    // ---- 3.0 without RevenueCat -------------------------------------------
+    // This release keeps the 2.1 Play Billing flow and sells only the Founder
+    // lifetime purchase. The yearly/monthly subscriptions (and RevenueCat)
+    // ship in 3.1, before the cutoff. These keep the 3.0 UI compiling.
+
+    /** Announced 2027 prices, shown in the Founder banner and Home cards. */
     const val ANNUAL_PRICE = "19,99 €"
     const val MONTHLY_PRICE = "2,99 €"
 
-    /** FOUNDER = one-time, only before the cutoff; ANNUAL/MONTHLY after it. */
     enum class Plan { FOUNDER, ANNUAL, MONTHLY }
 
-    /** Before the cutoff only the Founder one-time offer is sold. */
     fun isFounderWindow(nowMs: Long): Boolean = nowMs < FOUNDER_CUTOFF_MS
 
-    /** Headline price fallback: the Founder price before the cutoff, the yearly one after. */
-    fun fallbackPrice(nowMs: Long = System.currentTimeMillis()): String =
-        if (isFounderWindow(nowMs)) FOUNDER_PRICE else ANNUAL_PRICE
+    /** Only the Founder purchase is sold in this build. */
+    fun plansFor(@Suppress("UNUSED_PARAMETER") nowMs: Long): List<Plan> = listOf(Plan.FOUNDER)
 
-    /** Plans offered at [nowMs]: the Founder one-time before the cutoff, subscriptions after. */
-    fun plansFor(nowMs: Long): List<Plan> =
-        if (isFounderWindow(nowMs)) listOf(Plan.FOUNDER) else listOf(Plan.ANNUAL, Plan.MONTHLY)
+    /** Subscription prices are not queried in this build. */
+    var annualPriceLabel by mutableStateOf<String?>(null)
+    var monthlyPriceLabel by mutableStateOf<String?>(null)
 
-    /** One-time Founder product in Play Console and RevenueCat (sold until the cutoff). */
-    const val PRO_PRODUCT_ID = "basta_pro"
-
-    /** Annual subscription in Play Console (base plan, auto-renewing). */
-    const val ANNUAL_PRODUCT_ID = "basta_pro_annual"
-
-    /** Monthly subscription in Play Console (base plan, auto-renewing). */
-    const val MONTHLY_PRODUCT_ID = "basta_pro_monthly"
-
-    /** RevenueCat entitlement granted by both products. */
-    const val ENTITLEMENT_ID = "pro"
+    /** Every plan buys the Founder lifetime in this build. */
+    fun launchPurchase(activity: Activity, @Suppress("UNUSED_PARAMETER") plan: Plan): Boolean =
+        launchPurchase(activity)
 
     /**
-     * Founder Edition cutoff. Any Pro purchase before this instant marks the
-     * user as a permanent Founder (badge in Settings, "Founder · Pro since X").
-     * Public and fixed: 1_798_761_600_000L = 2027-01-01 00:00:00 UTC. It is
-     * announced in the paywall, so it does not move.
+     * Fallback display si Play Billing aún no ha devuelto ProductDetails.
+     * Se ajusta automáticamente cuando la ventana Founder pasa, para que el
+     * fallback siempre coincida con lo que Play Console debería estar
+     * cobrando (el dev tiene que subir Play Console al pasar la ventana).
+     */
+    fun fallbackPrice(): String =
+        if (System.currentTimeMillis() < FOUNDER_CUTOFF_MS) FOUNDER_PRICE
+        else POST_FOUNDER_PRICE
+
+    /** Product ID configurado en Play Console. */
+    const val PRO_PRODUCT_ID = "basta_pro"
+
+    /**
+     * Founder Edition cutoff. Cualquier compra de Pro antes de este instante
+     * marca al usuario como Founder permanente (badge en Ajustes, copy
+     * "Founder · Pro since X" en lugar de "Pro since X"). Crea urgencia
+     * legítima al lanzamiento sin truco — la fecha es pública y fija.
+     *
+     * 1_798_761_600_000L = 2027-01-01 00:00:00 UTC (the price rises from
+     * this instant on). Adjust before release if the launch moves.
+     * Sin servidor, esto es lo más honesto que se puede hacer.
+     *
+     * Verificación rápida del valor:
+     *   [DateTimeOffset]::FromUnixTimeMilliseconds(1798761600000).UtcDateTime
      */
     const val FOUNDER_CUTOFF_MS = 1_798_761_600_000L
 
-    // ---- Pure rules (unit-tested) ----
-
-    /** Pro is owned when the RevenueCat entitlement is among the active ones. */
-    fun hasPro(activeEntitlementIds: Set<String>): Boolean = ENTITLEMENT_ID in activeEntitlementIds
-
-    /** RevenueCat public Google API keys start with "goog_". */
-    fun isApiKeyValid(key: String): Boolean = key.startsWith("goog_") && key.length > 10
-
-    // ---- Live state ----
-
+    /** Estado vivo para Compose. */
     var isProLive by mutableStateOf(false)
         private set
-    /** Founder one-time price from Play, formatted. */
     var priceLabel by mutableStateOf<String?>(null)
         private set
-    /** Annual subscription price from Play, formatted (per year). */
-    var annualPriceLabel by mutableStateOf<String?>(null)
-        private set
-    /** Monthly subscription price from Play, formatted (per month). */
-    var monthlyPriceLabel by mutableStateOf<String?>(null)
-        private set
 
-    private var founderPackage: Package? = null
-    private var annualPackage: Package? = null
-    private var monthlyPackage: Package? = null
+    private var billingClient: BillingClient? = null
+    private var productDetails: ProductDetails? = null
     private var appContext: Context? = null
-    // False only during the launch that runs the one-off migration sync.
-    private var allowRevoke = true
 
-    // ---- Persistent cache (what BlockerService reads) ----
+    // ---- Cache persistente (lo que lee BlockerService) ----
 
     fun isPro(ctx: Context): Boolean =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(KEY_IS_PRO, false)
 
-    /** Epoch millis when the user first got Pro. Null if never. */
+    /** Millis epoch de cuando el usuario activó Pro. Null si nunca compró. */
     fun purchaseDateMs(ctx: Context): Long? {
         val ms = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getLong(KEY_PURCHASE_DATE_MS, 0L)
         return if (ms == 0L) null else ms
     }
 
-    /** True if the first Pro grant fell inside the Founder window. Permanent. */
+    /** True si la compra cayó dentro de la ventana Founder. Permanente. */
     fun isFounder(ctx: Context): Boolean =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(KEY_IS_FOUNDER, false)
@@ -144,148 +129,172 @@ object Premium {
             .edit().putBoolean(KEY_IS_PRO, value).apply()
     }
 
-    /** Debug toggle only. Never in release. */
+    /** Solo para el toggle de debug. NO usar en release. */
     fun setProDebug(ctx: Context, value: Boolean) {
         setProPersisted(ctx, value)
         isProLive = value
         StreakWidget.refresh(ctx)
     }
 
-    // ---- RevenueCat ----
+    // ---- Billing ----
 
-    private val customerInfoListener = UpdatedCustomerInfoListener { info -> applyCustomerInfo(info) }
+    private val purchasesListener = PurchasesUpdatedListener { result, purchases ->
+        if (result.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
+            purchases.forEach { handlePurchase(it) }
+        } else {
+            Log.d(TAG, "PurchasesUpdated: code=${result.responseCode}")
+        }
+    }
 
-    /** Call once from MainActivity.onCreate with the applicationContext. */
+    /** Llamar una vez en MainActivity.onCreate con applicationContext. */
     fun init(appContext: Context) {
         this.appContext = appContext
-        // Initial state from the cache so the UI does not flicker.
+        // Estado inicial desde la cache, para que la UI no parpadee.
         isProLive = isPro(appContext)
-        if (Purchases.isConfigured) return
+        if (billingClient?.isReady == true) return
 
-        val key = BuildConfig.REVENUECAT_API_KEY
-        if (!isApiKeyValid(key)) {
-            // Release builds cannot be produced without a key (app/build.gradle
-            // refuses), so this only happens in a debug build missing
-            // local.properties. Run without billing (cached Pro state only)
-            // instead of crashing, so the rest of the app can still be tested.
-            Log.e(TAG, "RevenueCat API key missing or invalid: set revenuecat.apiKey in local.properties. Billing disabled.")
-            return
-        }
+        val client = BillingClient.newBuilder(appContext)
+            .setListener(purchasesListener)
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder()
+                    .enableOneTimeProducts()
+                    .build()
+            )
+            .build()
+        billingClient = client
 
-        if (BuildConfig.DEBUG) Purchases.logLevel = LogLevel.DEBUG
-        Purchases.configure(PurchasesConfiguration.Builder(appContext, key).build())
-        Purchases.sharedInstance.updatedCustomerInfoListener = customerInfoListener
+        client.startConnection(object : BillingClientStateListener {
+            override fun onBillingSetupFinished(result: BillingResult) {
+                if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                    Log.d(TAG, "Billing conectado")
+                    queryProductDetails()
+                    refreshPurchases(appContext)
+                } else {
+                    Log.w(TAG, "Billing setup fallo: ${result.responseCode}")
+                }
+            }
 
-        migrateExistingBuyersOnce(appContext)
-        loadOfferings()
-        refreshCustomerInfo()
+            override fun onBillingServiceDisconnected() {
+                Log.d(TAG, "Billing desconectado")
+            }
+        })
     }
 
     /**
-     * Before RevenueCat, purchases went straight to Play and RevenueCat has
-     * never seen them. syncPurchases() sends the device's Play purchases to
-     * RevenueCat once, so existing buyers (all Founders) keep the entitlement
-     * and their revenue shows up. Runs on the first launch after the update.
+     * Cierra la conexión de Billing. Llamar cuando la app termina de verdad
+     * (Activity.isFinishing), no en recreaciones por rotación. Evita dejar
+     * abierta la conexión al servicio de Google Play.
      */
-    private fun migrateExistingBuyersOnce(ctx: Context) {
-        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (p.getBoolean(KEY_RC_SYNCED, false)) return
-        // The CustomerInfo fetched right after configure() may predate the
-        // sync; never revoke in this process so a buyer doesn't lose Pro for a
-        // moment. The sync result arrives through the update listener.
-        allowRevoke = false
-        Purchases.sharedInstance.syncPurchases()
-        p.edit().putBoolean(KEY_RC_SYNCED, true).apply()
-        Log.d(TAG, "syncPurchases: existing Play purchases sent to RevenueCat")
+    fun teardown() {
+        billingClient?.endConnection()
+        billingClient = null
     }
 
-    /** Kept for the MainActivity call site; RevenueCat manages its own connection. */
-    fun teardown() = Unit
-
-    private fun loadOfferings() {
-        Purchases.sharedInstance.getOfferingsWith(
-            onError = { e -> Log.w(TAG, "getOfferings failed: ${e.message}") },
-            onSuccess = { offerings -> applyOfferings(offerings) }
-        )
-    }
-
-    private fun applyOfferings(offerings: Offerings) {
-        val current = offerings.current ?: run {
-            Log.w(TAG, "No current offering configured in RevenueCat")
-            return
+    private fun queryProductDetails() {
+        val client = billingClient ?: return
+        val params = QueryProductDetailsParams.newBuilder()
+            .setProductList(
+                listOf(
+                    QueryProductDetailsParams.Product.newBuilder()
+                        .setProductId(PRO_PRODUCT_ID)
+                        .setProductType(BillingClient.ProductType.INAPP)
+                        .build()
+                )
+            )
+            .build()
+        // Billing 8+: the callback delivers a QueryProductDetailsResult, which
+        // also carries the products Play could not fetch, instead of a bare list.
+        client.queryProductDetailsAsync(params) { result, queryResult ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                val details = queryResult.productDetailsList.firstOrNull()
+                productDetails = details
+                // getOneTimePurchaseOfferDetailsList() is the Billing 8+ shape;
+                // the singular getter stays as a fallback for simple products.
+                priceLabel = details?.oneTimePurchaseOfferDetailsList?.firstOrNull()?.formattedPrice
+                    ?: details?.oneTimePurchaseOfferDetails?.formattedPrice
+                Log.d(TAG, "ProductDetails: precio=$priceLabel")
+            } else {
+                Log.w(TAG, "queryProductDetails fallo: ${result.responseCode}")
+            }
         }
-        // The Founder one-time product is the offering's lifetime package.
-        founderPackage = current.lifetime
-        annualPackage = current.annual
-        monthlyPackage = current.monthly
-        priceLabel = current.lifetime?.product?.price?.formatted
-        annualPriceLabel = current.annual?.product?.price?.formatted
-        monthlyPriceLabel = current.monthly?.product?.price?.formatted
-        Log.d(TAG, "Offerings: founder=$priceLabel annual=$annualPriceLabel monthly=$monthlyPriceLabel")
     }
 
-    private fun refreshCustomerInfo() {
-        Purchases.sharedInstance.getCustomerInfoWith(
-            onError = { e -> Log.w(TAG, "getCustomerInfo failed: ${e.message}") },
-            onSuccess = { info -> applyCustomerInfo(info) }
-        )
-    }
-
-    /**
-     * Single place that turns RevenueCat's answer into our cache. Only called
-     * with a successful CustomerInfo, so a network error never revokes Pro.
-     */
-    private fun applyCustomerInfo(info: CustomerInfo) {
-        val ctx = appContext ?: return
-        when {
-            hasPro(info.entitlements.active.keys) -> grantPro(ctx)
-            allowRevoke -> revokePro(ctx)
-            else -> Log.d(TAG, "No entitlement yet; not revoking during the first sync")
+    /** Consulta las compras existentes. Restaura Pro o lo quita si no hay. */
+    fun refreshPurchases(ctx: Context) {
+        val client = billingClient ?: return
+        val params = QueryPurchasesParams.newBuilder()
+            .setProductType(BillingClient.ProductType.INAPP)
+            .build()
+        client.queryPurchasesAsync(params) { result, purchases ->
+            if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryPurchasesAsync
+            val owned = purchases.any {
+                it.products.contains(PRO_PRODUCT_ID) &&
+                    it.purchaseState == Purchase.PurchaseState.PURCHASED
+            }
+            if (owned) {
+                purchases.forEach { handlePurchase(it) }
+            } else {
+                revokePro(ctx)
+            }
         }
     }
 
     /**
-     * Starts the purchase flow. Returns true if it was launched, false if not
-     * ready yet (SDK not configured or offerings not loaded), so the UI can
-     * keep the paywall open instead of closing it silently.
+     * Lanza el flujo de compra. Devuelve true si Play aceptó abrir el diálogo,
+     * false si todavía no está listo (billing sin conectar, ProductDetails sin
+     * cargar, o el propio launchBillingFlow rechaza). La UI usa el bool para
+     * mantener el paywall abierto y enseñar feedback en lugar de cerrarlo en
+     * silencio.
      */
-    fun launchPurchase(activity: Activity, plan: Plan = Plan.FOUNDER): Boolean {
-        if (!Purchases.isConfigured) {
-            Log.w(TAG, "launchPurchase: RevenueCat not configured")
+    fun launchPurchase(activity: Activity): Boolean {
+        val client = billingClient ?: run {
+            Log.w(TAG, "launchPurchase: BillingClient no inicializado")
             return false
         }
-        val pkg = when (plan) {
-            Plan.FOUNDER -> founderPackage
-            Plan.ANNUAL -> annualPackage
-            Plan.MONTHLY -> monthlyPackage
-        } ?: run {
-            Log.w(TAG, "launchPurchase: no $plan package loaded")
-            loadOfferings()
+        val details = productDetails ?: run {
+            Log.w(TAG, "launchPurchase: ProductDetails aun no cargado")
             return false
         }
-        Purchases.sharedInstance.purchaseWith(
-            PurchaseParams.Builder(activity, pkg).build(),
-            onError = { e, userCancelled ->
-                if (!userCancelled) Log.w(TAG, "purchase failed: ${e.message}")
-            },
-            onSuccess = { _, info -> applyCustomerInfo(info) }
-        )
+        val params = BillingFlowParams.newBuilder()
+            .setProductDetailsParamsList(
+                listOf(
+                    BillingFlowParams.ProductDetailsParams.newBuilder()
+                        .setProductDetails(details)
+                        .build()
+                )
+            )
+            .build()
+        val result = client.launchBillingFlow(activity, params)
+        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+            Log.w(TAG, "launchBillingFlow rechazado: code=${result.responseCode}")
+            return false
+        }
         return true
     }
 
-    /** "Restore purchases" button. */
-    fun restore(ctx: Context) {
-        if (!Purchases.isConfigured) return
-        Purchases.sharedInstance.restorePurchasesWith(
-            onError = { e -> Log.w(TAG, "restore failed: ${e.message}") },
-            onSuccess = { info -> applyCustomerInfo(info) }
-        )
+    /** Para el boton "Restaurar compras". */
+    fun restore(ctx: Context) = refreshPurchases(ctx)
+
+    private fun handlePurchase(purchase: Purchase) {
+        if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return
+        // Conceder Pro en cuanto la compra llega (cubre el flujo en vivo desde
+        // PurchasesUpdatedListener, no solo el restore al arrancar).
+        appContext?.let { grantPro(it) }
+        if (!purchase.isAcknowledged) {
+            val client = billingClient ?: return
+            val ack = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            client.acknowledgePurchase(ack) {
+                Log.d(TAG, "Compra acknowledged")
+            }
+        }
     }
 
     private fun grantPro(ctx: Context) {
         setProPersisted(ctx, true)
-        // Stamp purchase date + founder flag exactly once, on the first grant.
-        // Restores and re-queries must not overwrite it.
+        // Stamp purchase date + founder flag una sola vez, en la primera
+        // concesión. Restores y re-queries no deben pisarlo.
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getLong(KEY_PURCHASE_DATE_MS, 0L) == 0L) {
             val now = System.currentTimeMillis()
@@ -295,7 +304,7 @@ object Premium {
                 .apply()
         }
         isProLive = true
-        // Unlock the Pro widget at once.
+        // Desbloquea el widget Pro al instante.
         StreakWidget.refresh(ctx)
     }
 
@@ -307,11 +316,14 @@ object Premium {
 }
 
 /**
- * Cooldown for the post-graduation auto-trigger of the paywall. Without it, a
- * free user cycling the 2 free species would get the paywall every 30 days.
+ * Cooldown del auto-trigger del paywall post-graduación. Sin esto, un free
+ * user que cicla repeticiones de las 2 especies free recibe paywall cada
+ * 30 días (día 60, 90, 120…). Demasiado agresivo. Apps premium tipo
+ * Opal/One Sec lo hacen con cooldown.
  *
- * Only the graduation auto-trigger goes through this; manual entries (Upgrade
- * chip, Pro slot in the Bestiary, Pro row in Settings) always work.
+ * Solo aplica al auto-trigger del flujo de graduación. Las entradas
+ * manuales (chip Upgrade en Home, slot Pro del Bestiario, fila Pro en
+ * Settings) NO pasan por este filtro — siempre funcionan.
  */
 internal object PaywallThrottle {
     private const val PREFS = "reelblocker_prefs"

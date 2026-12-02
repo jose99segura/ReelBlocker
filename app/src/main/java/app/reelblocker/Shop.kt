@@ -61,6 +61,11 @@ import androidx.compose.ui.unit.dp
 
 /** Opens the shop from anywhere (Bestiary, level sheet) without threading callbacks. */
 object ShopNav {
+    /**
+     * Off in 3.0: the shop, coins, auras and companions ship in 3.1. Coins
+     * still accrue silently so 3.1 users start with what they earned.
+     */
+    const val ENABLED = false
     var open by mutableStateOf(false)
 }
 

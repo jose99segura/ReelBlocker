@@ -272,7 +272,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     }
 
     LaunchedEffect(welcomeCoinsTick) {
-        if (welcomeCoinsTick == 0) return@LaunchedEffect
+        if (welcomeCoinsTick == 0 || !ShopNav.ENABLED) return@LaunchedEffect
         snackbarHostState.showSnackbar(ctx.getString(R.string.shop_welcome_snackbar, Accessories.WELCOME_COINS))
     }
 
@@ -287,10 +287,10 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         if (lu.isRankUp) return@LaunchedEffect
         Profile.markLevelSeen(ctx, lu.toLevel)
         snackbarHostState.showSnackbar(
-            ctx.getString(
+            if (ShopNav.ENABLED) ctx.getString(
                 R.string.profile_level_up_snackbar_coins,
                 lu.toLevel, (lu.toLevel - lu.fromLevel) * Accessories.COINS_PER_LEVEL
-            )
+            ) else ctx.getString(R.string.profile_level_up_snackbar, lu.toLevel)
         )
         levelUp = null
     }
@@ -355,7 +355,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         }
 
         if (ShopNav.open) {
-            ShopScreen(onClose = { ShopNav.open = false })
+            if (ShopNav.ENABLED) ShopScreen(onClose = { ShopNav.open = false })
         }
         WrappedNav.data?.let { data ->
             WrappedStories(data = data, onClose = { WrappedNav.data = null })

@@ -12,24 +12,6 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-// RevenueCat public Google SDK key ("goog_..."). Not committed: set
-// revenuecat.apiKey in local.properties (gitignored) or pass
-// -PREVENUECAT_API_KEY=... . Release builds refuse to run without it (below);
-// a debug build without it crashes on launch with a clear message (Premium.init).
-def localProperties = new Properties()
-def localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localProperties.load(new FileInputStream(localPropertiesFile))
-}
-def revenueCatApiKey = (localProperties.getProperty("revenuecat.apiKey")
-        ?: (project.findProperty("REVENUECAT_API_KEY") ?: "")).toString().trim()
-gradle.taskGraph.whenReady { graph ->
-    def releaseTask = graph.allTasks.any { it.project == project && it.name.toLowerCase().contains("release") }
-    if (releaseTask && !revenueCatApiKey.startsWith("goog_")) {
-        throw new GradleException("RevenueCat API key missing: add revenuecat.apiKey=goog_... to local.properties")
-    }
-}
-
 android {
     namespace 'app.reelblocker'
     compileSdk 36
@@ -43,8 +25,6 @@ android {
         // hotfixes (e.g. 1.1 → 110, hotfix → 111) sin saltos raros.
         versionCode 300
         versionName "3.0"
-
-        buildConfigField "String", "REVENUECAT_API_KEY", "\"${revenueCatApiKey}\""
     }
 
     signingConfigs {
@@ -114,16 +94,9 @@ dependencies {
     implementation 'androidx.compose.material3:material3'
     implementation 'androidx.compose.material:material-icons-extended'
 
-    // Play Billing 9.x (Play requires >= 8.0.0 from 2026-11-01). Purchases go
-    // through RevenueCat below; declared explicitly so the version stays pinned
-    // to the one RevenueCat 11.x is built against.
+    // Play Billing 9.x (Play requires >= 8.0.0 from 2026-11-01). 3.0 keeps the
+    // direct Billing flow; RevenueCat arrives with the subscriptions in 3.1.
     implementation 'com.android.billingclient:billing:9.1.0'
-
-    // RevenueCat on top of Play Billing: validates purchases with Play and
-    // exposes the "pro" entitlement, so revenue can be verified by third
-    // parties (TrustMRR has no Google Play connector). 11.x pairs with
-    // Billing 9.1.0 and needs Kotlin 2.2 (root build.gradle).
-    implementation 'com.revenuecat.purchases:purchases:11.4.3'
 
     // In-app review prompt (from day 3 of the streak). Plain 'review': the
     // Task<ReviewInfo> callback API is enough here.

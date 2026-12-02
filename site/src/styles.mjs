@@ -61,11 +61,14 @@ section{padding:64px 0}
 .lede{font-size:1.2rem;color:var(--muted);max-width:52ch}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:24px 0 18px}
 .rating{margin:0;font-size:.95rem;color:var(--muted)}
-.rating span{color:#f5a623;letter-spacing:2px}
+
 .chips{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{font-size:.88rem;font-weight:600;background:var(--surface);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
 .chips li::before{content:"✓ ";color:var(--ok)}
 .ios-note{font-size:.85rem;color:var(--muted);margin:0}
+.ios-box{display:none;background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:14px 16px;font-size:.95rem}
+.is-ios .ios-box{display:block}.is-ios .ios-note,.is-ios .hero .cta-row .play{display:none}
+.founder-hero{display:inline-block;margin:0 0 14px;font-weight:700;font-size:.95rem;background:color-mix(in srgb,var(--hl) 35%,var(--surface));border:1px solid color-mix(in srgb,var(--hl) 70%,var(--line));padding:6px 12px;border-radius:12px}
 @media (max-width:860px){.hero-in{grid-template-columns:1fr;gap:28px}.hero{padding-top:24px}.phone{width:210px;height:420px;border-radius:34px;padding:8px}.screen{border-radius:27px}.post-img{height:150px}}
 /* demo phone (pure CSS animation, 6s loop) */
 .demo{margin:0;display:flex;flex-direction:column;align-items:center}

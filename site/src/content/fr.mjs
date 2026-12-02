@@ -31,18 +31,25 @@ export default {
     moreGuides: 'Autres guides',
     ctaBoxTitle: 'Tu veux que ça se fasse tout seul ?',
     ctaBoxText: 'Basta! ferme le fil de vidéos courtes dès qu’il s’ouvre. Gratuit, sans compte.',
+    founderHero: 'Offre Founder : Pro pour 5,99 € une seule fois, à toi pour toujours. Jusqu’au 31 décembre 2026.',
+    currencyNote: 'Prix en euros ; Google Play affiche le prix dans ta monnaie locale.',
+    disclaimer: 'Basta! n’est pas affiliée à Meta, Google ni ByteDance. Instagram, YouTube, TikTok, Google Play et leurs logos sont des marques de leurs propriétaires respectifs.',
+    accessLink: 'Pourquoi Basta! a besoin de l’autorisation d’accessibilité →',
+    guidesCrumb: 'Guides',
+    iosTitle: 'Tu as un iPhone ?',
+    iosText: 'Basta! n’existe que sur Android : iOS ne permet pas ce genre de détection d’écran. Sur iPhone, l’option intégrée la plus proche est Temps d’écran → Limites d’apps. Tu as aussi un téléphone Android ? Ouvre bastareels.com dessus.',
     notFound: 'Cette page n’existe pas. Choisis ta langue :',
   },
 
   home: {
     title: 'Basta! – Désactiver les Reels Instagram et Shorts (Android)',
     description:
-      'Appli Android gratuite qui ferme les Reels Instagram, les Shorts YouTube et le fil TikTok dès que tu les ouvres. Tu gardes tes messages. Sans compte, sans pub.',
+      'Appli Android gratuite qui ferme les Reels Instagram, les Shorts YouTube et le fil TikTok dès leur ouverture. Tu gardes tes messages. Sans compte, sans pub.',
     hero: {
       eyebrow: 'Pour Android · Gratuit',
       h1: 'Ouvre Instagram. <span class="hl">Les Reels se ferment tout seuls.</span>',
       sub: 'Basta! repère quand tu atterris dans les Reels, les Shorts ou le fil TikTok, et t’en fait sortir aussitôt. Tes messages, ton fil et la recherche continuent de marcher. Seul le scroll sans fin disparaît.',
-      rating: '4,7 sur Google Play · plus de 1 000 téléchargements',
+      rating: '4,7★ sur 18 avis Google Play · plus de 1 000 téléchargements',
       chips: ['Gratuit pour toujours', 'Sans pub', 'Sans compte', 'Sans mot de passe Instagram'],
       demo: {
         aria: 'Animation : quelqu’un ouvre les Reels dans Instagram et Basta! le renvoie au fil en moins d’une seconde.',
@@ -52,7 +59,7 @@ export default {
     },
     answer: {
       h2: 'Basta!, c’est quoi ?',
-      text: '<strong>Basta! est une appli Android gratuite qui quitte automatiquement les Reels Instagram, les Shorts YouTube et le fil TikTok dès que tu les ouvres</strong>, sans bloquer le reste de ces applis. Elle utilise le service d’accessibilité d’Android pour reconnaître l’écran des vidéos courtes et appuyer sur Retour à ta place, entièrement sur ton téléphone. Elle a été conçue comme un outil d’assistance pour les personnes avec un TDAH, de l’anxiété ou du mal à s’arrêter une fois le scroll lancé.',
+      text: '<strong>Basta! est une appli Android gratuite qui quitte automatiquement les Reels Instagram, les Shorts YouTube et le fil TikTok dès que tu les ouvres</strong>, sans bloquer le reste de ces applis. Elle utilise le service d’accessibilité d’Android pour reconnaître l’écran des vidéos courtes et appuyer sur Retour à ta place, entièrement sur ton téléphone. Elle a été conçue comme un outil d’assistance pour les personnes avec un TDAH, de l’anxiété ou du mal à s’arrêter une fois le scroll lancé. Elle est développée par Jose Segura, développeur indépendant en Espagne.',
     },
     problem: {
       h2: 'Les vidéos courtes sont faites pour que tu n’arrives jamais au bout',
@@ -146,7 +153,7 @@ export default {
         ],
       },
       founder:
-        '<strong>Une date limite honnête.</strong> Jusqu’au 31 décembre 2026, Pro coûte 5,99 € une seule fois et tu le gardes à vie en tant que Founder. À partir du 1er janvier 2027, le prix passe à 19,99 €/an ou 2,99 €/mois (uniquement en abonnement, plus d’achat unique). Les Founders ne repaient jamais.',
+        '<strong>Une date limite honnête.</strong> Jusqu’au 31 décembre 2026, Pro coûte 5,99 € une seule fois et tu le gardes à vie en tant que Founder. À partir du 1er janvier 2027, le prix passe à 19,99 €/an ou 2,99 €/mois (uniquement en abonnement, plus d’achat unique). Les Founders ne paient plus jamais.',
     },
     compare: {
       h2: 'Pourquoi ça marche dans les vraies applis',
@@ -173,7 +180,7 @@ export default {
         { q: 'Ça marche avec YouTube ReVanced ou Vanced ?', a: '<p>Oui. ReVanced, ReVanced Extended et Vanced sont reconnus comme YouTube, donc les Shorts y sont bloqués aussi.</p>' },
         { q: 'Je peux quand même regarder un Reel qu’un ami m’envoie ?', a: '<p>Avec Pro, tu peux autoriser les Reels ouverts depuis les messages privés : le Reel de ton ami se lance, et le fil sans fin reste fermé.</p>' },
         { q: 'Existe-t-il une version iPhone ?', a: '<p>Non. Basta! repose sur une fonction d’Android qu’iOS ne propose pas, elle n’existe donc que sur Android.</p>' },
-        { q: 'Et si Instagram ou YouTube changent leur appli ?', a: '<p>La détection est mise à jour avec les nouvelles versions de l’appli quand une interface change. Si quelque chose passe entre les mailles, écris à <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a> ; les correctifs arrivent en général en quelques jours.</p>' },
+        { q: 'Et si Instagram ou YouTube changent leur appli ?', a: '<p>La détection est mise à jour avec les nouvelles versions de l’appli quand une interface change. Si quelque chose passe entre les mailles, écris à <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a> ; les correctifs arrivent avec les mises à jour de l’appli.</p>' },
       ],
     },
     final: {
@@ -222,7 +229,7 @@ export default {
         {
           h2: 'Les autres méthodes, et leurs limites',
           html: `<table class="mini"><thead><tr><th scope="col">Méthode</th><th scope="col">Supprime les Reels ?</th><th scope="col">Limite</th></tr></thead><tbody>
-<tr><th scope="row">Instagram dans le navigateur (instagram.com)</th><td>En partie, les Reels y sont moins mis en avant</td><td>Lent, te déconnecte, messages moins pratiques et pas de vraies notifications</td></tr>
+<tr><th scope="row">Instagram dans le navigateur (instagram.com)</th><td>En partie, les Reels y sont moins mis en avant</td><td>Lent, peut te déconnecter de temps en temps, messages moins pratiques et pas de vraies notifications</td></tr>
 <tr><th scope="row">Extensions de navigateur qui masquent les Reels</th><td>Oui, mais seulement sur le site</td><td>Marchent dans Firefox ou Chrome sur ordinateur, pas dans l’appli Android</td></tr>
 <tr><th scope="row">Installer une ancienne version d’Instagram (APK)</th><td>Pendant un temps</td><td>Source peu sûre, pas de mises à jour de sécurité, Instagram finit par imposer la mise à jour</td></tr>
 <tr><th scope="row">Minuteur Bien-être numérique d’Android</th><td>Non</td><td>Limite tout Instagram, pas seulement les Reels</td></tr>
@@ -424,7 +431,7 @@ export default {
       cardText: 'Ce que cette autorisation peut voir ou non, comment l’activer, et comment vérifier l’appli sans devoir nous croire sur parole.',
       title: 'Basta! et l’autorisation d’accessibilité Android',
       description:
-        'Ce que l’autorisation d’accessibilité d’Android peut voir, ce que Basta! lit avec et ce qu’elle ne touche jamais, comment l’activer sans risque et la désactiver.',
+        'Ce que l’autorisation d’accessibilité d’Android peut voir, ce que Basta! lit avec et ce qu’elle ne touche jamais, comment l’activer et la désactiver.',
       h1: 'Pourquoi Basta! te demande l’autorisation d’accessibilité',
       readTime: '5 min de lecture',
       about: 'Service d’accessibilité Android',
@@ -436,7 +443,7 @@ export default {
           h2: 'Ce qu’est l’autorisation d’accessibilité, et pourquoi Android te prévient',
           html: `<p>Le service d’accessibilité est l’API qu’Android a créée pour les lecteurs d’écran et les autres technologies d’assistance. Il permet à une appli de recevoir des événements sur ce qui s’affiche (quelle fenêtre s’est ouverte, quels éléments elle contient) et d’effectuer des actions système à ta place, comme appuyer sur Retour.</p>
 <p>Ces deux capacités sont exactement ce qu’il faut pour fermer les Reels : savoir que le lecteur s’est ouvert, puis en sortir. Elles sont aussi puissantes, et c’est pour ça qu’Android t’oblige à activer le service à la main et affiche un avertissement sérieux à ce moment-là. Il a raison de le faire : lis-le, puis décide en fonction de ce que l’appli fait vraiment.</p>
-<p>Il n’existe pas d’autre moyen. Android peut dire à une appli quelle appli est au premier plan, mais pas si tu lis un message privé ou si tu es coincé dans la boucle des Reels, et cette différence, c’est toute la raison d’être de Basta!. Une appli qui promet de bloquer uniquement les Reels sans cette autorisation soit ne le fait pas, soit bloque tout Instagram sous un autre nom.</p>`,
+<p>Il n’existe pas d’autre moyen. Android peut dire à une appli quelle appli est au premier plan, mais pas si tu lis un message privé ou si tu es coincé dans la boucle des Reels, et cette différence, c’est toute la raison d’être de Basta!. Sans elle, une appli voit seulement quelle appli est ouverte, pas quel écran : elle pourrait limiter tout Instagram, mais pas distinguer les Reels de tes messages.</p>`,
         },
         {
           h2: 'Ce que Basta! lit exactement, et ce qu’elle ne lit jamais',
@@ -533,7 +540,9 @@ export default {
 <li>Requêtes ciblées sur les paquets Instagram, YouTube, TikTok et Facebook – pour afficher un interrupteur pour chaque appli installée. <code>QUERY_ALL_PACKAGES</code> n’est pas demandée.</li>
 </ul>
 <h3>Ce site web</h3>
-<p>bastareels.com ne dépose aucun cookie. Il peut utiliser <strong>Umami</strong>, un outil de mesure d’audience auto-hébergé et sans cookies, pour compter les pages vues et les clics sur le bouton Google Play. Umami n’enregistre aucune adresse IP et ne crée aucun profil de toi ; les visites sont comptées à l’aide d’un hachage anonyme renouvelé chaque jour. Le site est hébergé sur notre propre serveur chez OVH.</p>
+<p>bastareels.com ne dépose aucun cookie. Il peut utiliser <strong>Umami</strong>, un outil de mesure d’audience auto-hébergé et sans cookies, pour compter les pages vues et les clics sur le bouton Google Play. Umami n’enregistre aucune adresse IP et ne crée aucun profil de toi ; les visites sont comptées à l’aide d’un hachage anonyme renouvelé chaque jour. Comme tout serveur web, le nôtre conserve des journaux d’accès techniques (adresse IP, date, page demandée, navigateur) pour la sécurité et le dépannage ; ils sont renouvelés automatiquement et supprimés sous 30 jours. Le site est hébergé sur notre propre serveur chez OVH.</p>
+<h3>Responsable du traitement et tes droits</h3>
+<p>Le responsable du traitement est Jose Segura, développeur indépendant en Espagne (contact : <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>). L’appli ne traite quasiment aucune donnée personnelle : le reçu d’achat et l’identifiant anonyme sont traités pour te fournir le Pro que tu as acheté (exécution d’un contrat), et les journaux du site sur la base de l’intérêt légitime à le sécuriser. RevenueCat et Google peuvent traiter les données d’achat hors de l’UE avec leurs propres garanties (comme les clauses contractuelles types). Tu peux demander par e-mail l’accès, la rectification ou la suppression de toute donnée que nous détenons, et tu as le droit d’introduire une réclamation auprès de l’Agence espagnole de protection des données (AEPD, <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) ou de l’autorité de ton pays.</p>
 <h3>Enfants</h3>
 <p>L’appli ne s’adresse pas aux enfants de moins de 13 ans et ne collecte aucune donnée sensible.</p>
 <h3>Modifications et contact</h3>

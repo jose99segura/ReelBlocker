@@ -30,6 +30,13 @@ export default {
     moreGuides: 'Mais guias',
     ctaBoxTitle: 'Quer que isso aconteça sozinho?',
     ctaBoxText: 'O Basta! fecha o feed de vídeos curtos no instante em que ele abre. Grátis, sem conta.',
+    founderHero: 'Oferta Founder: Pro por 5,99 € uma única vez, seu para sempre. Termina em 31 de dezembro de 2026.',
+    currencyNote: 'Preços em euros; o Google Play mostra o preço na sua moeda local.',
+    disclaimer: 'O Basta! não é afiliado à Meta, ao Google nem à ByteDance. Instagram, YouTube, TikTok, Google Play e seus logotipos são marcas registradas de seus respectivos donos.',
+    accessLink: 'Por que o Basta! precisa da permissão de acessibilidade →',
+    guidesCrumb: 'Guias',
+    iosTitle: 'Tem iPhone?',
+    iosText: 'O Basta! é só para Android: o iOS não permite esse tipo de detecção de tela. No iPhone, a opção nativa mais próxima é Tempo de Uso → Limites de Apps. Também tem um celular Android? Abra bastareels.com nele.',
     notFound: 'Esta página não existe. Escolha seu idioma:',
   },
 
@@ -41,7 +48,7 @@ export default {
       eyebrow: 'Para Android · Grátis',
       h1: 'Abra o Instagram. <span class="hl">Os Reels se fecham sozinhos.</span>',
       sub: 'O Basta! percebe quando você cai nos Reels, nos Shorts ou no feed do TikTok e te tira de lá na hora. Mensagens, feed e busca continuam funcionando. Só a rolagem infinita vai embora.',
-      rating: '4,7 no Google Play · mais de 1.000 downloads',
+      rating: '4,7★ com 18 avaliações no Google Play · mais de 1.000 downloads',
       chips: ['Grátis para sempre', 'Sem anúncios', 'Sem conta', 'Sem senha do Instagram'],
       demo: {
         aria: 'Animação: alguém abre os Reels no Instagram e o Basta! leva a pessoa de volta ao feed em menos de um segundo.',
@@ -51,7 +58,7 @@ export default {
     },
     answer: {
       h2: 'O que é o Basta!?',
-      text: '<strong>O Basta! é um app grátis para Android que sai automaticamente dos Reels do Instagram, dos Shorts do YouTube e do feed do TikTok assim que você os abre</strong>, sem bloquear o resto desses apps. Ele usa o serviço de acessibilidade do Android para reconhecer a tela de vídeos curtos e apertar Voltar por você, tudo dentro do seu celular. Foi criado como ferramenta assistiva para pessoas com TDAH, ansiedade ou dificuldade de parar depois que começam a rolar.',
+      text: '<strong>O Basta! é um app grátis para Android que sai automaticamente dos Reels do Instagram, dos Shorts do YouTube e do feed do TikTok assim que você os abre</strong>, sem bloquear o resto desses apps. Ele usa o serviço de acessibilidade do Android para reconhecer a tela de vídeos curtos e apertar Voltar por você, tudo dentro do seu celular. Foi criado como ferramenta assistiva para pessoas com TDAH, ansiedade ou dificuldade de parar depois que começam a rolar. É feito por Jose Segura, um desenvolvedor independente na Espanha.',
     },
     problem: {
       h2: 'Vídeos curtos são feitos para você nunca chegar ao fim',
@@ -172,7 +179,7 @@ export default {
         { q: 'Funciona com o YouTube ReVanced ou Vanced?', a: '<p>Sim. ReVanced, ReVanced Extended e Vanced são reconhecidos como YouTube, então os Shorts também são bloqueados neles.</p>' },
         { q: 'Ainda dá para ver um Reel que um amigo me mandou?', a: '<p>Com o Pro, você pode permitir os Reels abertos a partir de mensagens diretas: o Reel do seu amigo toca, e o feed infinito continua fechado.</p>' },
         { q: 'Existe versão para iPhone?', a: '<p>Não. O Basta! depende de um recurso do Android que o iOS não oferece, por isso é só para Android.</p>' },
-        { q: 'E se o Instagram ou o YouTube mudarem o app?', a: '<p>A detecção é atualizada junto com novas versões do app quando um layout muda. Se algo escapar, escreva para <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>; a correção costuma sair em poucos dias.</p>' },
+        { q: 'E se o Instagram ou o YouTube mudarem o app?', a: '<p>A detecção é atualizada junto com novas versões do app quando um layout muda. Se algo escapar, escreva para <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>; as correções chegam nas atualizações do app.</p>' },
       ],
     },
     final: {
@@ -221,7 +228,7 @@ export default {
         {
           h2: 'Outros métodos, e seus poréns',
           html: `<table class="mini"><thead><tr><th scope="col">Método</th><th scope="col">Tira os Reels?</th><th scope="col">Porém</th></tr></thead><tbody>
-<tr><th scope="row">Instagram no navegador (instagram.com)</th><td>Em boa parte, os Reels ficam menos visíveis</td><td>Lento, desconecta sua conta, DMs piores e sem notificações de verdade</td></tr>
+<tr><th scope="row">Instagram no navegador (instagram.com)</th><td>Em boa parte, os Reels ficam menos visíveis</td><td>Lento, pode desconectar sua conta de vez em quando, DMs piores e sem notificações de verdade</td></tr>
 <tr><th scope="row">Extensões de navegador que escondem os Reels</th><td>Sim, mas só no site</td><td>Funcionam no Firefox ou Chrome do computador, não no app para Android</td></tr>
 <tr><th scope="row">Instalar uma versão antiga do Instagram (APK)</th><td>Por um tempo</td><td>Fonte insegura, sem atualizações de segurança, e o Instagram acaba forçando a atualização</td></tr>
 <tr><th scope="row">Timer do Bem-estar digital do Android</th><td>Não</td><td>Limita o Instagram inteiro, não só os Reels</td></tr>
@@ -435,7 +442,7 @@ export default {
           h2: 'O que é a permissão de acessibilidade e por que o Android avisa você',
           html: `<p>O serviço de acessibilidade é a API que o Android criou para leitores de tela e outras tecnologias assistivas. Ele permite que um app receba eventos sobre o que aparece na tela (qual janela abriu, quais elementos ela tem) e execute ações do sistema por você, como apertar Voltar.</p>
 <p>Essas duas capacidades são exatamente o que é preciso para fechar os Reels: saber que o visualizador abriu e sair dele. Elas também são poderosas, e é por isso que o Android faz você ativar o serviço manualmente e mostra um aviso sério nessa hora. O aviso tem razão de existir: leia e decida com base no que o app realmente faz.</p>
-<p>Não existe outro jeito. O Android consegue dizer a um app qual app está em primeiro plano, mas não se você está lendo uma mensagem direta ou preso no loop de Reels, e essa diferença é toda a razão de ser do Basta!. Um app que promete bloquear só os Reels sem essa permissão ou não está fazendo isso, ou está bloqueando o Instagram inteiro com outro nome.</p>`,
+<p>Não existe outro jeito. O Android consegue dizer a um app qual app está em primeiro plano, mas não se você está lendo uma mensagem direta ou preso no loop de Reels, e essa diferença é toda a razão de ser do Basta!. Sem ela, um app só consegue ver qual app está aberto, não qual tela, então poderia limitar o Instagram inteiro, mas não diferenciar os Reels das suas mensagens.</p>`,
         },
         {
           h2: 'O que o Basta! lê exatamente, e o que ele nunca lê',
@@ -532,7 +539,9 @@ export default {
 <li>Consultas de pacotes específicas para Instagram, YouTube, TikTok e Facebook – para mostrar uma chave para cada app instalado. A permissão <code>QUERY_ALL_PACKAGES</code> não é solicitada.</li>
 </ul>
 <h3>Este site</h3>
-<p>bastareels.com não usa cookies. Ele pode usar o <strong>Umami</strong>, uma ferramenta de análise auto-hospedada e sem cookies, para contar visualizações de página e cliques no botão do Google Play. O Umami não armazena endereços IP nem cria um perfil seu; as visitas são contadas com um hash anônimo que muda todos os dias. O site está hospedado em nosso próprio servidor na OVH.</p>
+<p>bastareels.com não usa cookies. Ele pode usar o <strong>Umami</strong>, uma ferramenta de análise auto-hospedada e sem cookies, para contar visualizações de página e cliques no botão do Google Play. O Umami não armazena endereços IP nem cria um perfil seu; as visitas são contadas com um hash anônimo que muda todos os dias. Como qualquer servidor web, o nosso guarda registros técnicos de acesso (endereço IP, data, página solicitada, navegador) por segurança e para resolver problemas; eles são rotacionados automaticamente e apagados em até 30 dias. O site está hospedado em nosso próprio servidor na OVH.</p>
+<h3>Quem é o responsável e seus direitos</h3>
+<p>O controlador é Jose Segura, um desenvolvedor independente na Espanha (contato: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>). O app quase não trata dados pessoais: o recibo de compra e o id anônimo são tratados para entregar o Pro que você comprou (execução de contrato), e os registros do site com base no legítimo interesse em mantê-lo seguro. A RevenueCat e o Google podem tratar dados de compra fora da UE com suas próprias garantias (como Cláusulas Contratuais Padrão). Você pode pedir por e-mail acesso, correção ou exclusão de qualquer dado que tenhamos, e tem o direito de reclamar à Agência Espanhola de Proteção de Dados (AEPD, <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) ou à autoridade do seu país.</p>
 <h3>Crianças</h3>
 <p>O app não é direcionado a crianças menores de 13 anos e não coleta dados sensíveis.</p>
 <h3>Alterações e contato</h3>

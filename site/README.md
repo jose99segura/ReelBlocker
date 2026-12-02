@@ -49,7 +49,10 @@ so Play Console's store-listing reports split visits by page and button.
   number moves; never round it up.
 - **Prices / Founder date**: Founder €5.99 one-time until 2026-12-31, then
   a subscription only, €19.99/year or €2.99/month — no lifetime
-  (`Premium.kt`, commit fdd77a7). On 2027-01-01 the home
+  (`Premium.kt`, commit fdd77a7). The hero Founder line and the JSON-LD
+  offers switch automatically on any build after 2027-01-01, so **redeploy on
+  1 January**; the pricing/FAQ/About copy in `src/content/*.mjs` still has to
+  be rewritten for the subscription by hand before that redeploy. On 2027-01-01 the home
   pricing copy and the `offers` in `appSchema()` must switch to the new plans.
 - **Free vs Pro** lists mirror `CLAUDE.md` → "Free / Pro split rule".
 
@@ -73,8 +76,9 @@ Follows `C:\Personal Dev\CLAUDE.md`. No database, no bucket, no secrets.
    each `/<lang>/`, a guide, `/privacy.html`, `/sitemap.xml`, `/llms.txt`,
    `/.well-known/assetlinks.json`, and one old URL (e.g.
    `/es/como-bloquear-reels-de-instagram-en-android` → 301).
-6. Point `basta.senaproject.online` at a 301 to `https://bastareels.com/`
-   (or delete it) and stop the old resource; that frees its 256 MB.
+6. Point `basta.senaproject.online` at a **path-preserving** 301
+   (`https://bastareels.com$request_uri`) so its old guide URLs land on the
+   new 301s, then stop the old resource; that frees its 256 MB.
 7. Search Console (domain property `sc-domain:bastareels.com`, verified by a
    DNS TXT record — never remove it): the sitemap path is unchanged, so just
    *resubmit* `https://bastareels.com/sitemap.xml` to trigger a recrawl.

@@ -31,18 +31,25 @@ export default {
     moreGuides: 'More guides',
     ctaBoxTitle: 'Want it done for you?',
     ctaBoxText: 'Basta! closes the short-video feed the moment it opens. Free, no account.',
+    founderHero: 'Founder offer: Pro for €5.99 once, yours for life — ends 31 December 2026.',
+    currencyNote: 'Prices in euros; Google Play shows the price in your local currency.',
+    disclaimer: 'Basta! is not affiliated with Meta, Google or ByteDance. Instagram, YouTube, TikTok, Google Play and their logos are trademarks of their respective owners.',
+    accessLink: 'Why Basta! needs the accessibility permission →',
+    guidesCrumb: 'Guides',
+    iosTitle: 'On an iPhone?',
+    iosText: 'Basta! is Android-only: iOS doesn’t allow this kind of screen detection. On iPhone, Screen Time → App Limits is the closest built-in option. Got an Android phone too? Open bastareels.com on it.',
     notFound: 'This page does not exist. Pick your language:',
   },
 
   home: {
-    title: 'Basta! – Block Instagram Reels & YouTube Shorts on Android (free)',
+    title: 'Basta! – Block Instagram Reels, YouTube Shorts & TikTok (Android)',
     description:
       'Free Android app that closes Instagram Reels, YouTube Shorts and the TikTok feed the moment you open them. Keep DMs, feed and search. No account, no ads.',
     hero: {
       eyebrow: 'For Android · Free',
       h1: 'Open Instagram. <span class="hl">Reels close by themselves.</span>',
       sub: 'Basta! notices when you land in Reels, Shorts or the TikTok feed and pulls you straight back out. Your messages, feed and search keep working. Only the endless scroll goes.',
-      rating: '4.7 on Google Play · 1,000+ downloads',
+      rating: '4.7★ from 18 ratings on Google Play · 1,000+ downloads',
       chips: ['Free forever', 'No ads', 'No account', 'No Instagram password'],
       demo: {
         aria: 'Animation: someone opens Reels in Instagram and Basta! sends them back to the feed in under a second.',
@@ -52,7 +59,7 @@ export default {
     },
     answer: {
       h2: 'What is Basta!?',
-      text: '<strong>Basta! is a free Android app that automatically exits Instagram Reels, YouTube Shorts and the TikTok feed as soon as you open them</strong>, without blocking the rest of those apps. It uses Android’s accessibility service to recognise the short-video screen and press Back for you, entirely on your phone. It was built as an assistive tool for people with ADHD, anxiety or a hard time stopping once the scroll starts.',
+      text: '<strong>Basta! is a free Android app that automatically exits Instagram Reels, YouTube Shorts and the TikTok feed as soon as you open them</strong>, without blocking the rest of those apps. It uses Android’s accessibility service to recognise the short-video screen and press Back for you, entirely on your phone. It was built as an assistive tool for people with ADHD, anxiety or a hard time stopping once the scroll starts. It is made by Jose Segura, an independent developer in Spain.',
     },
     problem: {
       h2: 'Short videos are built so you never reach the end',
@@ -173,7 +180,7 @@ export default {
         { q: 'Does it work with YouTube ReVanced or Vanced?', a: '<p>Yes. ReVanced, ReVanced Extended and Vanced are recognised as YouTube, so Shorts are blocked there too.</p>' },
         { q: 'Can I still watch a Reel a friend sends me?', a: '<p>With Pro you can allow Reels opened from direct messages, so a friend’s Reel plays while the endless feed stays closed.</p>' },
         { q: 'Is there an iPhone version?', a: '<p>No. Basta! relies on an Android feature that iOS does not offer, so it is Android-only.</p>' },
-        { q: 'What if Instagram or YouTube changes their app?', a: '<p>Detection is updated with app releases when a layout changes. If something slips through, write to <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>; fixes usually ship within days.</p>' },
+        { q: 'What if Instagram or YouTube changes their app?', a: '<p>Detection is updated with app releases when a layout changes. If something slips through, write to <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>; fixes ship in app updates.</p>' },
       ],
     },
     final: {
@@ -222,7 +229,7 @@ export default {
         {
           h2: 'Other methods, and their catch',
           html: `<table class="mini"><thead><tr><th scope="col">Method</th><th scope="col">Does it remove Reels?</th><th scope="col">Catch</th></tr></thead><tbody>
-<tr><th scope="row">Instagram in the browser (instagram.com)</th><td>Mostly, Reels are less prominent</td><td>Slow, logs you out, worse DMs and no proper notifications</td></tr>
+<tr><th scope="row">Instagram in the browser (instagram.com)</th><td>Mostly, Reels are less prominent</td><td>Slow, may log you out from time to time, worse DMs and no proper notifications</td></tr>
 <tr><th scope="row">Browser add-ons that hide Reels</th><td>Yes, but only on the website</td><td>Work in desktop Firefox or Chrome, not in the Android app</td></tr>
 <tr><th scope="row">Installing an old Instagram version (APK)</th><td>For a while</td><td>Unsafe source, no security updates, Instagram eventually forces an update</td></tr>
 <tr><th scope="row">Android Digital Wellbeing timer</th><td>No</td><td>Limits all of Instagram, not just Reels</td></tr>
@@ -277,7 +284,7 @@ export default {
       cardText: 'The “not interested” trick only lasts 30 days. A permanent way that keeps normal videos.',
       title: 'How to Turn Off YouTube Shorts on Android (Permanently, 2026)',
       description:
-        'YouTube has no permanent off switch for Shorts. What “Not interested” and the Shorts timer really do, and how to block Shorts on Android while keeping normal videos.',
+        'YouTube has no permanent off switch for Shorts. What “Not interested” and the Shorts timer really do, and how to block Shorts on Android but keep videos.',
       h1: 'How to turn off YouTube Shorts on Android',
       readTime: '6 min read',
       about: 'YouTube Shorts',
@@ -424,7 +431,7 @@ export default {
       cardText: 'What the permission can and cannot see, how to switch it on, and how to check the app without trusting us.',
       title: 'Why Basta! Needs Android’s Accessibility Permission',
       description:
-        'What Android’s accessibility permission can see, exactly what Basta! reads with it and what it never touches, how to switch it on safely and how to turn it off.',
+        'What Android’s accessibility permission can see, exactly what Basta! reads with it and what it never touches, how to switch it on safely and turn it off.',
       h1: 'Why Basta! asks for the accessibility permission',
       readTime: '5 min read',
       about: 'Android accessibility service',
@@ -436,7 +443,7 @@ export default {
           h2: 'What the accessibility permission is, and why Android warns you',
           html: `<p>The accessibility service is the API Android created for screen readers and other assistive technology. It lets an app receive events about what appears on screen (which window opened, which elements it contains) and perform system actions for you, such as pressing Back.</p>
 <p>Those two abilities are exactly what closing Reels requires: knowing the viewer opened, and leaving it. They are also powerful, which is why Android makes you switch the service on by hand and shows a stern warning when you do. The warning is right to be there: read it, then decide based on what the app actually does.</p>
-<p>There is no other way to do this job. Android can tell an app which app is in the foreground, but not whether you are reading a direct message or stuck in the Reels loop, and that difference is the whole point of Basta!. An app that promises to block only Reels without this permission is either not doing it, or blocking all of Instagram under another name.</p>`,
+<p>There is no other way to do this job. Android can tell an app which app is in the foreground, but not whether you are reading a direct message or stuck in the Reels loop, and that difference is the whole point of Basta!. Without it, an app can only see which app is open, not which screen, so it could limit all of Instagram but could not tell Reels apart from your messages.</p>`,
         },
         {
           h2: 'Exactly what Basta! reads, and what it never reads',
@@ -533,7 +540,9 @@ export default {
 <li>Targeted package queries for Instagram, YouTube, TikTok and Facebook – to show a switch for each installed app. <code>QUERY_ALL_PACKAGES</code> is not requested.</li>
 </ul>
 <h3>This website</h3>
-<p>bastareels.com sets no cookies. It may use <strong>Umami</strong>, a self-hosted, cookieless analytics tool, to count page views and clicks on the Google Play button. Umami stores no IP addresses and creates no profile of you; visits are counted with a daily-rotating anonymous hash. The site is hosted on our own server at OVH.</p>
+<p>bastareels.com sets no cookies. It may use <strong>Umami</strong>, a self-hosted, cookieless analytics tool, to count page views and clicks on the Google Play button. Umami stores no IP addresses and creates no profile of you; visits are counted with a daily-rotating anonymous hash. Like any web server, ours keeps technical access logs (IP address, date, requested page, browser) for security and troubleshooting; they are rotated automatically and deleted within 30 days. The site is hosted on our own server at OVH.</p>
+<h3>Who is responsible and your rights</h3>
+<p>The controller is Jose Segura, an independent developer in Spain (contact: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>). The app processes almost no personal data; the purchase receipt and anonymous id are processed to provide the Pro you bought (performance of a contract), and website logs on the basis of legitimate interest in keeping the site secure. RevenueCat and Google may process purchase data outside the EU under their own safeguards (such as Standard Contractual Clauses). You can ask for access, correction or deletion of any data we hold by email, and you have the right to complain to the Spanish Data Protection Agency (AEPD, <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) or your local authority.</p>
 <h3>Children</h3>
 <p>The app is not directed at children under 13 and collects no sensitive data.</p>
 <h3>Changes and contact</h3>

@@ -17,6 +17,7 @@ RUN UMAMI_SRC="$UMAMI_SRC" UMAMI_ID="$UMAMI_ID" \
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runner
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/security-headers.conf /etc/nginx/conf.d/security-headers.inc
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \

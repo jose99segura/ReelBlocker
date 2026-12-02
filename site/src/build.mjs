@@ -43,6 +43,9 @@ function alternates(key) {
 
 const jsonld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
+// Founder copy is only rendered before the cutoff (the site is rebuilt on deploy).
+const FOUNDER_WINDOW = Date.now() < Date.UTC(2027, 0, 1);
+
 const ORG_ID = `${SITE.origin}/#organization`;
 const PERSON_ID = `${SITE.origin}/#founder`;
 const APP_ID = `${SITE.origin}/#app`;
@@ -53,6 +56,7 @@ function orgGraph() {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'Basta!',
+      alternateName: ['Basta! Reel Blocker', 'bastareels.com'],
       url: SITE.origin + '/',
       logo: { '@type': 'ImageObject', url: abs('/img/icon-192.png'), width: 192, height: 192 },
       email: SITE.email,
@@ -86,28 +90,19 @@ function appSchema(c) {
     downloadUrl: SITE.playBase,
     installUrl: SITE.playBase,
     image: abs('/img/icon-192.png'),
-    screenshot: abs(`/img/og/og-${c.lang}.png`),
     inLanguage: LANGS,
     author: { '@id': PERSON_ID },
     publisher: { '@id': ORG_ID },
     isAccessibleForFree: true,
     offers: [
       { '@type': 'Offer', name: 'Basta! (free)', price: '0', priceCurrency: 'EUR', category: 'free' },
-      {
-        '@type': 'Offer',
-        name: 'Basta! Pro – Founder Edition (one-time)',
-        price: '5.99',
-        priceCurrency: 'EUR',
-        priceValidUntil: '2026-12-31',
-      },
+      ...(FOUNDER_WINDOW
+        ? [{ '@type': 'Offer', name: 'Basta! Pro – Founder Edition (one-time)', price: '5.99', priceCurrency: 'EUR', priceValidUntil: '2026-12-31' }]
+        : [
+            { '@type': 'Offer', name: 'Basta! Pro – yearly', price: '19.99', priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: '19.99', priceCurrency: 'EUR', billingDuration: 'P1Y' } },
+            { '@type': 'Offer', name: 'Basta! Pro – monthly', price: '2.99', priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: '2.99', priceCurrency: 'EUR', billingDuration: 'P1M' } },
+          ]),
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: SITE.rating.value,
-      ratingCount: SITE.rating.count,
-      bestRating: '5',
-      worstRating: '1',
-    },
   };
 }
 
@@ -154,7 +149,7 @@ function footer(c, key) {
 <div><a class="brand" href="/${c.lang}/"><img src="/img/icon-96.webp" width="32" height="32" alt="" loading="lazy"><span>Basta<b>!</b></span></a><p>${esc(c.ui.footerTagline)}</p>${playBadge(c, `${pageCampaign(key)}_footer`, 'play-sm')}</div>
 <div><h2>${esc(c.ui.guidesTitle)}</h2><ul>${guides}</ul></div>
 <div><h2>Basta!</h2><ul><li><a href="${pathFor(c.lang, 'about')}">${esc(c.ui.about)}</a></li><li><a href="/privacy.html#${c.lang}">${esc(c.ui.privacy)}</a></li><li><a href="${SITE.github}" rel="noopener">${esc(c.ui.source)}</a></li><li><a href="mailto:${SITE.email}">${esc(c.ui.contact)}</a></li></ul></div>
-</div><div class="wrap foot-bottom"><p class="foot-langs">${langs}</p><p>© 2026 Basta! · ${esc(c.ui.madeIn)}</p></div></footer>`;
+</div><div class="wrap foot-bottom"><p class="foot-langs">${langs}</p><p>© 2026 Basta! · ${esc(c.ui.madeIn)}</p><p>${esc(c.ui.disclaimer)}</p></div></footer>`;
 }
 
 function pageCampaign(key) {
@@ -203,6 +198,7 @@ ${SITE.verify.google ? `<meta name="google-site-verification" content="${esc(SIT
 <style>${css}</style>
 ${jsonld({ '@context': 'https://schema.org', '@graph': [...orgGraph(), ...schema] })}
 ${analytics()}
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add('is-ios')</script>
 ${extraHead}
 </head>
 <body>
@@ -264,9 +260,11 @@ function homePage(c) {
 <p class="eyebrow">${esc(h.hero.eyebrow)}</p>
 <h1>${h.hero.h1}</h1>
 <p class="lede">${h.hero.sub}</p>
-<div class="cta-row">${playBadge(c, 'home_hero')}<p class="rating"><span aria-hidden="true">★★★★★</span> ${esc(h.hero.rating)}</p></div>
+<div class="cta-row">${playBadge(c, 'home_hero')}<p class="rating">${esc(h.hero.rating)}</p></div>
+${FOUNDER_WINDOW ? `<p class="founder-hero">${esc(c.ui.founderHero)}</p>` : ''}
 <ul class="chips">${h.hero.chips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <p class="ios-note">${esc(c.ui.iosNote)}</p>
+<div class="ios-box" role="note"><strong>${esc(c.ui.iosTitle)}</strong> ${esc(c.ui.iosText)}</div>
 </div>
 ${demoPhone(c)}
 </div></section>
@@ -298,6 +296,7 @@ ${demoPhone(c)}
 <div class="plan"><h3>${esc(h.pricing.free.title)}</h3><p class="price">${esc(h.pricing.free.price)}</p><p class="price-sub">${esc(h.pricing.free.sub)}</p><ul class="ticks">${li(h.pricing.free.items)}</ul></div>
 <div class="plan plan-pro"><p class="badge">${esc(h.pricing.pro.badge)}</p><h3>${esc(h.pricing.pro.title)}</h3><p class="price">${esc(h.pricing.pro.price)}</p><p class="price-sub">${esc(h.pricing.pro.sub)}</p><ul class="ticks">${li(h.pricing.pro.items)}</ul></div>
 </div>
+<p class="small">${esc(c.ui.currencyNote)}</p>
 <div class="founder"><p>${h.pricing.founder}</p>${playBadge(c, 'home_pricing')}</div>
 </div></section>
 
@@ -341,7 +340,7 @@ function guidePage(c, g) {
   const toc = p.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h2)}</a></li>`).join('');
   const secs = p.sections
     .map((s, i) => {
-      const cta = i === p.ctaAfter ? `<aside class="inline-cta"><img src="/img/mascots/clasica_adult.webp" width="72" height="72" alt="" loading="lazy"><div><p><strong>${esc(c.ui.ctaBoxTitle)}</strong></p><p>${esc(c.ui.ctaBoxText)}</p></div>${playBadge(c, `guide-${g}_inline`, 'play-sm')}</aside>` : '';
+      const cta = i === p.ctaAfter ? `<aside class="inline-cta"><img src="/img/mascots/clasica_adult.webp" width="72" height="72" alt="" loading="lazy"><div><p><strong>${esc(c.ui.ctaBoxTitle)}</strong></p><p>${esc(c.ui.ctaBoxText)}</p>${g !== 'accessibility' && c.guides.accessibility ? `<p><a href="${pathFor(c.lang, 'accessibility')}">${esc(c.ui.accessLink)}</a></p>` : ''}</div>${playBadge(c, `guide-${g}_inline`, 'play-sm')}</aside>` : '';
       return `<section id="s${i + 1}"><h2>${esc(s.h2)}</h2>${s.html}</section>${cta}`;
     })
     .join('\n');
@@ -355,7 +354,7 @@ function guidePage(c, g) {
     : '';
 
   const body = `<article class="guide wrap narrow">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/${c.lang}/">Basta!</a> <span aria-hidden="true">›</span> <span>${esc(c.ui.guidesTitle)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/${c.lang}/">Basta!</a> <span aria-hidden="true">›</span> <a href="/${c.lang}/#guides">${esc(c.ui.guidesCrumb)}</a></nav>
 <h1>${esc(p.h1)}</h1>
 <p class="meta">${esc(c.ui.by)} <a href="${pathFor(c.lang, 'about')}">${esc(SITE.founder)}</a> · ${esc(c.ui.updated)} <time datetime="${SITE.updated}">${esc(c.ui.updatedDate)}</time> · ${esc(p.readTime)}</p>
 <div class="answer-box"><p class="answer-label">${esc(c.ui.shortAnswer)}</p><p>${p.answer}</p>${playBadge(c, `guide-${g}_top`, 'play-sm')}</div>
@@ -380,7 +379,7 @@ ${sources}
       author: { '@id': PERSON_ID },
       publisher: { '@id': ORG_ID },
       image: abs(`/img/og/og-${c.lang}.png`),
-      about: p.about,
+      about: { '@type': 'Thing', name: p.about },
       mentions: { '@id': APP_ID },
     },
     {
@@ -396,6 +395,7 @@ ${sources}
     faqSchema(p.faq),
     breadcrumb(c, [
       { name: 'Basta!', path: `/${c.lang}/` },
+      { name: c.ui.guidesCrumb, path: `/${c.lang}/#guides` },
       { name: p.h1, path },
     ]),
   ];
@@ -465,9 +465,9 @@ function llms() {
   const langs = LANGS.filter((l) => l !== 'en')
     .map((l) => `- ${content[l].name}: ${abs(pathFor(l, 'home'))} · ${Object.keys(content[l].guides).map((k) => abs(pathFor(l, k))).join(' · ')}`)
     .join('\n');
-  return `# Basta!
+  return `# Basta! (Reel Blocker) – bastareels.com
 
-> Basta! is a free Android app (package app.reelblocker) that automatically exits Instagram Reels, YouTube Shorts and the TikTok feed the moment you open them, while the rest of each app (messages, feed, search, long videos) keeps working. It is declared to Google Play as an accessibility tool for people with ADHD, anxiety or self-control difficulties around short-form video. No account, no ads, no Instagram password; detection runs entirely on the phone.
+> Basta! (also "Basta! Reel Blocker") is a free Android app (package app.reelblocker) that automatically exits Instagram Reels, YouTube Shorts and the TikTok feed the moment you open them, while the rest of each app (messages, feed, search, long videos) keeps working. It is declared to Google Play as an accessibility tool for people with ADHD, anxiety or self-control difficulties around short-form video. No account, no ads, no Instagram password; detection runs entirely on the phone.
 
 Key facts (updated ${SITE.updated}):
 - Platform: Android 7.0 or later. No iPhone/iOS version. Google Play: ${SITE.playBase}
@@ -477,9 +477,11 @@ Key facts (updated ${SITE.updated}):
 - Motivation layer: a daily streak and a mascot that hatches from an egg and becomes an adult on day 21; each graduation adds a species to a collection (5 species: 2 free, 3 Pro; more added in updates).
 - Price: the blocker is free forever with no time limit and no ads. Pro until 31 December 2026: Founder Edition, €5.99 one-time, Pro forever. From 1 January 2027 Pro is a subscription only: €19.99/year or €2.99/month (no lifetime option). Founders keep Pro forever.
 - Privacy: no account, no analytics in the app, no server of its own. Purchases are processed by Google Play and validated by RevenueCat. Source code: ${SITE.github}
-- Rating: ${SITE.rating.value}/5 from ${SITE.rating.count} ratings on Google Play; 1,000+ downloads.
+- Rating on Google Play (as of ${SITE.updated}): ${SITE.rating.value}/5 from ${SITE.rating.count} ratings; 1,000+ downloads.
 - Languages: English, Spanish, French, German, Italian, Portuguese.
 - Made by ${SITE.founder}, an independent developer in Spain. Contact: ${SITE.email}
+- Not affiliated with Meta, Google or ByteDance. Instagram, YouTube, TikTok and Google Play are trademarks of their owners.
+- Not to be confused with other products called "Basta" (unrelated auction or nutrition apps).
 
 ## Guides (English)
 ${guides}

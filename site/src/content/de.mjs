@@ -31,6 +31,13 @@ export default {
     moreGuides: 'Weitere Anleitungen',
     ctaBoxTitle: 'Soll das automatisch passieren?',
     ctaBoxText: 'Basta! schließt den Kurzvideo-Feed, sobald er sich öffnet. Kostenlos, ohne Konto.',
+    founderHero: 'Founder-Angebot: Pro für einmalig 5,99 €, für immer deins – nur bis 31. Dezember 2026.',
+    currencyNote: 'Preise in Euro; Google Play zeigt dir den Preis in deiner Landeswährung.',
+    disclaimer: 'Basta! steht in keiner Verbindung zu Meta, Google oder ByteDance. Instagram, YouTube, TikTok, Google Play und ihre Logos sind Marken ihrer jeweiligen Inhaber.',
+    accessLink: 'Warum Basta! die Bedienungshilfen-Berechtigung braucht →',
+    guidesCrumb: 'Anleitungen',
+    iosTitle: 'Du hast ein iPhone?',
+    iosText: 'Basta! gibt es nur für Android: iOS erlaubt diese Art der Bildschirmerkennung nicht. Auf dem iPhone kommt Bildschirmzeit → App-Limits dem am nächsten. Du hast auch ein Android-Handy? Öffne bastareels.com darauf.',
     notFound: 'Diese Seite gibt es nicht. Wähle deine Sprache:',
   },
 
@@ -42,7 +49,7 @@ export default {
       eyebrow: 'Für Android · Kostenlos',
       h1: 'Instagram öffnen. <span class="hl">Reels schließen sich von selbst.</span>',
       sub: 'Basta! merkt, wenn du in Reels, Shorts oder im TikTok-Feed landest, und holt dich sofort wieder raus. Nachrichten, Feed und Suche funktionieren weiter. Nur das endlose Scrollen ist weg.',
-      rating: '4,7 bei Google Play · über 1.000 Downloads',
+      rating: '4,7★ aus 18 Bewertungen bei Google Play · über 1.000 Downloads',
       chips: ['Für immer kostenlos', 'Keine Werbung', 'Kein Konto', 'Kein Instagram-Passwort'],
       demo: {
         aria: 'Animation: Jemand öffnet Reels in Instagram und Basta! schickt ihn in weniger als einer Sekunde zurück zum Feed.',
@@ -52,7 +59,7 @@ export default {
     },
     answer: {
       h2: 'Was ist Basta!?',
-      text: '<strong>Basta! ist eine kostenlose Android-App, die Instagram Reels, YouTube Shorts und den TikTok-Feed automatisch verlässt, sobald du sie öffnest</strong> – ohne den Rest dieser Apps zu sperren. Sie nutzt die Bedienungshilfen von Android, um den Kurzvideo-Bildschirm zu erkennen und für dich auf Zurück zu tippen, komplett auf deinem Handy. Entwickelt wurde sie als Hilfsmittel für Menschen mit ADHS, Angststörungen oder Schwierigkeiten, mit dem Scrollen aufzuhören, wenn es einmal angefangen hat.',
+      text: '<strong>Basta! ist eine kostenlose Android-App, die Instagram Reels, YouTube Shorts und den TikTok-Feed automatisch verlässt, sobald du sie öffnest</strong> – ohne den Rest dieser Apps zu sperren. Sie nutzt die Bedienungshilfen von Android, um den Kurzvideo-Bildschirm zu erkennen und für dich auf Zurück zu tippen, komplett auf deinem Handy. Entwickelt wurde sie als Hilfsmittel für Menschen mit ADHS, Angststörungen oder Schwierigkeiten, mit dem Scrollen aufzuhören, wenn es einmal angefangen hat. Entwickelt wird sie von Jose Segura, einem unabhängigen Entwickler aus Spanien.',
     },
     problem: {
       h2: 'Kurzvideos sind so gebaut, dass du nie ans Ende kommst',
@@ -173,7 +180,7 @@ export default {
         { q: 'Funktioniert es mit YouTube ReVanced oder Vanced?', a: '<p>Ja. ReVanced, ReVanced Extended und Vanced werden als YouTube erkannt, Shorts werden also auch dort blockiert.</p>' },
         { q: 'Kann ich ein Reel trotzdem ansehen, wenn mir ein Freund eins schickt?', a: '<p>Mit Pro kannst du Reels erlauben, die du aus Direktnachrichten öffnest. So läuft das Reel deines Freundes, während der endlose Feed geschlossen bleibt.</p>' },
         { q: 'Gibt es eine iPhone-Version?', a: '<p>Nein. Basta! nutzt eine Android-Funktion, die iOS nicht bietet, und gibt es deshalb nur für Android.</p>' },
-        { q: 'Was passiert, wenn Instagram oder YouTube ihre App ändern?', a: '<p>Wenn sich ein Layout ändert, wird die Erkennung mit App-Updates angepasst. Wenn doch mal etwas durchrutscht, schreib an <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a> – Korrekturen kommen meist innerhalb weniger Tage.</p>' },
+        { q: 'Was passiert, wenn Instagram oder YouTube ihre App ändern?', a: '<p>Wenn sich ein Layout ändert, wird die Erkennung mit App-Updates angepasst. Wenn doch mal etwas durchrutscht, schreib an <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a> – Korrekturen kommen mit den App-Updates.</p>' },
       ],
     },
     final: {
@@ -222,7 +229,7 @@ export default {
         {
           h2: 'Andere Methoden und ihre Haken',
           html: `<table class="mini"><thead><tr><th scope="col">Methode</th><th scope="col">Sind Reels weg?</th><th scope="col">Haken</th></tr></thead><tbody>
-<tr><th scope="row">Instagram im Browser (instagram.com)</th><td>Größtenteils, Reels sind weniger präsent</td><td>Langsam, meldet dich ab, schlechtere DMs, keine richtigen Benachrichtigungen</td></tr>
+<tr><th scope="row">Instagram im Browser (instagram.com)</th><td>Größtenteils, Reels sind weniger präsent</td><td>Langsam, meldet dich ab und zu ab, schlechtere DMs, keine richtigen Benachrichtigungen</td></tr>
 <tr><th scope="row">Browser-Erweiterungen, die Reels ausblenden</th><td>Ja, aber nur auf der Website</td><td>Laufen in Firefox oder Chrome am Computer, nicht in der Android-App</td></tr>
 <tr><th scope="row">Alte Instagram-Version installieren (APK)</th><td>Eine Zeit lang</td><td>Unsichere Quelle, keine Sicherheitsupdates, Instagram erzwingt irgendwann ein Update</td></tr>
 <tr><th scope="row">Timer von Digital Wellbeing</th><td>Nein</td><td>Begrenzt ganz Instagram, nicht nur Reels</td></tr>
@@ -436,7 +443,7 @@ export default {
           h2: 'Was die Bedienungshilfen-Berechtigung ist und warum Android dich warnt',
           html: `<p>Der Bedienungshilfen-Dienst ist die Schnittstelle, die Android für Screenreader und andere Hilfstechnologien geschaffen hat. Damit bekommt eine App Ereignisse darüber, was auf dem Bildschirm erscheint (welches Fenster sich geöffnet hat, welche Elemente es enthält), und kann für dich Systemaktionen ausführen, zum Beispiel auf Zurück tippen.</p>
 <p>Genau diese beiden Fähigkeiten braucht man, um Reels zu schließen: merken, dass sich der Player geöffnet hat, und ihn wieder verlassen. Sie sind aber auch mächtig. Deshalb musst du den Dienst in Android von Hand einschalten, und Android zeigt dabei eine deutliche Warnung. Die ist berechtigt: Lies sie und entscheide danach, was die App tatsächlich tut.</p>
-<p>Einen anderen Weg gibt es nicht. Android verrät einer App zwar, welche App im Vordergrund ist, aber nicht, ob du gerade eine Direktnachricht liest oder in der Reels-Schleife hängst – und genau dieser Unterschied ist der ganze Sinn von Basta!. Eine App, die verspricht, ohne diese Berechtigung nur Reels zu blockieren, tut es entweder nicht oder sperrt einfach ganz Instagram unter anderem Namen.</p>`,
+<p>Einen anderen Weg gibt es nicht. Android verrät einer App zwar, welche App im Vordergrund ist, aber nicht, ob du gerade eine Direktnachricht liest oder in der Reels-Schleife hängst – und genau dieser Unterschied ist der ganze Sinn von Basta!. Ohne sie sieht eine App nur, welche App geöffnet ist, nicht welcher Bildschirm – sie könnte also ganz Instagram begrenzen, aber Reels nicht von deinen Nachrichten unterscheiden.</p>`,
         },
         {
           h2: 'Was Basta! genau liest – und was nie',
@@ -533,7 +540,9 @@ export default {
 <li>Gezielte Paketabfragen für Instagram, YouTube, TikTok und Facebook – um für jede installierte App einen Schalter anzuzeigen. <code>QUERY_ALL_PACKAGES</code> wird nicht angefordert.</li>
 </ul>
 <h3>Diese Website</h3>
-<p>bastareels.com setzt keine Cookies. Die Seite kann <strong>Umami</strong> verwenden, ein selbst gehostetes, cookieloses Analyse-Tool, um Seitenaufrufe und Klicks auf den Google-Play-Button zu zählen. Umami speichert keine IP-Adressen und erstellt kein Profil von dir; Besuche werden mit einem täglich wechselnden anonymen Hash gezählt. Die Website läuft auf unserem eigenen Server bei OVH.</p>
+<p>bastareels.com setzt keine Cookies. Die Seite kann <strong>Umami</strong> verwenden, ein selbst gehostetes, cookieloses Analyse-Tool, um Seitenaufrufe und Klicks auf den Google-Play-Button zu zählen. Umami speichert keine IP-Adressen und erstellt kein Profil von dir; Besuche werden mit einem täglich wechselnden anonymen Hash gezählt. Wie jeder Webserver speichert auch unserer technische Zugriffsprotokolle (IP-Adresse, Datum, aufgerufene Seite, Browser) für Sicherheit und Fehlersuche; sie werden automatisch rotiert und innerhalb von 30 Tagen gelöscht. Die Website läuft auf unserem eigenen Server bei OVH.</p>
+<h3>Verantwortlicher und deine Rechte</h3>
+<p>Verantwortlich ist Jose Segura, ein unabhängiger Entwickler in Spanien (Kontakt: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>). Die App verarbeitet kaum personenbezogene Daten: Der Kaufbeleg und die anonyme ID werden verarbeitet, um dir das gekaufte Pro bereitzustellen (Vertragserfüllung), die Protokolle der Website auf Grundlage des berechtigten Interesses, die Seite sicher zu halten. RevenueCat und Google können Kaufdaten mit eigenen Garantien (etwa Standardvertragsklauseln) außerhalb der EU verarbeiten. Du kannst per E-Mail Auskunft, Berichtigung oder Löschung aller Daten verlangen, die wir über dich haben, und hast das Recht, dich bei der spanischen Datenschutzbehörde (AEPD, <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) oder deiner örtlichen Aufsichtsbehörde zu beschweren.</p>
 <h3>Kinder</h3>
 <p>Die App richtet sich nicht an Kinder unter 13 Jahren und erhebt keine sensiblen Daten.</p>
 <h3>Änderungen und Kontakt</h3>

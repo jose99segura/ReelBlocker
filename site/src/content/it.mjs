@@ -28,20 +28,27 @@ export default {
     faqTitle: 'Domande frequenti',
     sourcesTitle: 'Fonti',
     moreGuides: 'Altre guide',
-    ctaBoxTitle: 'Vuoi che ci pensi qualcun altro?',
+    ctaBoxTitle: 'Preferisci che succeda in automatico?',
     ctaBoxText: 'Basta! chiude il feed di video brevi appena si apre. Gratis, senza account.',
+    founderHero: 'Offerta Founder: Pro a 5,99 € una tantum, tuo per sempre. Scade il 31 dicembre 2026.',
+    currencyNote: 'Prezzi in euro; Google Play ti mostra il prezzo nella tua valuta locale.',
+    disclaimer: 'Basta! non è affiliata a Meta, Google o ByteDance. Instagram, YouTube, TikTok, Google Play e i relativi loghi sono marchi dei rispettivi proprietari.',
+    accessLink: 'Perché Basta! ha bisogno del permesso di accessibilità →',
+    guidesCrumb: 'Guide',
+    iosTitle: 'Hai un iPhone?',
+    iosText: 'Basta! è solo per Android: iOS non consente questo tipo di rilevamento dello schermo. Su iPhone, l’opzione integrata più simile è Tempo di utilizzo → Limitazioni app. Hai anche un telefono Android? Apri bastareels.com lì.',
     notFound: 'Questa pagina non esiste. Scegli la tua lingua:',
   },
 
   home: {
     title: 'Basta! – Disattivare i reel di Instagram e gli Shorts (gratis)',
     description:
-      'App Android gratis per disattivare i reel su Instagram, gli Shorts di YouTube e il feed di TikTok appena li apri. Direct, feed e ricerca restano. Senza account.',
+      'App Android gratis per disattivare i reel su Instagram, gli Shorts di YouTube e il feed di TikTok appena li apri. Direct e feed restano. Senza account.',
     hero: {
       eyebrow: 'Per Android · Gratis',
       h1: 'Apri Instagram. <span class="hl">I reel si chiudono da soli.</span>',
       sub: 'Basta! si accorge quando finisci nei reel, negli Shorts o nel feed di TikTok e ti tira subito fuori. Messaggi, feed e ricerca continuano a funzionare. Sparisce solo lo scroll infinito.',
-      rating: '4,7 su Google Play · oltre 1.000 download',
+      rating: '4,7★ da 18 valutazioni su Google Play · oltre 1.000 download',
       chips: ['Gratis per sempre', 'Senza pubblicità', 'Senza account', 'Nessuna password di Instagram'],
       demo: {
         aria: 'Animazione: una persona apre i reel su Instagram e Basta! la riporta al feed in meno di un secondo.',
@@ -51,7 +58,7 @@ export default {
     },
     answer: {
       h2: 'Che cos’è Basta!?',
-      text: '<strong>Basta! è un’app Android gratuita che esce automaticamente dai reel di Instagram, dagli Shorts di YouTube e dal feed di TikTok non appena li apri</strong>, senza bloccare il resto di queste app. Usa il servizio di accessibilità di Android per riconoscere la schermata dei video brevi e premere Indietro al posto tuo, tutto sul telefono. È nata come strumento di assistenza per persone con ADHD, ansia o difficoltà a fermarsi una volta iniziato lo scroll.',
+      text: '<strong>Basta! è un’app Android gratuita che esce automaticamente dai reel di Instagram, dagli Shorts di YouTube e dal feed di TikTok non appena li apri</strong>, senza bloccare il resto di queste app. Usa il servizio di accessibilità di Android per riconoscere la schermata dei video brevi e premere Indietro al posto tuo, tutto sul telefono. È nata come strumento di assistenza per persone con ADHD, ansia o difficoltà a fermarsi una volta iniziato lo scroll. La sviluppa Jose Segura, uno sviluppatore indipendente in Spagna.',
     },
     problem: {
       h2: 'I video brevi sono fatti perché tu non arrivi mai alla fine',
@@ -172,7 +179,7 @@ export default {
         { q: 'Funziona con YouTube ReVanced o Vanced?', a: '<p>Sì. ReVanced, ReVanced Extended e Vanced vengono riconosciute come YouTube, quindi anche lì gli Shorts vengono bloccati.</p>' },
         { q: 'Posso ancora guardare un reel che mi manda un amico?', a: '<p>Con Pro puoi consentire i reel aperti dai messaggi diretti: il reel del tuo amico parte, mentre il feed infinito resta chiuso.</p>' },
         { q: 'Esiste una versione per iPhone?', a: '<p>No. Basta! si basa su una funzione di Android che iOS non offre, quindi è solo per Android.</p>' },
-        { q: 'E se Instagram o YouTube cambiano la loro app?', a: '<p>Il rilevamento viene aggiornato con nuove versioni quando cambia il layout. Se qualcosa sfugge, scrivi a <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>; di solito la correzione arriva nel giro di pochi giorni.</p>' },
+        { q: 'E se Instagram o YouTube cambiano la loro app?', a: '<p>Il rilevamento viene aggiornato con nuove versioni quando cambia il layout. Se qualcosa sfugge, scrivi a <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>; le correzioni arrivano con gli aggiornamenti dell’app.</p>' },
       ],
     },
     final: {
@@ -189,7 +196,7 @@ export default {
       title: 'Come disattivare i reel su Instagram (Android, 2026)',
       description:
         'Instagram non ha un’impostazione per disattivare i reel. I metodi che funzionano su Android nel 2026 e come bloccare i reel in automatico tenendo i Direct.',
-      h1: 'Come disattivare i reel su Instagram con Android',
+      h1: 'Come disattivare i reel di Instagram su Android',
       readTime: '6 min di lettura',
       about: 'Reel di Instagram',
       answer:
@@ -221,7 +228,7 @@ export default {
         {
           h2: 'Altri metodi e il loro rovescio della medaglia',
           html: `<table class="mini"><thead><tr><th scope="col">Metodo</th><th scope="col">Toglie i reel?</th><th scope="col">Il problema</th></tr></thead><tbody>
-<tr><th scope="row">Instagram nel browser (instagram.com)</th><td>In parte, i reel sono meno in vista</td><td>Lento, ti disconnette, Direct peggiori e niente notifiche vere</td></tr>
+<tr><th scope="row">Instagram nel browser (instagram.com)</th><td>In parte, i reel sono meno in vista</td><td>Lento, ogni tanto può disconnetterti, Direct peggiori e niente notifiche vere</td></tr>
 <tr><th scope="row">Estensioni del browser che nascondono i reel</th><td>Sì, ma solo sul sito</td><td>Funzionano su Firefox o Chrome da computer, non nell’app Android</td></tr>
 <tr><th scope="row">Installare una vecchia versione di Instagram (APK)</th><td>Per un po’</td><td>Fonte non sicura, niente aggiornamenti di sicurezza, prima o poi Instagram impone l’aggiornamento</td></tr>
 <tr><th scope="row">Timer di Benessere digitale di Android</th><td>No</td><td>Limita tutto Instagram, non solo i reel</td></tr>
@@ -435,7 +442,7 @@ export default {
           h2: 'Cos’è il permesso di accessibilità e perché Android ti avvisa',
           html: `<p>Il servizio di accessibilità è l’API che Android ha creato per gli screen reader e le altre tecnologie assistive. Permette a un’app di ricevere eventi su ciò che compare sullo schermo (quale finestra si è aperta, quali elementi contiene) e di eseguire azioni di sistema al posto tuo, come premere Indietro.</p>
 <p>Queste due capacità sono proprio ciò che serve per chiudere i reel: sapere che il visualizzatore si è aperto e uscirne. Sono anche potenti, ed è per questo che Android ti fa attivare il servizio a mano e mostra un avviso serio quando lo fai. Fa bene ad avvisarti: leggilo, poi decidi in base a quello che l’app fa davvero.</p>
-<p>Non esiste un altro modo. Android può dire a un’app quale app è in primo piano, ma non se stai leggendo un messaggio in Direct o se sei bloccato nel loop dei reel, e quella differenza è l’intera ragione d’essere di Basta!. Un’app che promette di bloccare solo i reel senza questo permesso o non lo sta facendo, o sta bloccando tutto Instagram chiamandolo in un altro modo.</p>`,
+<p>Non esiste un altro modo. Android può dire a un’app quale app è in primo piano, ma non se stai leggendo un messaggio in Direct o se sei bloccato nel loop dei reel, e quella differenza è l’intera ragione d’essere di Basta!. Senza di esso, un’app vede solo quale app è aperta, non quale schermata: potrebbe limitare tutto Instagram, ma non distinguere i reel dai tuoi messaggi.</p>`,
         },
         {
           h2: 'Cosa legge esattamente Basta! e cosa non legge mai',
@@ -532,7 +539,9 @@ export default {
 <li>Query mirate ai pacchetti di Instagram, YouTube, TikTok e Facebook – per mostrare un interruttore per ogni app installata. <code>QUERY_ALL_PACKAGES</code> non viene richiesta.</li>
 </ul>
 <h3>Questo sito web</h3>
-<p>bastareels.com non imposta cookie. Può usare <strong>Umami</strong>, uno strumento di analisi self-hosted e senza cookie, per contare le visualizzazioni di pagina e i clic sul pulsante di Google Play. Umami non memorizza indirizzi IP e non crea alcun profilo su di te; le visite vengono contate con un hash anonimo che cambia ogni giorno. Il sito è ospitato sul nostro server presso OVH.</p>
+<p>bastareels.com non imposta cookie. Può usare <strong>Umami</strong>, uno strumento di analisi self-hosted e senza cookie, per contare le visualizzazioni di pagina e i clic sul pulsante di Google Play. Umami non memorizza indirizzi IP e non crea alcun profilo su di te; le visite vengono contate con un hash anonimo che cambia ogni giorno. Come qualsiasi server web, il nostro conserva log tecnici di accesso (indirizzo IP, data, pagina richiesta, browser) per sicurezza e risoluzione dei problemi; vengono ruotati automaticamente ed eliminati entro 30 giorni. Il sito è ospitato sul nostro server presso OVH.</p>
+<h3>Titolare del trattamento e i tuoi diritti</h3>
+<p>Il titolare del trattamento è Jose Segura, sviluppatore indipendente in Spagna (contatto: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>). L’app non tratta quasi nessun dato personale: la ricevuta d’acquisto e l’identificativo anonimo sono trattati per fornirti il Pro che hai acquistato (esecuzione di un contratto), e i log del sito sulla base del legittimo interesse a mantenerlo sicuro. RevenueCat e Google possono trattare i dati d’acquisto fuori dall’UE con le proprie garanzie (come le clausole contrattuali standard). Puoi chiedere via email l’accesso, la rettifica o la cancellazione di qualsiasi dato in nostro possesso, e hai il diritto di presentare reclamo all’Agenzia spagnola per la protezione dei dati (AEPD, <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) o all’autorità del tuo paese.</p>
 <h3>Minori</h3>
 <p>L’app non è rivolta a bambini sotto i 13 anni e non raccoglie dati sensibili.</p>
 <h3>Modifiche e contatti</h3>

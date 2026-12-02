@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.reelblocker",
+      "sha256_cert_fingerprints": [
+        "24:39:8E:3C:92:5D:DC:60:4C:E9:A0:42:E0:F2:73:74:A0:7B:C6:D2:ED:74:5D:A7:8E:EE:B6:A8:62:8E:B3:6C"
+      ]
+    }
+  }
+]

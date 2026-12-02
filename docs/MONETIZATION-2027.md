@@ -1,5 +1,12 @@
 # Monetization plan 2027
 
+> **Update 2026-12-02 — final prices:** from 2027-01-01 Pro is **subscription only: 19,99 €/year
+> (`basta_pro_annual`) or 2,99 €/month (`basta_pro_monthly`), no lifetime plan.** `basta_pro` (5,99 €
+> one-time) is sold only until the cutoff and its price is never raised; Founders keep Pro forever.
+> Anything below that mentions 14,99 €/year, 24,99 € lifetime or raising `basta_pro` is superseded.
+> RevenueCat offering: `$rc_lifetime` → `basta_pro` (Founder window), `$rc_annual` →
+> `basta_pro_annual`, `$rc_monthly` → `basta_pro_monthly`; entitlement `pro` on all three.
+
 Status: **decided 2026-11-30** — pricing switch implemented in code (annual + lifetime from
 2027-01-01; `CLAUDE.md` "Monetization model" updated). Written 2026-11-09 from a strategy discussion;
 the feature ideas further down are still proposals.
@@ -48,24 +55,25 @@ What changed in the app:
 
 Jose's manual steps (in this order, before the mid-December release):
 
-1. Play Console: create the subscription `basta_pro_annual` (auto-renewing yearly base plan,
-   14,99 €, no trial) and activate it. Keep `basta_pro` as is until 2027-01-01.
+1. Play Console: create the subscriptions `basta_pro_annual` (auto-renewing yearly base plan,
+   19,99 €, no trial) and `basta_pro_monthly` (auto-renewing monthly base plan, 2,99 €, no trial) and
+   activate them. Keep `basta_pro` as is (never raise it).
 2. RevenueCat: create an account and a project "Basta!", add a **Google Play** app with package
    `app.reelblocker`.
 3. Google Cloud: create a service account with access to the Play Developer API, download its JSON
    key, and in Play Console → Users and permissions invite that service account with financial data
    and order management permissions. Upload the JSON to RevenueCat (Play app → Service account
    credentials). Credentials can take up to ~36 h to become valid.
-4. RevenueCat → Product catalog: import products `basta_pro` (one-time, **non-consumable**) and
-   `basta_pro_annual` (subscription, base plan).
-5. RevenueCat → Entitlements: create `pro` and attach both products.
-6. RevenueCat → Offerings: create offering `default`, mark it **current**, add package `$rc_annual`
-   → `basta_pro_annual` and package `$rc_lifetime` → `basta_pro`.
+4. RevenueCat → Product catalog: import products `basta_pro` (one-time, **non-consumable**),
+   `basta_pro_annual` and `basta_pro_monthly` (subscriptions, base plans).
+5. RevenueCat → Entitlements: create `pro` and attach all three products.
+6. RevenueCat → Offerings: create offering `default`, mark it **current**, add packages `$rc_lifetime`
+   → `basta_pro`, `$rc_annual` → `basta_pro_annual` and `$rc_monthly` → `basta_pro_monthly`.
 7. RevenueCat → API keys: copy the **public Google** key (`goog_...`) into `local.properties` as
    `revenuecat.apiKey=goog_...`. Never the secret key.
 8. Optional: RevenueCat → Google Real-Time Developer Notifications (Pub/Sub topic) so renewals and
    cancellations update in real time.
-9. Test with a licence tester before release: lifetime purchase, annual purchase, restore, and an
+9. Test with a licence tester before release: Founder purchase, yearly and monthly purchase, restore, and an
    existing buyer's phone updating from 2.1.0 (Pro must survive).
 10. TrustMRR (around February): connect RevenueCat with a read-only key.
 

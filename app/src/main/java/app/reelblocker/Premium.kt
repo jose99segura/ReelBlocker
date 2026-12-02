@@ -45,34 +45,41 @@ object Premium {
     // Set once the one-off syncPurchases() after the RevenueCat migration ran.
     private const val KEY_RC_SYNCED = "revenuecat_synced"
 
-    /** Lifetime price during the Founder window (display fallback). */
+    /** One-time Founder price, sold only until [FOUNDER_CUTOFF_MS] (display fallback). */
     const val FOUNDER_PRICE = "5,99 €"
 
     /**
-     * From [FOUNDER_CUTOFF_MS] Pro is sold two ways: an annual subscription
-     * and the existing one-time product at a higher lifetime price. These are
-     * display fallbacks and the anchor in the Founder banner; the real prices
-     * come from Play via RevenueCat. Play Console must match them: basta_pro
-     * goes to 24,99 € on 2027-01-01 and basta_pro_annual is 14,99 €/year.
+     * From [FOUNDER_CUTOFF_MS] Pro is subscription-only: yearly or monthly, no
+     * lifetime. These are display fallbacks and the anchor in the Founder
+     * banner; the real prices come from Play via RevenueCat. Play Console must
+     * match them: basta_pro_annual 19,99 €/year, basta_pro_monthly 2,99 €/month.
+     * basta_pro (one-time) stops being offered at the cutoff; Founders keep it.
      */
-    const val LIFETIME_PRICE = "24,99 €"
-    const val ANNUAL_PRICE = "14,99 €"
+    const val ANNUAL_PRICE = "19,99 €"
+    const val MONTHLY_PRICE = "2,99 €"
 
-    /** The two ways to buy Pro once the Founder window has closed. */
-    enum class Plan { ANNUAL, LIFETIME }
+    /** FOUNDER = one-time, only before the cutoff; ANNUAL/MONTHLY after it. */
+    enum class Plan { FOUNDER, ANNUAL, MONTHLY }
 
     /** Before the cutoff only the Founder one-time offer is sold. */
     fun isFounderWindow(nowMs: Long): Boolean = nowMs < FOUNDER_CUTOFF_MS
 
-    /** Lifetime fallback: the Founder price before the cutoff, the full one after. */
+    /** Headline price fallback: the Founder price before the cutoff, the yearly one after. */
     fun fallbackPrice(nowMs: Long = System.currentTimeMillis()): String =
-        if (isFounderWindow(nowMs)) FOUNDER_PRICE else LIFETIME_PRICE
+        if (isFounderWindow(nowMs)) FOUNDER_PRICE else ANNUAL_PRICE
 
-    /** One-time product (lifetime Pro) in Play Console and RevenueCat. */
+    /** Plans offered at [nowMs]: the Founder one-time before the cutoff, subscriptions after. */
+    fun plansFor(nowMs: Long): List<Plan> =
+        if (isFounderWindow(nowMs)) listOf(Plan.FOUNDER) else listOf(Plan.ANNUAL, Plan.MONTHLY)
+
+    /** One-time Founder product in Play Console and RevenueCat (sold until the cutoff). */
     const val PRO_PRODUCT_ID = "basta_pro"
 
     /** Annual subscription in Play Console (base plan, auto-renewing). */
     const val ANNUAL_PRODUCT_ID = "basta_pro_annual"
+
+    /** Monthly subscription in Play Console (base plan, auto-renewing). */
+    const val MONTHLY_PRODUCT_ID = "basta_pro_monthly"
 
     /** RevenueCat entitlement granted by both products. */
     const val ENTITLEMENT_ID = "pro"
@@ -97,15 +104,19 @@ object Premium {
 
     var isProLive by mutableStateOf(false)
         private set
-    /** Lifetime (one-time) price from Play, formatted. */
+    /** Founder one-time price from Play, formatted. */
     var priceLabel by mutableStateOf<String?>(null)
         private set
     /** Annual subscription price from Play, formatted (per year). */
     var annualPriceLabel by mutableStateOf<String?>(null)
         private set
+    /** Monthly subscription price from Play, formatted (per month). */
+    var monthlyPriceLabel by mutableStateOf<String?>(null)
+        private set
 
-    private var lifetimePackage: Package? = null
+    private var founderPackage: Package? = null
     private var annualPackage: Package? = null
+    private var monthlyPackage: Package? = null
     private var appContext: Context? = null
     // False only during the launch that runs the one-off migration sync.
     private var allowRevoke = true
@@ -203,11 +214,14 @@ object Premium {
             Log.w(TAG, "No current offering configured in RevenueCat")
             return
         }
-        lifetimePackage = current.lifetime
+        // The Founder one-time product is the offering's lifetime package.
+        founderPackage = current.lifetime
         annualPackage = current.annual
+        monthlyPackage = current.monthly
         priceLabel = current.lifetime?.product?.price?.formatted
         annualPriceLabel = current.annual?.product?.price?.formatted
-        Log.d(TAG, "Offerings: lifetime=$priceLabel annual=$annualPriceLabel")
+        monthlyPriceLabel = current.monthly?.product?.price?.formatted
+        Log.d(TAG, "Offerings: founder=$priceLabel annual=$annualPriceLabel monthly=$monthlyPriceLabel")
     }
 
     private fun refreshCustomerInfo() {
@@ -235,14 +249,15 @@ object Premium {
      * ready yet (SDK not configured or offerings not loaded), so the UI can
      * keep the paywall open instead of closing it silently.
      */
-    fun launchPurchase(activity: Activity, plan: Plan = Plan.LIFETIME): Boolean {
+    fun launchPurchase(activity: Activity, plan: Plan = Plan.FOUNDER): Boolean {
         if (!Purchases.isConfigured) {
             Log.w(TAG, "launchPurchase: RevenueCat not configured")
             return false
         }
         val pkg = when (plan) {
-            Plan.LIFETIME -> lifetimePackage
+            Plan.FOUNDER -> founderPackage
             Plan.ANNUAL -> annualPackage
+            Plan.MONTHLY -> monthlyPackage
         } ?: run {
             Log.w(TAG, "launchPurchase: no $plan package loaded")
             loadOfferings()

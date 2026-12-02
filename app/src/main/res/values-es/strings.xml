@@ -421,10 +421,10 @@
     <string name="onboarding_life_result_caption">de tu vida en vídeos cortos a este ritmo, en los próximos %1$d años</string>
     <string name="onboarding_life_promise">Basta! te ayuda a recuperarlos.</string>
     <string name="onboarding_life_share">Compartir mi resultado</string>
-    <string name="founder_countdown_body">Pro pasará a %2$s/año (o %3$s de por vida). Consíguelo ahora por %1$s y será tuyo para siempre, sin suscripción.</string>
+    <string name="founder_countdown_body">Pro pasará a %2$s/año o %3$s/mes. Consíguelo ahora por %1$s y será tuyo para siempre, sin suscripción.</string>
     <string name="founder_countdown_cta">Hazte Founder · %1$s</string>
     <string name="founder_notice_title">Gracias por ser Founder</string>
-    <string name="founder_notice_body">Desde el 1 de enero, Pro pasa a %1$s/año (o %2$s de por vida). Tú eres Founder: lo tienes gratis para siempre, sin suscripción. ¡Gracias por estar desde el principio!</string>
+    <string name="founder_notice_body">Desde el 1 de enero, Pro pasa a %1$s/año o %2$s/mes. Tú eres Founder: lo tienes gratis para siempre, sin suscripción. ¡Gracias por estar desde el principio!</string>
     <string name="settings_row_founder_share_title">Comparte tu insignia Founder</string>
     <string name="settings_row_founder_share_subtitle">Una tarjeta para tus stories, con tu mascota</string>
 
@@ -528,15 +528,17 @@
     <string name="cd_paywall_close">Cerrar</string>
 
     <string name="paywall_founder_banner_title">Edición Founder</string>
-    <string name="paywall_founder_banner_body">Desde el %1$s: %2$s/año o %3$s de por vida. Hazte Founder hoy por %4$s, para siempre.</string>
+    <string name="paywall_founder_banner_body">Desde el %1$s: %2$s/año o %3$s/mes. Hazte Founder hoy por %4$s, para siempre.</string>
 
-    <!-- Plans from the Founder cutoff (annual + lifetime) -->
+    <!-- Plans from the Founder cutoff (annual + monthly) -->
     <string name="price_per_year">%1$s/año</string>
     <string name="paywall_annual_terms">Se renueva cada año. Cancela cuando quieras en Google Play.</string>
     <string name="plan_annual_title">Anual</string>
-    <string name="plan_annual_note">Todo Pro, se renueva cada año</string>
-    <string name="plan_lifetime_title">De por vida</string>
-    <string name="plan_lifetime_note">Pagas una vez, Pro para siempre</string>
+    <string name="plan_annual_note">El mejor precio · se renueva cada año</string>
+    <string name="plan_monthly_title">Mensual</string>
+    <string name="plan_monthly_note">Todo Pro, cancela cuando quieras</string>
+    <string name="price_per_month">%1$s/mes</string>
+    <string name="paywall_monthly_terms">Se renueva cada mes. Cancela cuando quieras en Google Play.</string>
     <string name="settings_app_status_blocking">Bloqueando Reels</string>
     <string name="settings_app_status_disabled">Desactivado</string>
     <string name="settings_app_status_show_advanced">Opciones avanzadas</string>

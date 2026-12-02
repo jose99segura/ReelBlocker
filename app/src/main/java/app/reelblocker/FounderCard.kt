@@ -77,7 +77,7 @@ internal fun FounderCountdownCard(
                 Text(
                     text = stringResource(
                         R.string.founder_countdown_body,
-                        Premium.FOUNDER_PRICE, Premium.ANNUAL_PRICE, Premium.LIFETIME_PRICE
+                        Premium.FOUNDER_PRICE, Premium.ANNUAL_PRICE, Premium.MONTHLY_PRICE
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
@@ -130,7 +130,7 @@ internal fun FounderNoticeCard(onDismiss: () -> Unit) {
                 }
             }
             Text(
-                text = stringResource(R.string.founder_notice_body, Premium.ANNUAL_PRICE, Premium.LIFETIME_PRICE),
+                text = stringResource(R.string.founder_notice_body, Premium.ANNUAL_PRICE, Premium.MONTHLY_PRICE),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
                 modifier = Modifier.padding(top = 6.dp, end = 12.dp)

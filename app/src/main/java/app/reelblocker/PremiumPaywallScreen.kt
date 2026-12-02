@@ -58,10 +58,12 @@ import androidx.compose.ui.unit.sp
  * Full-screen Pro paywall.
  *
  * During the Founder window (until [Premium.FOUNDER_CUTOFF_MS]) there is one
- * offer: lifetime Pro at the Founder price, plus a banner announcing the
- * prices that apply from the cutoff. From the cutoff the user picks between
- * the annual subscription and lifetime Pro. Prices come from Play Billing
- * ([Premium.annualPriceLabel], [Premium.priceLabel]) with constant fallbacks.
+ * offer: Pro forever at the Founder price, plus a banner announcing the
+ * subscription prices that apply from the cutoff. From the cutoff the user
+ * picks the yearly (preselected) or monthly subscription; there is no
+ * lifetime plan. Prices come from Play via RevenueCat
+ * ([Premium.priceLabel], [Premium.annualPriceLabel], [Premium.monthlyPriceLabel])
+ * with constant fallbacks.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,11 +80,12 @@ internal fun PremiumPaywallScreen(
     // Fallback: si no se pasó la especie, leer la actual desde Collection.
     val freeSpecies = nextFreeSpecies ?: Collection.currentSpecies(ctx)
     val inFounderWindow = Premium.isFounderWindow(System.currentTimeMillis())
-    val lifetimePrice = Premium.priceLabel ?: Premium.fallbackPrice()
+    val founderPrice = Premium.priceLabel ?: Premium.FOUNDER_PRICE
     val annualPrice = Premium.annualPriceLabel ?: Premium.ANNUAL_PRICE
-    // Annual is preselected after the cutoff; before it, only lifetime exists.
+    val monthlyPrice = Premium.monthlyPriceLabel ?: Premium.MONTHLY_PRICE
+    // Yearly is preselected after the cutoff; before it, only the Founder offer exists.
     var selectedPlan by remember {
-        mutableStateOf(if (inFounderWindow) Premium.Plan.LIFETIME else Premium.Plan.ANNUAL)
+        mutableStateOf(if (inFounderWindow) Premium.Plan.FOUNDER else Premium.Plan.ANNUAL)
     }
 
     Scaffold(
@@ -104,11 +107,17 @@ internal fun PremiumPaywallScreen(
         },
         bottomBar = {
             StickyCta(
-                price = if (selectedPlan == Premium.Plan.ANNUAL)
-                    stringResource(R.string.price_per_year, annualPrice) else lifetimePrice,
+                price = when (selectedPlan) {
+                    Premium.Plan.ANNUAL -> stringResource(R.string.price_per_year, annualPrice)
+                    Premium.Plan.MONTHLY -> stringResource(R.string.price_per_month, monthlyPrice)
+                    Premium.Plan.FOUNDER -> founderPrice
+                },
                 caption = stringResource(
-                    if (selectedPlan == Premium.Plan.ANNUAL) R.string.paywall_annual_terms
-                    else R.string.paywall_one_time
+                    when (selectedPlan) {
+                        Premium.Plan.ANNUAL -> R.string.paywall_annual_terms
+                        Premium.Plan.MONTHLY -> R.string.paywall_monthly_terms
+                        Premium.Plan.FOUNDER -> R.string.paywall_one_time
+                    }
                 ),
                 onPurchase = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -156,7 +165,7 @@ internal fun PremiumPaywallScreen(
                 PlanPicker(
                     selected = selectedPlan,
                     annualPrice = annualPrice,
-                    lifetimePrice = lifetimePrice,
+                    monthlyPrice = monthlyPrice,
                     onSelect = { selectedPlan = it }
                 )
             }
@@ -484,7 +493,7 @@ private fun FounderAnchorBanner() {
                         R.string.paywall_founder_banner_body,
                         cutoffDate,
                         Premium.ANNUAL_PRICE,
-                        Premium.LIFETIME_PRICE,
+                        Premium.MONTHLY_PRICE,
                         // All three from the same constants so the sentence
                         // never mixes the local currency with euros.
                         Premium.FOUNDER_PRICE
@@ -547,14 +556,14 @@ private fun PaywallPrivacyBullet(text: String) {
 }
 
 /**
- * Plan choice shown from the cutoff: annual subscription or lifetime. Two
+ * Plan choice shown from the cutoff: yearly or monthly subscription. Two
  * selectable cards; the CTA below buys whichever is selected.
  */
 @Composable
 private fun PlanPicker(
     selected: Premium.Plan,
     annualPrice: String,
-    lifetimePrice: String,
+    monthlyPrice: String,
     onSelect: (Premium.Plan) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -566,11 +575,11 @@ private fun PlanPicker(
             onClick = { onSelect(Premium.Plan.ANNUAL) }
         )
         PlanOption(
-            title = stringResource(R.string.plan_lifetime_title),
-            price = lifetimePrice,
-            note = stringResource(R.string.plan_lifetime_note),
-            selected = selected == Premium.Plan.LIFETIME,
-            onClick = { onSelect(Premium.Plan.LIFETIME) }
+            title = stringResource(R.string.plan_monthly_title),
+            price = stringResource(R.string.price_per_month, monthlyPrice),
+            note = stringResource(R.string.plan_monthly_note),
+            selected = selected == Premium.Plan.MONTHLY,
+            onClick = { onSelect(Premium.Plan.MONTHLY) }
         )
     }
 }

@@ -25,9 +25,21 @@ class PremiumPlanLogicTest {
     }
 
     @Test
-    fun lifetime_fallback_switches_at_cutoff() {
+    fun headline_fallback_switches_from_founder_to_yearly_at_cutoff() {
         assertEquals(Premium.FOUNDER_PRICE, Premium.fallbackPrice(cutoff - 1))
-        assertEquals(Premium.LIFETIME_PRICE, Premium.fallbackPrice(cutoff))
+        assertEquals(Premium.ANNUAL_PRICE, Premium.fallbackPrice(cutoff))
+    }
+
+    @Test
+    fun founder_only_before_cutoff_then_yearly_and_monthly_no_lifetime() {
+        assertEquals(listOf(Premium.Plan.FOUNDER), Premium.plansFor(cutoff - 1))
+        assertEquals(listOf(Premium.Plan.ANNUAL, Premium.Plan.MONTHLY), Premium.plansFor(cutoff))
+    }
+
+    @Test
+    fun yearly_price_beats_twelve_months() {
+        fun euros(s: String) = s.replace("€", "").trim().replace(",", ".").toDouble()
+        assertTrue(euros(Premium.ANNUAL_PRICE) < 12 * euros(Premium.MONTHLY_PRICE))
     }
 
     @Test

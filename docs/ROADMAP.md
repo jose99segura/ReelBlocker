@@ -6,10 +6,10 @@ Source for most items: `reports/Back to Life vs Basta crecimiento.md` (competiti
 
 Ships with the Founder campaign; the price change on 2027-01-01 cannot move.
 
-- 2027 pricing: annual 14,99 € + lifetime 24,99 €, automatic switch at `Premium.FOUNDER_CUTOFF_MS` (done, 55a0634).
+- 2027 pricing: subscription only, 19,99 €/year or 2,99 €/month (no lifetime), automatic switch at `Premium.FOUNDER_CUTOFF_MS`.
 - RevenueCat (done, f8ca7a9). Manual setup pending on Jose's side — see `docs/MONETIZATION-2027.md`.
 - Onboarding life calculator: daily scroll hours → years of life → shareable card with the mascot.
-- Founder countdown card on Home ("X days left: 5,99 € forever instead of 24,99 €").
+- Founder countdown card on Home ("X days left: 5,99 € forever instead of 19,99 € every year").
 - Share cards: graduation shows stars on re-graduation; Founder badge card.
 - Rate card from day 1 of the streak (was day 3).
 

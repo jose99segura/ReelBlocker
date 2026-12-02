@@ -47,13 +47,14 @@ so Play Console's store-listing reports split visits by page and button.
 
 - **Rating** in `config.mjs` is published in JSON-LD. Update it when Play's
   number moves; never round it up.
-- **Prices / Founder date**: Founder €5.99 one-time until 2026-12-31, then
-  a subscription only, €19.99/year or €2.99/month — no lifetime
-  (`Premium.kt`, commit fdd77a7). The hero Founder line and the JSON-LD
-  offers switch automatically on any build after 2027-01-01, so **redeploy on
-  1 January**; the pricing/FAQ/About copy in `src/content/*.mjs` still has to
-  be rewritten for the subscription by hand before that redeploy. On 2027-01-01 the home
-  pricing copy and the `offers` in `appSchema()` must switch to the new plans.
+- **Prices / Founder date**: Founder €5.99 one-time until 2026-12-14
+  inclusive, then a subscription only, €19.99/year or €2.99/month — no
+  lifetime (`Premium.FOUNDER_CUTOFF_MS` = 2026-12-15T00:00Z, commit 6a5dfbf).
+  `FOUNDER_WINDOW` in `build.mjs` uses the same instant: the hero Founder line
+  and the JSON-LD offers switch on any build from then, so **redeploy on
+  15 December**. The pricing/FAQ/About copy in `src/content/*.mjs` still
+  describes the Founder offer and must be rewritten for the subscription, in
+  all six languages, before that redeploy.
 - **Free vs Pro** lists mirror `CLAUDE.md` → "Free / Pro split rule".
 
 ## Deploy (Coolify)

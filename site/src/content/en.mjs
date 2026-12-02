@@ -31,7 +31,7 @@ export default {
     moreGuides: 'More guides',
     ctaBoxTitle: 'Want it done for you?',
     ctaBoxText: 'Basta! closes the short-video feed the moment it opens. Free, no account.',
-    founderHero: 'Founder offer: Pro for €5.99 once, yours for life — ends 31 December 2026.',
+    founderHero: 'Founder offer: Pro for €5.99 once, yours for life — ends 14 December 2026.',
     currencyNote: 'Prices in euros; Google Play shows the price in your local currency.',
     disclaimer: 'Basta! is not affiliated with Meta, Google or ByteDance. Instagram, YouTube, TikTok, Google Play and their logos are trademarks of their respective owners.',
     accessLink: 'Why Basta! needs the accessibility permission →',
@@ -142,7 +142,7 @@ export default {
         badge: 'Founder Edition',
         title: 'Pro',
         price: '€5.99 once',
-        sub: 'until 31 Dec 2026 – Pro forever',
+        sub: 'until 14 Dec 2026 – Pro forever',
         items: [
           'Block Facebook Reels too',
           'Three more species, plus every future one',
@@ -153,7 +153,7 @@ export default {
         ],
       },
       founder:
-        '<strong>An honest deadline.</strong> Until 31 December 2026, Pro is a one-time €5.99 and you keep it forever as a Founder. From 1 January 2027 the price becomes €19.99/year or €2.99/month (subscription only, no lifetime plan). Founders never pay again.',
+        '<strong>An honest deadline.</strong> Until 14 December 2026, Pro is a one-time €5.99 and you keep it forever as a Founder. From 15 December 2026 the price becomes €19.99/year or €2.99/month (subscription only, no lifetime plan). Founders never pay again.',
     },
     compare: {
       h2: 'Why it works inside the real apps',
@@ -175,7 +175,7 @@ export default {
         { q: 'Why does it need the accessibility permission?', a: '<p>It is the only Android feature that lets an app know which screen of another app is open. Without it, Basta! could not tell the Reels viewer apart from your normal feed. It uses the permission for that single purpose: recognise the short-video screen and press Back.</p>' },
         { q: 'Can Basta! read my messages?', a: '<p>No. It looks for the technical name of the short-video viewer (for example <code>clips_viewer_view_pager</code> on Instagram), compares it in memory and discards it. It does not store or send message content, posts, photos or names. The app has no analytics.</p>' },
         { q: 'Is it really free?', a: '<p>Yes. Blocking Reels, Shorts and TikTok, the streak, the mascot and two species are free with no time limit and no ads. Pro is optional and adds Facebook Reels, more species, breaks, DM Reels and more.</p>' },
-        { q: 'What happens on 1 January 2027?', a: '<p>Pro stops being sold as a one-time €5.99 Founder Edition and becomes €19.99/year or €2.99/month (subscription only, no lifetime plan). Anyone who bought before keeps Pro forever. The free features do not change.</p>' },
+        { q: 'What happens on 15 December 2026?', a: '<p>Pro stops being sold as a one-time €5.99 Founder Edition and becomes €19.99/year or €2.99/month (subscription only, no lifetime plan). Anyone who bought before keeps Pro forever. The free features do not change.</p>' },
         { q: 'Does it work on Samsung, Xiaomi, Huawei or OnePlus?', a: '<p>Yes, on any phone with Android 7.0 or later. Some brands close background services aggressively, so allow Basta! to run without battery restrictions and, on Xiaomi, Huawei or Oppo, enable <em>Autostart</em>. The app guides you through it.</p>' },
         { q: 'Does it work with YouTube ReVanced or Vanced?', a: '<p>Yes. ReVanced, ReVanced Extended and Vanced are recognised as YouTube, so Shorts are blocked there too.</p>' },
         { q: 'Can I still watch a Reel a friend sends me?', a: '<p>With Pro you can allow Reels opened from direct messages, so a friend’s Reel plays while the endless feed stays closed.</p>' },
@@ -563,7 +563,7 @@ export default {
 <li><strong>Honest about limits.</strong> Android does not let any app hide the Reels button, so there is a brief flash before Basta! closes it. When Instagram changes, detection can break until an update ships.</li>
 </ul>
 <h2>How it is funded</h2>
-<p>By Pro. Until 31 December 2026 Pro is a one-time €5.99 Founder Edition; from 2027 it is €19.99/year or €2.99/month (subscription only, no lifetime plan). That money pays for keeping detection working as Instagram, YouTube and TikTok change, and for new mascot species.</p>
+<p>By Pro. Until 14 December 2026 Pro is a one-time €5.99 Founder Edition; from 15 December 2026 it is €19.99/year or €2.99/month (subscription only, no lifetime plan). That money pays for keeping detection working as Instagram, YouTube and TikTok change, and for new mascot species.</p>
 <h2>Get in touch</h2>
 <p>Bugs, ideas, press: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>. The source code is public on <a href="https://github.com/jose99segura/ReelBlocker" rel="noopener">GitHub</a>.</p>`,
     factsTitle: 'Basta! in numbers',

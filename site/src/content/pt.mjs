@@ -30,7 +30,7 @@ export default {
     moreGuides: 'Mais guias',
     ctaBoxTitle: 'Quer que isso aconteça sozinho?',
     ctaBoxText: 'O Basta! fecha o feed de vídeos curtos no instante em que ele abre. Grátis, sem conta.',
-    founderHero: 'Oferta Founder: Pro por 5,99 € uma única vez, seu para sempre. Termina em 31 de dezembro de 2026.',
+    founderHero: 'Oferta Founder: Pro por 5,99 € uma única vez, seu para sempre. Termina em 14 de dezembro de 2026.',
     currencyNote: 'Preços em euros; o Google Play mostra o preço na sua moeda local.',
     disclaimer: 'O Basta! não é afiliado à Meta, ao Google nem à ByteDance. Instagram, YouTube, TikTok, Google Play e seus logotipos são marcas registradas de seus respectivos donos.',
     accessLink: 'Por que o Basta! precisa da permissão de acessibilidade →',
@@ -141,7 +141,7 @@ export default {
         badge: 'Edição Founder',
         title: 'Pro',
         price: '5,99 € uma vez',
-        sub: 'até 31/12/2026 – Pro para sempre',
+        sub: 'até 14/12/2026 – Pro para sempre',
         items: [
           'Bloqueie também os Reels do Facebook',
           'Mais três espécies, e todas as que vierem',
@@ -152,7 +152,7 @@ export default {
         ],
       },
       founder:
-        '<strong>Um prazo honesto.</strong> Até 31 de dezembro de 2026, o Pro custa 5,99 € uma única vez e é seu para sempre como Founder. A partir de 1º de janeiro de 2027, o preço passa a ser 19,99 €/ano ou 2,99 €/mês (só assinatura, sem compra vitalícia). Founders nunca pagam de novo.',
+        '<strong>Um prazo honesto.</strong> Até 14 de dezembro de 2026, o Pro custa 5,99 € uma única vez e é seu para sempre como Founder. A partir de 15 de dezembro de 2026, o preço passa a ser 19,99 €/ano ou 2,99 €/mês (só assinatura, sem compra vitalícia). Founders nunca pagam de novo.',
     },
     compare: {
       h2: 'Por que ele funciona dentro dos apps de verdade',
@@ -174,7 +174,7 @@ export default {
         { q: 'Por que ele precisa da permissão de acessibilidade?', a: '<p>É o único recurso do Android que permite a um app saber qual tela de outro app está aberta. Sem ela, o Basta! não conseguiria diferenciar o visualizador de Reels do seu feed normal. Ele usa a permissão para uma única coisa: reconhecer a tela de vídeos curtos e apertar Voltar.</p>' },
         { q: 'O Basta! consegue ler minhas mensagens?', a: '<p>Não. Ele procura o nome técnico do visualizador de vídeos curtos (por exemplo <code>clips_viewer_view_pager</code> no Instagram), compara na memória e descarta. Ele não guarda nem envia conteúdo de mensagens, posts, fotos ou nomes. O app não tem análises de uso.</p>' },
         { q: 'É grátis mesmo?', a: '<p>Sim. Bloquear Reels, Shorts e TikTok, a sequência, o mascote e duas espécies são grátis, sem limite de tempo e sem anúncios. O Pro é opcional e acrescenta Reels do Facebook, mais espécies, pausas, Reels por DM e mais.</p>' },
-        { q: 'O que muda em 1º de janeiro de 2027?', a: '<p>O Pro deixa de ser vendido como Edição Founder por 5,99 € em pagamento único e passa a custar 19,99 €/ano ou 2,99 €/mês (só assinatura, sem compra vitalícia). Quem comprou antes mantém o Pro para sempre. Os recursos grátis não mudam.</p>' },
+        { q: 'O que muda em 15 de dezembro de 2026?', a: '<p>O Pro deixa de ser vendido como Edição Founder por 5,99 € em pagamento único e passa a custar 19,99 €/ano ou 2,99 €/mês (só assinatura, sem compra vitalícia). Quem comprou antes mantém o Pro para sempre. Os recursos grátis não mudam.</p>' },
         { q: 'Funciona em Samsung, Xiaomi, Huawei ou OnePlus?', a: '<p>Sim, em qualquer celular com Android 7.0 ou mais recente. Algumas marcas fecham serviços em segundo plano de forma agressiva, então deixe o Basta! rodar sem restrições de bateria e, na Xiaomi, Huawei ou Oppo, ative a <em>Inicialização automática</em>. O app te guia nisso.</p>' },
         { q: 'Funciona com o YouTube ReVanced ou Vanced?', a: '<p>Sim. ReVanced, ReVanced Extended e Vanced são reconhecidos como YouTube, então os Shorts também são bloqueados neles.</p>' },
         { q: 'Ainda dá para ver um Reel que um amigo me mandou?', a: '<p>Com o Pro, você pode permitir os Reels abertos a partir de mensagens diretas: o Reel do seu amigo toca, e o feed infinito continua fechado.</p>' },
@@ -562,7 +562,7 @@ export default {
 <li><strong>Honestidade sobre os limites.</strong> O Android não deixa nenhum app esconder o botão dos Reels, então há um breve lampejo antes de o Basta! fechá-los. Quando o Instagram muda, a detecção pode falhar até sair uma atualização.</li>
 </ul>
 <h2>Como ele é financiado</h2>
-<p>Pelo Pro. Até 31 de dezembro de 2026, o Pro é a Edição Founder por 5,99 € em pagamento único; a partir de 2027, custa 19,99 €/ano ou 2,99 €/mês (só assinatura, sem compra vitalícia). Esse dinheiro paga a manutenção da detecção conforme o Instagram, o YouTube e o TikTok mudam, e novas espécies de mascote.</p>
+<p>Pelo Pro. Até 14 de dezembro de 2026, o Pro é a Edição Founder por 5,99 € em pagamento único; a partir de 15 de dezembro de 2026, custa 19,99 €/ano ou 2,99 €/mês (só assinatura, sem compra vitalícia). Esse dinheiro paga a manutenção da detecção conforme o Instagram, o YouTube e o TikTok mudam, e novas espécies de mascote.</p>
 <h2>Fale comigo</h2>
 <p>Bugs, ideias, imprensa: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>. O código-fonte é público no <a href="https://github.com/jose99segura/ReelBlocker" rel="noopener">GitHub</a>.</p>`,
     factsTitle: 'O Basta! em números',

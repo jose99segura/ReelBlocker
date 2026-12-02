@@ -40,6 +40,16 @@ class BreaksLogicTest {
     }
 
     @Test
+    fun settings_lock_lasts_three_days_after_a_change() {
+        val day = 24L * 60 * 60 * 1000
+        val changed = 1_800_000_000_000L
+        assertEquals(null, Breaks.lockedUntil(lastChangeMs = 0L, nowMs = changed))
+        assertEquals(changed + 3 * day, Breaks.lockedUntil(changed, changed + day))
+        assertEquals(changed + 3 * day, Breaks.lockedUntil(changed, changed + 3 * day - 1))
+        assertEquals(null, Breaks.lockedUntil(changed, changed + 3 * day))
+    }
+
+    @Test
     fun out_of_range_settings_fall_back_to_defaults() {
         assertEquals(Breaks.DEFAULT_PER_DAY, Breaks.clampPerDay(0))
         assertEquals(Breaks.DEFAULT_PER_DAY, Breaks.clampPerDay(9))

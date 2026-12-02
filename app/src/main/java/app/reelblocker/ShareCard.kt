@@ -73,12 +73,17 @@ fun buildGraduationShareBitmap(
     species: MascotSpecies,
     daysReached: Int,
     secondsSaved: Long,
-    streakRecord: Int
+    streakRecord: Int,
+    stars: Int = 1
 ): Bitmap {
     val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val accent = species.accentTint
-    drawCardBase(ctx, canvas, accent, species, MascotLevel.ADULT, ctx.getString(R.string.share_card_eyebrow))
+    // A re-graduation earns a star; the eyebrow shows it so the card is worth
+    // sharing again instead of looking identical to the first one.
+    val eyebrow = if (stars >= 2) ctx.getString(R.string.share_card_eyebrow_stars, stars)
+        else ctx.getString(R.string.share_card_eyebrow)
+    drawCardBase(ctx, canvas, accent, species, MascotLevel.ADULT, eyebrow)
     drawHeadlineCaption(
         canvas,
         ctx.getString(R.string.share_card_days, daysReached),
@@ -122,6 +127,59 @@ fun buildStatsShareBitmap(
     return bmp
 }
 
+/**
+ * Onboarding life-calculator card: "X years" of life on short video at the
+ * user's pace, with the egg they are about to hatch.
+ */
+fun buildLifeShareBitmap(ctx: Context, minutesPerDay: Int): Bitmap {
+    val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    val species = MascotSpecies.CLASICA
+    val accent = species.accentTint
+    drawCardBase(ctx, canvas, accent, species, MascotLevel.EGG, ctx.getString(R.string.share_life_eyebrow), showSpeciesName = false)
+    val years = LifeCalc.yearsLost(minutesPerDay)
+    drawHeadlineCaption(
+        canvas,
+        ctx.resources.getQuantityString(R.plurals.share_life_years, years, years),
+        ctx.getString(R.string.share_life_caption, LifeCalc.HORIZON_YEARS)
+    )
+    drawTwoChips(
+        canvas, accent,
+        if (minutesPerDay % 60 == 0) "${minutesPerDay / 60}h" else formatTimeSaved(minutesPerDay * 60L),
+        ctx.getString(R.string.share_life_chip_day),
+        ctx.resources.getQuantityString(R.plurals.share_life_days_value, LifeCalc.daysPerYear(minutesPerDay), LifeCalc.daysPerYear(minutesPerDay)),
+        ctx.getString(R.string.share_life_chip_year)
+    )
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_LIFE)
+    return bmp
+}
+
+/** Founder badge card: "Founder member since [date]" with the current mascot. */
+fun buildFounderShareBitmap(
+    ctx: Context,
+    species: MascotSpecies,
+    level: MascotLevel,
+    sinceText: String,
+    lifetimeBlocks: Long
+): Bitmap {
+    val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    val accent = species.accentTint
+    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_founder_eyebrow))
+    drawHeadlineCaption(
+        canvas,
+        ctx.getString(R.string.share_founder_headline),
+        ctx.getString(R.string.share_founder_caption, sinceText)
+    )
+    drawTwoChips(
+        canvas, accent,
+        lifetimeBlocks.toString(), ctx.getString(R.string.share_stats_blocks_label),
+        formatTimeSaved(lifetimeBlocks * Stats.SECONDS_PER_BLOCK), ctx.getString(R.string.share_card_stat_time_label)
+    )
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_FOUNDER)
+    return bmp
+}
+
 // ===== Helpers de dibujo compartidos por las tarjetas =====
 
 private val CARD_CX = CARD_W / 2f
@@ -135,7 +193,8 @@ private fun drawCardBase(
     accent: androidx.compose.ui.graphics.Color,
     species: MascotSpecies,
     level: MascotLevel,
-    eyebrowText: String
+    eyebrowText: String,
+    showSpeciesName: Boolean = true
 ) {
     val accentInt = accent.toArgb()
     val glowCy = 630f
@@ -185,6 +244,7 @@ private fun drawCardBase(
     canvas.drawBitmap(mascot, CARD_CX - mascotPx / 2f, glowCy - mascotPx / 2f, null)
     mascot.recycle()
 
+    if (!showSpeciesName) return
     canvas.drawText(
         ctx.getString(species.displayNameRes), CARD_CX, 1040f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -354,37 +414,27 @@ private fun fireImageShare(ctx: Context, uri: Uri, caption: String, chooser: Str
 }
 
 /**
- * Entry point que llaman ambas pantallas (graduación e Bestiario). Renderiza
- * la tarjeta fuera del hilo principal, la guarda como PNG y dispara el share
- * sheet con imagen + caption. Si algo falla, cae al share de texto plano.
- *
- * Debe invocarse desde una corutina con dispatcher Main (p. ej. el scope de un
- * Composable): el trabajo pesado se delega a [Dispatchers.Default] internamente
- * y `startActivity` se ejecuta de vuelta en Main.
+ * Renders a card off the main thread, saves it as a PNG and opens the share
+ * sheet with image + caption; falls back to a plain-text share if rendering
+ * fails. Call from a Main-dispatcher coroutine (a Composable's scope).
  */
-suspend fun shareGraduationImage(
+private suspend fun shareCardImage(
     ctx: Context,
-    species: MascotSpecies,
-    daysReached: Int,
-    secondsSaved: Long,
-    streakRecord: Int
+    fileName: String,
+    caption: String,
+    chooser: String,
+    build: () -> Bitmap
 ) {
-    val caption = ctx.getString(
-        R.string.graduation_share_text,
-        daysReached,
-        ctx.getString(species.displayNameRes)
-    ) + "\n" + Invite.storeLink(Invite.CAMPAIGN_GRADUATION)
-    val chooser = ctx.getString(R.string.graduation_share_chooser)
     try {
         val uri = withContext(Dispatchers.Default) {
-            val bmp = buildGraduationShareBitmap(ctx, species, daysReached, secondsSaved, streakRecord)
-            val u = saveShareImage(ctx, bmp, "basta_graduation.png")
+            val bmp = build()
+            val u = saveShareImage(ctx, bmp, fileName)
             bmp.recycle()
             u
         }
         fireImageShare(ctx, uri, caption, chooser)
     } catch (e: Exception) {
-        Log.w(TAG, "shareGraduationImage: fallo generando imagen, fallback a texto", e)
+        Log.w(TAG, "shareCardImage($fileName): image failed, falling back to text", e)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, caption)
@@ -393,11 +443,26 @@ suspend fun shareGraduationImage(
     }
 }
 
-/**
- * Export de estadísticas como imagen tipo tarjeta (pantalla de Stats, Pro).
- * Renderiza fuera del hilo principal y comparte por el share sheet. Fallback a
- * texto si algo falla.
- */
+/** Graduation card (graduation screen and Bestiary). */
+suspend fun shareGraduationImage(
+    ctx: Context,
+    species: MascotSpecies,
+    daysReached: Int,
+    secondsSaved: Long,
+    streakRecord: Int,
+    stars: Int = 1
+) {
+    val caption = ctx.getString(
+        R.string.graduation_share_text,
+        daysReached,
+        ctx.getString(species.displayNameRes)
+    ) + "\n" + Invite.storeLink(Invite.CAMPAIGN_GRADUATION)
+    shareCardImage(ctx, "basta_graduation.png", caption, ctx.getString(R.string.graduation_share_chooser)) {
+        buildGraduationShareBitmap(ctx, species, daysReached, secondsSaved, streakRecord, stars)
+    }
+}
+
+/** Stats card (Stats screen). */
 suspend fun shareStatsImage(
     ctx: Context,
     species: MascotSpecies,
@@ -408,21 +473,32 @@ suspend fun shareStatsImage(
     val hours = (lifetimeBlocks * Stats.SECONDS_PER_BLOCK) / 3600
     val caption = ctx.getString(R.string.share_stats_caption, lifetimeBlocks, hours) +
         "\n" + Invite.storeLink(Invite.CAMPAIGN_STATS)
-    val chooser = ctx.getString(R.string.share_stats_chooser)
-    try {
-        val uri = withContext(Dispatchers.Default) {
-            val bmp = buildStatsShareBitmap(ctx, species, level, lifetimeBlocks, streakRecord)
-            val u = saveShareImage(ctx, bmp, "basta_stats.png")
-            bmp.recycle()
-            u
-        }
-        fireImageShare(ctx, uri, caption, chooser)
-    } catch (e: Exception) {
-        Log.w(TAG, "shareStatsImage: fallo generando imagen, fallback a texto", e)
-        val send = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, caption)
-        }
-        ctx.startActivity(Intent.createChooser(send, chooser))
+    shareCardImage(ctx, "basta_stats.png", caption, ctx.getString(R.string.share_stats_chooser)) {
+        buildStatsShareBitmap(ctx, species, level, lifetimeBlocks, streakRecord)
+    }
+}
+
+/** Life-calculator card (onboarding). */
+suspend fun shareLifeImage(ctx: Context, minutesPerDay: Int) {
+    val years = LifeCalc.yearsLost(minutesPerDay)
+    val caption = ctx.resources.getQuantityString(R.plurals.share_life_text, years, years) +
+        "\n" + Invite.storeLink(Invite.CAMPAIGN_LIFE)
+    shareCardImage(ctx, "basta_life.png", caption, ctx.getString(R.string.share_life_chooser)) {
+        buildLifeShareBitmap(ctx, minutesPerDay)
+    }
+}
+
+/** Founder badge card (Settings, Founder members). */
+suspend fun shareFounderImage(
+    ctx: Context,
+    species: MascotSpecies,
+    level: MascotLevel,
+    sinceText: String,
+    lifetimeBlocks: Long
+) {
+    val caption = ctx.getString(R.string.share_founder_text) +
+        "\n" + Invite.storeLink(Invite.CAMPAIGN_FOUNDER)
+    shareCardImage(ctx, "basta_founder.png", caption, ctx.getString(R.string.share_founder_chooser)) {
+        buildFounderShareBitmap(ctx, species, level, sinceText, lifetimeBlocks)
     }
 }

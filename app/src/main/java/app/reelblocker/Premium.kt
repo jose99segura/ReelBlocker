@@ -154,10 +154,10 @@ object Premium {
         val key = BuildConfig.REVENUECAT_API_KEY
         if (!isApiKeyValid(key)) {
             // Release builds cannot be produced without a key (app/build.gradle
-            // refuses), so this only bites a debug build missing local.properties.
-            val msg = "RevenueCat API key missing or invalid: set revenuecat.apiKey in local.properties"
-            if (BuildConfig.DEBUG) throw IllegalStateException(msg)
-            Log.e(TAG, msg)
+            // refuses), so this only happens in a debug build missing
+            // local.properties. Run without billing (cached Pro state only)
+            // instead of crashing, so the rest of the app can still be tested.
+            Log.e(TAG, "RevenueCat API key missing or invalid: set revenuecat.apiKey in local.properties. Billing disabled.")
             return
         }
 

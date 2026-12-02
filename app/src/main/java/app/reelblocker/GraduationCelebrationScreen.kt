@@ -234,7 +234,8 @@ fun GraduationCelebrationScreen(
                                     species = graduatedSpecies,
                                     daysReached = daysReached,
                                     secondsSaved = secs,
-                                    streakRecord = record
+                                    streakRecord = record,
+                                    stars = newStars
                                 )
                             } finally {
                                 sharing = false

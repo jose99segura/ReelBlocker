@@ -33,6 +33,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Accessibility
 import androidx.compose.material.icons.outlined.BatteryFull
 import androidx.compose.material.icons.outlined.Block
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
@@ -41,6 +45,7 @@ import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Stars
 import androidx.compose.material.icons.outlined.Tune
@@ -294,6 +299,26 @@ fun SettingsScreen(
                         subtitle = proSubtitle,
                         accent = true
                     )
+                    if (founder) {
+                        val shareScope = rememberCoroutineScope()
+                        RowDivider()
+                        SettingsRow(
+                            icon = Icons.Outlined.Share,
+                            title = stringResource(R.string.settings_row_founder_share_title),
+                            subtitle = stringResource(R.string.settings_row_founder_share_subtitle),
+                            onClick = {
+                                shareScope.launch {
+                                    shareFounderImage(
+                                        ctx = ctx,
+                                        species = currentSpecies,
+                                        level = streakState.level,
+                                        sinceText = dateStr ?: "",
+                                        lifetimeBlocks = Stats.totalBlocks(ctx).toLong()
+                                    )
+                                }
+                            }
+                        )
+                    }
                     RowDivider()
                     BreakRow(
                         isPro = true,
@@ -553,13 +578,11 @@ fun SettingsScreen(
         BreakSettingsSheet(
             perDay = breakPerDay,
             durationMin = breakDurationMin,
-            onPerDayChange = {
-                Breaks.setPerDay(ctx, it)
+            lockedUntilMs = remember(refreshKey) { Breaks.settingsLockedUntil(ctx) },
+            onSave = { perDay, duration ->
+                Breaks.saveSettings(ctx, perDay, duration)
                 refreshKey++
-            },
-            onDurationChange = {
-                Breaks.setDurationMin(ctx, it)
-                refreshKey++
+                showBreakSettings = false
             },
             onDismiss = { showBreakSettings = false }
         )
@@ -737,9 +760,10 @@ private fun AppRow(
     // Toda app instalada y activada puede desplegar opciones avanzadas (al menos
     // el bloqueo total); Instagram añade además DM/Stories.
     val canExpand = installed && enabled
-    // Por defecto solo IG arranca expandido (tiene varias sub-opciones); las
-    // demás se despliegan a demanda para no abrir las 3 a la vez.
-    var expanded by remember(refreshKey, canExpand) { mutableStateOf(isInstagram && canExpand) }
+    // Every app starts collapsed; the "N options" pill makes it obvious which
+    // apps have more settings and that the row unfolds.
+    var expanded by remember(canExpand) { mutableStateOf(false) }
+    val optionCount = if (isInstagram) 3 else 1
     // Confirmación al apagar: el usuario no debería desactivar el bloqueo
     // de una red social sin querer.
     var showDisableConfirm by remember { mutableStateOf(false) }
@@ -782,14 +806,16 @@ private fun AppRow(
                     text = when {
                         !installed -> stringResource(R.string.settings_app_status_not_installed)
                         locked -> stringResource(R.string.settings_app_status_pro_only, label)
-                        canExpand && expanded -> stringResource(R.string.settings_app_status_hide_advanced)
-                        canExpand -> stringResource(R.string.settings_app_status_show_advanced)
                         else -> if (enabled) stringResource(R.string.settings_app_status_blocking)
                                 else stringResource(R.string.settings_app_status_disabled)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+            if (canExpand) {
+                OptionsPill(count = optionCount, expanded = expanded, onClick = { expanded = !expanded })
+                Spacer(Modifier.width(10.dp))
             }
             Switch(
                 checked = enabled && installed,
@@ -814,14 +840,20 @@ private fun AppRow(
             enter = expandVertically() + fadeIn(),
             exit = shrinkVertically() + fadeOut()
         ) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+            ) {
             Column(
-                modifier = Modifier.padding(start = 72.dp, end = 16.dp, bottom = 8.dp)
+                modifier = Modifier.padding(start = 14.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)
             ) {
                 // Si el bloqueo total está activo, la app se cierra entera, así que
                 // las opciones finas (DM/Historias) no tienen sentido: se ocultan.
                 val wholeBlocked = isPro && Stats.isWholeAppBlocked(ctx, pkg)
                 // Bloqueo total: disponible para todas las apps bloqueables.
                 IgSubOption(
+                    icon = Icons.Outlined.Block,
                     title = stringResource(R.string.suboption_block_whole_title),
                     description = stringResource(R.string.suboption_block_whole_description, label),
                     checked = wholeBlocked,
@@ -835,6 +867,7 @@ private fun AppRow(
                 // DM/Stories: solo Instagram y solo si NO está el bloqueo total.
                 if (isInstagram && !wholeBlocked) {
                     IgSubOption(
+                        icon = Icons.Outlined.Forum,
                         title = stringResource(R.string.ig_suboption_dm_title),
                         description = stringResource(R.string.ig_suboption_dm_description),
                         checked = isPro && Stats.isDmReelsAllowed(ctx),
@@ -846,6 +879,7 @@ private fun AppRow(
                         onLockedClick = onOpenPaywall
                     )
                     IgSubOption(
+                        icon = Icons.Outlined.AutoStories,
                         title = stringResource(R.string.ig_suboption_stories_title),
                         description = stringResource(R.string.ig_suboption_stories_description),
                         checked = isPro && Stats.isStoriesBlocked(ctx),
@@ -861,9 +895,10 @@ private fun AppRow(
                         text = stringResource(R.string.suboption_whole_active_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                        modifier = Modifier.padding(top = 6.dp, bottom = 8.dp)
                     )
                 }
+            }
             }
         }
     }
@@ -890,8 +925,50 @@ private fun AppRow(
     }
 }
 
+/** Tappable "N options ⌄" pill that unfolds an app's extra settings. */
+@Composable
+private fun OptionsPill(count: Int, expanded: Boolean, onClick: () -> Unit) {
+    val rotation by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f, label = "optionsChevron"
+    )
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(50),
+        color = if (expanded) MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surfaceContainerHighest
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 10.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Tune,
+                contentDescription = null,
+                modifier = Modifier.size(14.dp),
+                tint = MaterialTheme.colorScheme.primary
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+                text = androidx.compose.ui.res.pluralStringResource(R.plurals.settings_app_options_count, count, count),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Icon(
+                imageVector = Icons.Outlined.ExpandMore,
+                contentDescription = stringResource(
+                    if (expanded) R.string.settings_app_status_hide_advanced else R.string.settings_app_status_show_advanced
+                ),
+                modifier = Modifier.size(18.dp).graphicsLayer { rotationZ = rotation },
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
 @Composable
 private fun IgSubOption(
+    icon: ImageVector,
     title: String,
     description: String,
     checked: Boolean,
@@ -903,9 +980,16 @@ private fun IgSubOption(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (!isPro) Modifier.clickable { onLockedClick() } else Modifier)
-            .padding(vertical = 8.dp),
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -969,79 +1053,6 @@ private fun AppIcon(icon: android.graphics.drawable.Drawable?, fallbackLetter: S
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha)
             )
-        }
-    }
-}
-
-/**
- * Pro break settings: how many breaks a day and how long each lasts. Strict
- * by default; the copy nudges toward fewer, shorter breaks without forbidding
- * looser ones.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun BreakSettingsSheet(
-    perDay: Int,
-    durationMin: Int,
-    onPerDayChange: (Int) -> Unit,
-    onDurationChange: (Int) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 48.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.break_settings_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Black
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.break_settings_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(24.dp))
-            Text(
-                text = stringResource(R.string.break_settings_per_day_label),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Breaks.PER_DAY_OPTIONS.forEach { option ->
-                    FilterChip(
-                        selected = option == perDay,
-                        onClick = { onPerDayChange(option) },
-                        label = { Text(option.toString()) }
-                    )
-                }
-            }
-            Spacer(Modifier.height(20.dp))
-            Text(
-                text = stringResource(R.string.break_settings_duration_label),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Breaks.DURATION_OPTIONS_MIN.forEach { option ->
-                    FilterChip(
-                        selected = option == durationMin,
-                        onClick = { onDurationChange(option) },
-                        label = { Text(stringResource(R.string.break_settings_minutes, option)) }
-                    )
-                }
-            }
-            Spacer(Modifier.height(28.dp))
-            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.break_settings_done))
-            }
         }
     }
 }

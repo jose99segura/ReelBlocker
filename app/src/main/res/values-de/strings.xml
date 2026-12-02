@@ -393,6 +393,73 @@
     <string name="service_killed_battery">Akkubeschränkung aufheben</string>
     <string name="service_killed_reactivate">Wieder einschalten</string>
 
+    <!-- 3.0: life calculator, Founder countdown, share cards -->
+    <string name="share_card_eyebrow_stars">Abschluss ★%1$d</string>
+    <string name="share_life_eyebrow">Meine Zeit mit Kurzvideos</string>
+    <string name="share_life_caption">meines Lebens bei diesem Tempo, in %1$d Jahren</string>
+    <string name="share_life_chip_day">pro Tag</string>
+    <string name="share_life_chip_year">jedes Jahr</string>
+    <string name="share_life_chooser">Ergebnis teilen</string>
+    <string name="share_founder_eyebrow">Founder-Mitglied</string>
+    <string name="share_founder_headline">Founder ★</string>
+    <string name="share_founder_caption">Basta! Pro seit %1$s</string>
+    <string name="share_founder_text">Ich bin Founder-Mitglied von Basta!, der App, die mich aus Reels und Shorts wirft. Mach mit, bevor der Preis steigt:</string>
+    <string name="share_founder_chooser">Founder-Abzeichen teilen</string>
+    <string name="onboarding_life_title">Wie viel Zeit verbringst du täglich mit Reels, Shorts oder TikTok?</string>
+    <string name="onboarding_life_body">Sei ehrlich: Die Antwort bleibt auf deinem Handy.</string>
+    <string name="onboarding_life_option_min">%1$d Min.</string>
+    <string name="onboarding_life_option_hours">%1$d Std.</string>
+    <string name="onboarding_life_option_max">%1$d Std.+</string>
+    <string name="onboarding_life_result_caption">deines Lebens mit Kurzvideos bei diesem Tempo, in den nächsten %1$d Jahren</string>
+    <string name="onboarding_life_promise">Basta! hilft dir, sie zurückzuholen.</string>
+    <string name="onboarding_life_share">Mein Ergebnis teilen</string>
+    <string name="founder_countdown_body">Pro kostet dann %2$s/Jahr (oder %3$s lebenslang). Hol es dir jetzt für %1$s – für immer, ohne Abo.</string>
+    <string name="founder_countdown_cta">Founder werden · %1$s</string>
+    <string name="founder_notice_title">Danke, dass du Founder bist</string>
+    <string name="founder_notice_body">Ab 1. Januar kostet Pro %1$s/Jahr (oder %2$s lebenslang). Du bist Founder: Du behältst es für immer kostenlos, ohne Abo. Danke, dass du von Anfang an dabei bist!</string>
+    <string name="settings_row_founder_share_title">Teile dein Founder-Abzeichen</string>
+    <string name="settings_row_founder_share_subtitle">Eine Karte für deine Stories, mit deinem Maskottchen</string>
+
+    <!-- 3.0: settings — app options pill, break settings lock -->
+    <string name="break_settings_summary_value">%1$d × %2$d Min.</string>
+    <string name="break_settings_tile_min">Min.</string>
+    <string name="break_settings_save">Speichern</string>
+    <string name="break_settings_save_note">Nach dem Speichern 3 Tage lang nicht änderbar.</string>
+    <string name="break_settings_locked_title">Gesperrt bis %1$s</string>
+    <string name="break_settings_locked_body">Damit du es nicht in einem schwachen Moment lockerst.</string>
+    <plurals name="break_settings_summary_caption">
+        <item quantity="one">Bis zu %d Min. am Tag, ohne die Serie zu verlieren</item>
+        <item quantity="other">Bis zu %d Min. am Tag, ohne die Serie zu verlieren</item>
+    </plurals>
+    <plurals name="break_settings_tile_breaks">
+        <item quantity="one">Pause</item>
+        <item quantity="other">Pausen</item>
+    </plurals>
+    <plurals name="settings_app_options_count">
+        <item quantity="one">%d Option</item>
+        <item quantity="other">%d Optionen</item>
+    </plurals>
+    <plurals name="share_life_years">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahre</item>
+    </plurals>
+    <plurals name="share_life_days_value">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <plurals name="onboarding_life_result">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahre</item>
+    </plurals>
+    <plurals name="share_life_text">
+        <item quantity="one">Bei diesem Tempo würde ich %d Jahr meines Lebens mit Reels und Shorts verbringen. Ich hole es mir mit Basta! zurück.</item>
+        <item quantity="other">Bei diesem Tempo würde ich %d Jahre meines Lebens mit Reels und Shorts verbringen. Ich hole sie mir mit Basta! zurück.</item>
+    </plurals>
+    <plurals name="founder_countdown_title">
+        <item quantity="one">Noch %d Tag, um Founder zu werden</item>
+        <item quantity="other">Noch %d Tage, um Founder zu werden</item>
+    </plurals>
+
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Hol dir zurück, was dir das Scrollen gestohlen hat.</string>

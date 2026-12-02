@@ -457,6 +457,9 @@ private fun HomeScreen(
     val totalBlocks = remember(refreshKey) { Stats.totalBlocks(ctx) }
     var showHowItWorks by remember { mutableStateOf(false) }
     var showRateCard by remember(refreshKey) { mutableStateOf(RateCard.isVisible(ctx)) }
+    var showFounderCard by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isVisible(ctx)) }
+    val founderDaysLeft = remember(refreshKey) { FounderCountdown.daysLeft(System.currentTimeMillis()) }
+    var showFounderNotice by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isFounderNoticeVisible(ctx)) }
 
     Scaffold(
         topBar = {
@@ -538,6 +541,27 @@ private fun HomeScreen(
                 today = today.total,
                 totalBlocks = totalBlocks
             )
+
+            // ===== FOUNDER COUNTDOWN — last weeks before the 2027 price change =====
+            if (showFounderCard && !isPro) {
+                FounderCountdownCard(
+                    daysLeft = founderDaysLeft,
+                    canDismiss = founderDaysLeft > FounderCountdown.ALWAYS_SHOW_DAYS,
+                    onBecomeFounder = onOpenPaywall,
+                    onDismiss = {
+                        FounderCountdown.dismiss(ctx)
+                        showFounderCard = false
+                    }
+                )
+            }
+            if (showFounderNotice && isPro) {
+                FounderNoticeCard(
+                    onDismiss = {
+                        FounderCountdown.dismissFounderNotice(ctx)
+                        showFounderNotice = false
+                    }
+                )
+            }
 
             // ===== RATING — our own card, free of the Play review dialog's quota =====
             if (showRateCard) {

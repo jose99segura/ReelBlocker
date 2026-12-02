@@ -41,8 +41,8 @@ android {
         // Convención: versionCode = versionName sin puntos × 10.
         // 1.0 → 100, 1.1 → 110, 1.1.1 → 111, 1.2 → 120. Deja hueco para
         // hotfixes (e.g. 1.1 → 110, hotfix → 111) sin saltos raros.
-        versionCode 210
-        versionName "2.1.0"
+        versionCode 300
+        versionName "3.0"
 
         buildConfigField "String", "REVENUECAT_API_KEY", "\"${revenueCatApiKey}\""
     }

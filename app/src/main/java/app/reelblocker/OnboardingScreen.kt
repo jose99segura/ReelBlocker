@@ -128,6 +128,12 @@ fun OnboardingScreen(
             isWordmark = true
         ),
         OnboardingPage(
+            title = stringResource(R.string.onboarding_life_title),
+            // The privacy line lives inside LifeCalculator, above the chips.
+            body = "",
+            customContent = { LifeCalculator() }
+        ),
+        OnboardingPage(
             title = stringResource(R.string.onboarding_p2_title),
             body = stringResource(R.string.onboarding_p2_body),
             customContent = { MascotIntroVisual() }
@@ -331,6 +337,88 @@ fun OnboardingScreen(
             }
         ) {
             Text(if (isLast) stringResource(R.string.onboarding_start) else stringResource(R.string.onboarding_next))
+        }
+    }
+}
+
+/**
+ * Life calculator: pick daily short-video time → "X years of your life at this
+ * pace" → share card. The answer is saved locally (never leaves the phone).
+ */
+@Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+private fun LifeCalculator() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var minutes by remember { mutableStateOf(LifeCalc.saved(ctx)) }
+    var sharing by remember { mutableStateOf(false) }
+
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = stringResource(R.string.onboarding_life_body),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(16.dp))
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LifeCalc.MINUTE_OPTIONS.forEachIndexed { i, option ->
+                val label = when {
+                    i == LifeCalc.MINUTE_OPTIONS.lastIndex -> stringResource(R.string.onboarding_life_option_max, option / 60)
+                    option < 60 -> stringResource(R.string.onboarding_life_option_min, option)
+                    else -> stringResource(R.string.onboarding_life_option_hours, option / 60)
+                }
+                androidx.compose.material3.FilterChip(
+                    selected = minutes == option,
+                    onClick = {
+                        minutes = option
+                        LifeCalc.save(ctx, option)
+                    },
+                    label = { Text(label) }
+                )
+            }
+        }
+
+        val m = minutes
+        if (m != null) {
+            val years = LifeCalc.yearsLost(m)
+            Spacer(Modifier.height(24.dp))
+            Text(
+                text = androidx.compose.ui.res.pluralStringResource(R.plurals.onboarding_life_result, years, years),
+                fontSize = 40.sp,
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.onboarding_life_result_caption, LifeCalc.HORIZON_YEARS),
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = stringResource(R.string.onboarding_life_promise),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(8.dp))
+            TextButton(
+                enabled = !sharing,
+                onClick = {
+                    sharing = true
+                    scope.launch {
+                        try { shareLifeImage(ctx, m) } finally { sharing = false }
+                    }
+                }
+            ) {
+                Text(stringResource(R.string.onboarding_life_share))
+            }
         }
     }
 }

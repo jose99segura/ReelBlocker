@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
  */
 object RateCard {
 
-    const val MIN_STREAK_DAYS = 3
+    const val MIN_STREAK_DAYS = 1
     const val MAX_DISMISSALS = 2
     const val SNOOZE_MS = 30L * 24 * 60 * 60 * 1000
 

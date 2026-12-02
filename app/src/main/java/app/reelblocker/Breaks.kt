@@ -25,6 +25,13 @@ object Breaks {
     private const val KEY_BREAK_CONSUMED_COUNT = "break_consumed_count"
     private const val KEY_PER_DAY = "break_per_day"
     private const val KEY_DURATION_MIN = "break_duration_min"
+    private const val KEY_SETTINGS_CHANGED_MS = "break_settings_changed_ms"
+
+    /**
+     * After the break settings change they stay locked for this long, so they
+     * can't be loosened in a weak moment and changed back right after.
+     */
+    const val SETTINGS_LOCK_MS = 3L * 24 * 60 * 60 * 1000
 
     val PER_DAY_OPTIONS = listOf(1, 2, 3)
     val DURATION_OPTIONS_MIN = listOf(5, 10, 15)
@@ -58,6 +65,13 @@ object Breaks {
     fun clampDurationMin(value: Int): Int =
         if (value in DURATION_OPTIONS_MIN) value else DEFAULT_DURATION_MIN
 
+    /** Epoch ms until which the settings are locked, or null if they can change now. */
+    fun lockedUntil(lastChangeMs: Long, nowMs: Long): Long? {
+        if (lastChangeMs <= 0L) return null
+        val until = lastChangeMs + SETTINGS_LOCK_MS
+        return if (nowMs < until) until else null
+    }
+
     // ---- Settings ----
 
     fun perDay(ctx: Context): Int =
@@ -66,12 +80,26 @@ object Breaks {
     fun durationMin(ctx: Context): Int =
         clampDurationMin(prefs(ctx).getInt(KEY_DURATION_MIN, DEFAULT_DURATION_MIN))
 
-    fun setPerDay(ctx: Context, value: Int) {
-        prefs(ctx).edit().putInt(KEY_PER_DAY, clampPerDay(value)).apply()
-    }
+    /** Settings lock end (epoch ms), or null when they can be changed now. */
+    fun settingsLockedUntil(ctx: Context): Long? =
+        lockedUntil(prefs(ctx).getLong(KEY_SETTINGS_CHANGED_MS, 0L), System.currentTimeMillis())
 
-    fun setDurationMin(ctx: Context, value: Int) {
-        prefs(ctx).edit().putInt(KEY_DURATION_MIN, clampDurationMin(value)).apply()
+    /**
+     * Saves both settings at once and starts the [SETTINGS_LOCK_MS] lock.
+     * Returns false (and changes nothing) while locked or if nothing changed.
+     */
+    fun saveSettings(ctx: Context, perDay: Int, durationMin: Int): Boolean {
+        if (settingsLockedUntil(ctx) != null) return false
+        val p = clampPerDay(perDay)
+        val d = clampDurationMin(durationMin)
+        if (p == perDay(ctx) && d == durationMin(ctx)) return false
+        prefs(ctx).edit()
+            .putInt(KEY_PER_DAY, p)
+            .putInt(KEY_DURATION_MIN, d)
+            .putLong(KEY_SETTINGS_CHANGED_MS, System.currentTimeMillis())
+            .apply()
+        Log.d(TAG, "saveSettings: $p a day x $d min, locked for 3 days")
+        return true
     }
 
     // ---- State ----

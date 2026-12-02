@@ -393,6 +393,73 @@
     <string name="service_killed_battery">Remove battery limits</string>
     <string name="service_killed_reactivate">Turn it back on</string>
 
+    <!-- 3.0: life calculator, Founder countdown, share cards -->
+    <string name="share_card_eyebrow_stars">Graduated ★%1$d</string>
+    <string name="share_life_eyebrow">My time on short videos</string>
+    <string name="share_life_caption">of my life at this pace, over %1$d years</string>
+    <string name="share_life_chip_day">a day</string>
+    <string name="share_life_chip_year">every year</string>
+    <string name="share_life_chooser">Share your result</string>
+    <string name="share_founder_eyebrow">Founder member</string>
+    <string name="share_founder_headline">Founder ★</string>
+    <string name="share_founder_caption">Basta! Pro since %1$s</string>
+    <string name="share_founder_text">I\'m a Founder member of Basta!, the app that kicks me out of Reels and Shorts. Join before the price goes up:</string>
+    <string name="share_founder_chooser">Share your Founder badge</string>
+    <string name="onboarding_life_title">How long do you spend on Reels, Shorts or TikTok a day?</string>
+    <string name="onboarding_life_body">Be honest: the answer never leaves your phone.</string>
+    <string name="onboarding_life_option_min">%1$d min</string>
+    <string name="onboarding_life_option_hours">%1$d h</string>
+    <string name="onboarding_life_option_max">%1$d h+</string>
+    <string name="onboarding_life_result_caption">of your life on short videos at this pace, over the next %1$d years</string>
+    <string name="onboarding_life_promise">Basta! helps you take them back.</string>
+    <string name="onboarding_life_share">Share my result</string>
+    <string name="founder_countdown_body">Pro becomes %2$s/year (or %3$s lifetime). Get it now for %1$s and it\'s yours forever, no subscription.</string>
+    <string name="founder_countdown_cta">Become a Founder · %1$s</string>
+    <string name="founder_notice_title">Thank you for being a Founder</string>
+    <string name="founder_notice_body">From 1 January, Pro becomes %1$s/year (or %2$s lifetime). You\'re a Founder: you keep it free forever, no subscription. Thanks for being here from the start!</string>
+    <string name="settings_row_founder_share_title">Share your Founder badge</string>
+    <string name="settings_row_founder_share_subtitle">A card for your stories, with your mascot</string>
+
+    <!-- 3.0: settings — app options pill, break settings lock -->
+    <string name="break_settings_summary_value">%1$d × %2$d min</string>
+    <string name="break_settings_tile_min">min</string>
+    <string name="break_settings_save">Save</string>
+    <string name="break_settings_save_note">Once saved, it can\'t be changed for 3 days.</string>
+    <string name="break_settings_locked_title">Locked until %1$s</string>
+    <string name="break_settings_locked_body">So you can\'t loosen it in a weak moment.</string>
+    <plurals name="break_settings_summary_caption">
+        <item quantity="one">Up to %d min a day without losing your streak</item>
+        <item quantity="other">Up to %d min a day without losing your streak</item>
+    </plurals>
+    <plurals name="break_settings_tile_breaks">
+        <item quantity="one">break</item>
+        <item quantity="other">breaks</item>
+    </plurals>
+    <plurals name="settings_app_options_count">
+        <item quantity="one">%d option</item>
+        <item quantity="other">%d options</item>
+    </plurals>
+    <plurals name="share_life_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="share_life_days_value">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="onboarding_life_result">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="share_life_text">
+        <item quantity="one">At this pace I\'d spend %d year of my life on Reels and Shorts. I\'m taking it back with Basta!</item>
+        <item quantity="other">At this pace I\'d spend %d years of my life on Reels and Shorts. I\'m taking them back with Basta!</item>
+    </plurals>
+    <plurals name="founder_countdown_title">
+        <item quantity="one">%d day left to become a Founder</item>
+        <item quantity="other">%d days left to become a Founder</item>
+    </plurals>
+
     <!-- ==================== Paywall ==================== -->
     <string name="paywall_title">Basta! Pro</string>
     <string name="paywall_subtitle">Reclaim what scrolling stole from you.</string>

@@ -11,9 +11,9 @@ class PremiumPlanLogicTest {
     private val cutoff = Premium.FOUNDER_CUTOFF_MS
 
     @Test
-    fun cutoff_is_new_year_2027_utc() {
+    fun cutoff_is_15_december_2026_utc() {
         assertEquals(
-            java.time.Instant.parse("2027-01-01T00:00:00Z").toEpochMilli(),
+            java.time.Instant.parse("2026-12-15T00:00:00Z").toEpochMilli(),
             cutoff
         )
     }

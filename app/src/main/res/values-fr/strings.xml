@@ -422,7 +422,7 @@
     <string name="founder_countdown_body">Pro passera à %2$s/an ou %3$s/mois. Prends-le maintenant pour %1$s et il est à toi pour toujours, sans abonnement.</string>
     <string name="founder_countdown_cta">Deviens Founder · %1$s</string>
     <string name="founder_notice_title">Merci d’être Founder</string>
-    <string name="founder_notice_body">Dès le 1er janvier, Pro passe à %1$s/an ou %2$s/mois. Tu es Founder : tu le gardes gratuitement pour toujours, sans abonnement. Si tu as des amis qui veulent en profiter, dis-leur de le prendre avant janvier. Merci d’être là depuis le début !</string>
+    <string name="founder_notice_body">Dès le %3$s, Pro passe à %1$s/an ou %2$s/mois. Tu es Founder : tu le gardes gratuitement pour toujours, sans abonnement. Si tu as des amis qui veulent en profiter, dis-leur de le prendre avant janvier. Merci d’être là depuis le début !</string>
     <string name="settings_row_founder_share_title">Partage ton badge Founder</string>
     <string name="settings_row_founder_share_subtitle">Une carte pour tes stories, avec ta mascotte</string>
 
@@ -691,7 +691,7 @@
     <string name="reminders_channel_name">Rappels</string>
     <string name="reminders_channel_desc">Les grands jours de ta mascotte et les dates clés, comme la fin du prix Founder.</string>
     <string name="reminder_founder_7_title">Dernière semaine du prix Founder</string>
-    <string name="reminder_founder_7_body">Jusqu’au 31 décembre, Pro coûte %1$s et il est à toi pour toujours. Dès le 1er janvier, %2$s par an.</string>
+    <string name="reminder_founder_7_body">Jusqu’au %3$s, Pro coûte %1$s et il est à toi pour toujours. Dès le %4$s, %2$s par an.</string>
     <string name="reminder_founder_last_title">Dernier jour pour devenir Founder</string>
     <string name="reminder_founder_last_body">Aujourd’hui, Pro coûte encore %1$s, pour toujours. Demain, il passe à %2$s par an.</string>
     <string name="reminder_wrapped_title">Ton %1$d avec Basta! est prêt</string>

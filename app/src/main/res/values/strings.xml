@@ -416,7 +416,7 @@
     <string name="founder_countdown_body">Pro becomes %2$s/year or %3$s/month. Get it now for %1$s and it\'s yours forever, no subscription.</string>
     <string name="founder_countdown_cta">Become a Founder · %1$s</string>
     <string name="founder_notice_title">Thank you for being a Founder</string>
-    <string name="founder_notice_body">From 1 January, Pro becomes %1$s/year or %2$s/month. You\'re a Founder: you keep it free forever, no subscription. If you have friends who want in, tell them to get it before January. Thanks for being here from the start!</string>
+    <string name="founder_notice_body">From %3$s, Pro becomes %1$s/year or %2$s/month. You\'re a Founder: you keep it free forever, no subscription. If you have friends who want in, tell them to get it before January. Thanks for being here from the start!</string>
     <string name="settings_row_founder_share_title">Share your Founder badge</string>
     <string name="settings_row_founder_share_subtitle">A card for your stories, with your mascot</string>
 
@@ -676,7 +676,7 @@
     <string name="reminders_channel_name">Reminders</string>
     <string name="reminders_channel_desc">Your mascot\'s big days and key dates, like the end of the Founder price.</string>
     <string name="reminder_founder_7_title">Last week of the Founder price</string>
-    <string name="reminder_founder_7_body">Until 31 December, Pro is %1$s, yours forever. From 1 January it is %2$s a year.</string>
+    <string name="reminder_founder_7_body">Until %3$s, Pro is %1$s, yours forever. From %4$s it is %2$s a year.</string>
     <string name="reminder_founder_last_title">Last day to become a Founder</string>
     <string name="reminder_founder_last_body">Today Pro is still %1$s, forever. Tomorrow it becomes %2$s a year.</string>
     <string name="reminder_wrapped_title">Your %1$d with Basta! is ready</string>

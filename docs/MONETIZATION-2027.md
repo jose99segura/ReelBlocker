@@ -1,5 +1,7 @@
 # Monetization plan 2027
 
+> **Update 2026-12-02 — cutoff moved to 2026-12-15** (the day the subscription version ships); every "2027-01-01" below now means 2026-12-15.
+>
 > **Update 2026-12-02 — final prices:** from 2027-01-01 Pro is **subscription only: 19,99 €/year
 > (`basta_pro_annual`) or 2,99 €/month (`basta_pro_monthly`), no lifetime plan.** `basta_pro` (5,99 €
 > one-time) is sold only until the cutoff and its price is never raised; Founders keep Pro forever.

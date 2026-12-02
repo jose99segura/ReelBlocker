@@ -4,7 +4,7 @@ Source for most items: `reports/Back to Life vs Basta crecimiento.md` (competiti
 
 ## 3.0 — mid-December 2026 (in progress)
 
-Ships with the Founder campaign; the price change on 2027-01-01 cannot move.
+Ships with the Founder campaign. The price change moved to 2026-12-15 (decided 2026-12-02), the day the subscription version (3.1, with the shop) ships.
 
 - 2027 pricing: subscription only, 19,99 €/year or 2,99 €/month (no lifetime), automatic switch at `Premium.FOUNDER_CUTOFF_MS`.
 - RevenueCat (done, f8ca7a9). Manual setup pending on Jose's side — see `docs/MONETIZATION-2027.md`.

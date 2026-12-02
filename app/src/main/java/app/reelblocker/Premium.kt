@@ -87,10 +87,25 @@ object Premium {
     /**
      * Founder Edition cutoff. Any Pro purchase before this instant marks the
      * user as a permanent Founder (badge in Settings, "Founder · Pro since X").
-     * Public and fixed: 1_798_761_600_000L = 2027-01-01 00:00:00 UTC. It is
-     * announced in the paywall, so it does not move.
+     * 1_797_292_800_000L = 2026-12-15 00:00:00 UTC, the day the subscription
+     * version ships (moved from 2027-01-01 on 2026-12-02). Shown in the
+     * paywall, the Home countdown, the Founder notice and the reminders.
      */
-    const val FOUNDER_CUTOFF_MS = 1_798_761_600_000L
+    const val FOUNDER_CUTOFF_MS = 1_797_292_800_000L
+
+    /** "15 December" in the device locale, read in UTC like the paywall. */
+    fun cutoffDayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
+        dayLabel(FOUNDER_CUTOFF_MS, locale)
+
+    /** The last day the Founder price is on sale ("14 December"). */
+    fun lastFounderDayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
+        dayLabel(FOUNDER_CUTOFF_MS - 24L * 60 * 60 * 1000, locale)
+
+    private fun dayLabel(ms: Long, locale: java.util.Locale): String {
+        val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMM")
+        return java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneOffset.UTC).toLocalDate()
+            .format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale))
+    }
 
     // ---- Pure rules (unit-tested) ----
 

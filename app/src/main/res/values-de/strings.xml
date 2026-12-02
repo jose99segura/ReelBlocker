@@ -416,7 +416,7 @@
     <string name="founder_countdown_body">Pro kostet dann %2$s/Jahr oder %3$s/Monat. Hol es dir jetzt für %1$s – für immer, ohne Abo.</string>
     <string name="founder_countdown_cta">Founder werden · %1$s</string>
     <string name="founder_notice_title">Danke, dass du Founder bist</string>
-    <string name="founder_notice_body">Ab 1. Januar kostet Pro %1$s/Jahr oder %2$s/Monat. Du bist Founder: Du behältst es für immer kostenlos, ohne Abo. Wenn Freunde es auch nutzen wollen, sag ihnen, sie sollen es sich vor Januar holen. Danke, dass du von Anfang an dabei bist!</string>
+    <string name="founder_notice_body">Ab dem %3$s kostet Pro %1$s/Jahr oder %2$s/Monat. Du bist Founder: Du behältst es für immer kostenlos, ohne Abo. Wenn Freunde es auch nutzen wollen, sag ihnen, sie sollen es sich vor Januar holen. Danke, dass du von Anfang an dabei bist!</string>
     <string name="settings_row_founder_share_title">Teile dein Founder-Abzeichen</string>
     <string name="settings_row_founder_share_subtitle">Eine Karte für deine Stories, mit deinem Maskottchen</string>
 
@@ -676,7 +676,7 @@
     <string name="reminders_channel_name">Erinnerungen</string>
     <string name="reminders_channel_desc">Die großen Tage deines Maskottchens und wichtige Termine, etwa das Ende des Founder-Preises.</string>
     <string name="reminder_founder_7_title">Letzte Woche des Founder-Preises</string>
-    <string name="reminder_founder_7_body">Bis 31. Dezember kostet Pro %1$s und gehört dir für immer. Ab 1. Januar %2$s pro Jahr.</string>
+    <string name="reminder_founder_7_body">Bis zum %3$s kostet Pro %1$s und gehört dir für immer. Ab dem %4$s %2$s pro Jahr.</string>
     <string name="reminder_founder_last_title">Letzter Tag, um Founder zu werden</string>
     <string name="reminder_founder_last_body">Heute kostet Pro noch %1$s, für immer. Ab morgen %2$s pro Jahr.</string>
     <string name="reminder_wrapped_title">Dein %1$d mit Basta! ist fertig</string>

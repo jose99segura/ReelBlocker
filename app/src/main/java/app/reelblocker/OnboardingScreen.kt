@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -183,7 +184,9 @@ fun OnboardingScreen(
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
+    // systemBarsPadding: on Android 15+ the content runs edge to edge, and
+    // without it "Skip" sat under the status bar where taps don't reach it.
+    Column(modifier = Modifier.fillMaxSize().systemBarsPadding().padding(24.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             TextButton(onClick = onFinish) { Text(stringResource(R.string.onboarding_skip)) }
         }

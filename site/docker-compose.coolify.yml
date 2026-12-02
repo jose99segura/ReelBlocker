@@ -1,0 +1,25 @@
+# PRODUCTION (Coolify). No networks: block (infra rule 1), no host ports, no DB.
+x-logging: &default-logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        UMAMI_SRC: ${UMAMI_SRC:-}
+        UMAMI_ID: ${UMAMI_ID:-}
+        GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+        BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
+    restart: unless-stopped
+    mem_limit: 64m
+    logging: *default-logging
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

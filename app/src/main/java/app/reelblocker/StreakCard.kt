@@ -429,10 +429,13 @@ private fun MascotWithRing(
                         indication = null,
                         onClick = onTap
                     )
+                val accessoriesVersion = Accessories.version.intValue
+                val worn = LocalContext.current.let { c -> remember(accessoriesVersion) { Accessories.equipped(c) } }
                 MascotCanvas(
                     level = currentLevel,
                     species = species,
                     animate = animate,
+                    accessories = worn,
                     modifier = mascotModifier
                 )
             }

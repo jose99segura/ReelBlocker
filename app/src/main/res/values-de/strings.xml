@@ -98,7 +98,7 @@
     <string name="howitworks_section_what_title">Was die App macht</string>
     <string name="howitworks_section_what_body">Wenn du Reels (Instagram) oder Shorts (YouTube) öffnest, erkennt Basta! den Bildschirm und drückt für dich auf Zurück. Du bist raus, bevor das Scrollen anfängt. Der Rest der App bleibt unberührt.</string>
     <string name="howitworks_section_streak_title">Der Faden</string>
-    <string name="howitworks_section_streak_body">Jeder Tag mit aktivem Dienst verlängert deine Serie um einen Tag. Wenn du ihn deaktivierst oder einen ganzen Tag auslässt, fällt sie auf 0 zurück. Dein Allzeit-Rekord bleibt erhalten, auch wenn die Serie reißt.</string>
+    <string name="howitworks_section_streak_body">Jeder Tag mit aktivem Dienst verlängert deine Serie um einen Tag. Wenn du ihn deaktivierst, fällt sie auf 0 zurück. Fehlt ein einzelner Tag (etwa weil das System den Dienst beendet hat), deckt ihn der Serienschutz einmal im Monat ab. Dein Allzeit-Rekord bleibt erhalten, auch wenn die Serie reißt.</string>
     <string name="howitworks_section_grows_title">Dein Maskottchen wächst</string>
     <string name="howitworks_section_grows_body">Das Maskottchen entwickelt sich mit dir:\n  · Tag 0  →  Ei\n  · Tag 3  →  Angeknackst\n  · Tag 8  →  Jungtier\n  · Tag 21 →  Erwachsen</string>
     <string name="howitworks_section_graduation_title">Abschluss an Tag 21</string>
@@ -416,7 +416,7 @@
     <string name="founder_countdown_body">Pro kostet dann %2$s/Jahr oder %3$s/Monat. Hol es dir jetzt für %1$s – für immer, ohne Abo.</string>
     <string name="founder_countdown_cta">Founder werden · %1$s</string>
     <string name="founder_notice_title">Danke, dass du Founder bist</string>
-    <string name="founder_notice_body">Ab 1. Januar kostet Pro %1$s/Jahr oder %2$s/Monat. Du bist Founder: Du behältst es für immer kostenlos, ohne Abo. Danke, dass du von Anfang an dabei bist!</string>
+    <string name="founder_notice_body">Ab 1. Januar kostet Pro %1$s/Jahr oder %2$s/Monat. Du bist Founder: Du behältst es für immer kostenlos, ohne Abo. Wenn Freunde es auch nutzen wollen, sag ihnen, sie sollen es sich vor Januar holen. Danke, dass du von Anfang an dabei bist!</string>
     <string name="settings_row_founder_share_title">Teile dein Founder-Abzeichen</string>
     <string name="settings_row_founder_share_subtitle">Eine Karte für deine Stories, mit deinem Maskottchen</string>
 
@@ -636,4 +636,55 @@
         <item quantity="one">%d-mal abgeschlossen</item>
         <item quantity="other">%d-mal abgeschlossen</item>
     </plurals>
+
+    <!-- 3.0 growth: accessories by level, year in review, weekly summary, streak freeze -->
+    <string name="accessory_coffee">Kaffee</string>
+    <string name="accessory_flower">Blume</string>
+    <string name="accessory_balloon">Ballon</string>
+    <string name="accessory_cap">Kappe</string>
+    <string name="accessory_top_hat">Zylinder</string>
+    <string name="accessory_books">Bücher</string>
+    <string name="accessory_grad_cap">Barett</string>
+    <string name="accessory_plant">Pflanze</string>
+    <string name="accessory_crown">Krone</string>
+    <string name="accessory_trophy">Pokal</string>
+    <string name="accessories_title">Accessoires</string>
+    <string name="accessories_subtitle">Werden mit jedem Level freigeschaltet. Tippe eins an, um es deinem Maskottchen anzuziehen.</string>
+    <string name="profile_level_up_snackbar_accessory">Level %1$d! Neues Accessoire: %2$s %3$s</string>
+    <string name="share_wrapped_eyebrow">Mein %1$d mit Basta!</string>
+    <string name="share_wrapped_blocks_label">Blockaden gesamt</string>
+    <string name="share_wrapped_text">Mein %1$d mit Basta!: %3$d-mal aus Reels und Shorts geholt, etwa %2$d Std. zurück.</string>
+    <string name="share_wrapped_chooser">Jahresrückblick teilen</string>
+    <string name="wrapped_card_title">Dein %1$d mit Basta! ist fertig</string>
+    <string name="wrapped_card_body">Zurückgewonnene Zeit, beste Serie, Arten und Level auf einer Karte für deine Stories.</string>
+    <string name="wrapped_card_cta">Jahresrückblick teilen</string>
+    <string name="weekly_summary_title">Deine Woche mit Basta!</string>
+    <string name="weekly_summary_channel_name">Wochenrückblick</string>
+    <string name="weekly_summary_channel_desc">Jeden Sonntag ein Überblick, was Basta! blockiert hat.</string>
+    <string name="weekly_summary_body_clean">Eine saubere Woche: kein einziges Reel oder Short.</string>
+    <string name="streak_freeze_used_snackbar">Dein Serienschutz hat einen verpassten Tag abgedeckt. Deine Serie lebt weiter.</string>
+    <plurals name="share_wrapped_caption">
+        <item quantity="one">zurückgewonnen · Lv. %1$d · %2$d Art</item>
+        <item quantity="other">zurückgewonnen · Lv. %1$d · %2$d Arten</item>
+    </plurals>
+    <plurals name="weekly_summary_body">
+        <item quantity="one">Diese Woche hat Basta! dich %1$d-mal aus dem Scrollen geholt: etwa %2$s zurück.</item>
+        <item quantity="other">Diese Woche hat Basta! dich %1$d-mal aus dem Scrollen geholt: etwa %2$s zurück.</item>
+    </plurals>
+    <plurals name="weekly_summary_streak">
+        <item quantity="one">Serie: %1$d Tag.</item>
+        <item quantity="other">Serie: %1$d Tage.</item>
+    </plurals>
+
+    <!-- 3.0 reminders: Founder deadline, evolution tomorrow -->
+    <string name="reminders_channel_name">Erinnerungen</string>
+    <string name="reminders_channel_desc">Die großen Tage deines Maskottchens und wichtige Termine, etwa das Ende des Founder-Preises.</string>
+    <string name="reminder_founder_7_title">Letzte Woche des Founder-Preises</string>
+    <string name="reminder_founder_7_body">Bis 31. Dezember kostet Pro %1$s und gehört dir für immer. Ab 1. Januar %2$s pro Jahr.</string>
+    <string name="reminder_founder_last_title">Letzter Tag, um Founder zu werden</string>
+    <string name="reminder_founder_last_body">Heute kostet Pro noch %1$s, für immer. Ab morgen %2$s pro Jahr.</string>
+    <string name="reminder_evolution_title">Morgen ist ein großer Tag</string>
+    <string name="reminder_evolution_cracking">Morgen bekommt dein Ei die ersten Risse. Noch ein geschützter Tag, dann siehst du es.</string>
+    <string name="reminder_evolution_hatchling">Morgen schlüpft dein Maskottchen %1$s. Noch ein geschützter Tag.</string>
+    <string name="reminder_evolution_adult">Morgen macht dein Maskottchen %1$s seinen Abschluss und zieht in dein Bestiarium. Fast geschafft.</string>
 </resources>

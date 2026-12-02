@@ -83,7 +83,7 @@ fun buildGraduationShareBitmap(
     // sharing again instead of looking identical to the first one.
     val eyebrow = if (stars >= 2) ctx.getString(R.string.share_card_eyebrow_stars, stars)
         else ctx.getString(R.string.share_card_eyebrow)
-    drawCardBase(ctx, canvas, accent, species, MascotLevel.ADULT, eyebrow)
+    drawCardBase(ctx, canvas, accent, species, MascotLevel.ADULT, eyebrow, accessories = Accessories.equipped(ctx))
     drawHeadlineCaption(
         canvas,
         ctx.getString(R.string.share_card_days, daysReached),
@@ -112,7 +112,7 @@ fun buildStatsShareBitmap(
     val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val accent = species.accentTint
-    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_stats_eyebrow))
+    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_stats_eyebrow), accessories = Accessories.equipped(ctx))
     drawHeadlineCaption(
         canvas,
         formatTimeSaved(lifetimeBlocks * Stats.SECONDS_PER_BLOCK),
@@ -165,7 +165,7 @@ fun buildFounderShareBitmap(
     val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val accent = species.accentTint
-    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_founder_eyebrow))
+    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_founder_eyebrow), accessories = Accessories.equipped(ctx))
     drawHeadlineCaption(
         canvas,
         ctx.getString(R.string.share_founder_headline),
@@ -177,6 +177,46 @@ fun buildFounderShareBitmap(
         formatTimeSaved(lifetimeBlocks * Stats.SECONDS_PER_BLOCK), ctx.getString(R.string.share_card_stat_time_label)
     )
     drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_FOUNDER)
+    return bmp
+}
+
+/**
+ * Year-in-review card ("Basta! Wrapped"), offered on Home in December and
+ * early January. Stats keeps only 30 days of daily history, so the numbers are
+ * lifetime totals, labelled as such.
+ */
+fun buildWrappedShareBitmap(
+    ctx: Context,
+    species: MascotSpecies,
+    level: MascotLevel,
+    year: Int,
+    lifetimeBlocks: Long,
+    streakRecord: Int,
+    profileLevel: Int,
+    speciesCollected: Int
+): Bitmap {
+    val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    val accent = species.accentTint
+    drawCardBase(
+        ctx, canvas, accent, species, level,
+        ctx.getString(R.string.share_wrapped_eyebrow, year),
+        showSpeciesName = false,
+        accessories = Accessories.equipped(ctx)
+    )
+    drawHeadlineCaption(
+        canvas,
+        formatTimeSaved(lifetimeBlocks * Stats.SECONDS_PER_BLOCK),
+        ctx.resources.getQuantityString(
+            R.plurals.share_wrapped_caption, speciesCollected, profileLevel, speciesCollected
+        )
+    )
+    drawTwoChips(
+        canvas, accent,
+        lifetimeBlocks.toString(), ctx.getString(R.string.share_wrapped_blocks_label),
+        ctx.getString(R.string.share_card_streak_value, streakRecord), ctx.getString(R.string.share_card_stat_streak_label)
+    )
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_WRAPPED)
     return bmp
 }
 
@@ -194,7 +234,8 @@ private fun drawCardBase(
     species: MascotSpecies,
     level: MascotLevel,
     eyebrowText: String,
-    showSpeciesName: Boolean = true
+    showSpeciesName: Boolean = true,
+    accessories: List<Accessory> = emptyList()
 ) {
     val accentInt = accent.toArgb()
     val glowCy = 630f
@@ -243,6 +284,19 @@ private fun drawCardBase(
     val mascot = renderMascotBitmap(ctx, species, level, mascotPx)
     canvas.drawBitmap(mascot, CARD_CX - mascotPx / 2f, glowCy - mascotPx / 2f, null)
     mascot.recycle()
+    // Same placement as MascotCanvas: head item on top, held item bottom-right.
+    val emojiPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textAlign = Paint.Align.CENTER; textSize = mascotPx * 0.26f
+    }
+    val mascotTop = glowCy - mascotPx / 2f
+    accessories.forEach { acc ->
+        when (acc.slot) {
+            Accessory.Slot.HEAD -> canvas.drawText(acc.emoji, CARD_CX, mascotTop + mascotPx * 0.19f, emojiPaint)
+            Accessory.Slot.SIDE -> canvas.drawText(
+                acc.emoji, CARD_CX + mascotPx * 0.37f, mascotTop + mascotPx * 0.85f, emojiPaint
+            )
+        }
+    }
 
     if (!showSpeciesName) return
     canvas.drawText(
@@ -500,5 +554,26 @@ suspend fun shareFounderImage(
         "\n" + Invite.storeLink(Invite.CAMPAIGN_FOUNDER)
     shareCardImage(ctx, "basta_founder.png", caption, ctx.getString(R.string.share_founder_chooser)) {
         buildFounderShareBitmap(ctx, species, level, sinceText, lifetimeBlocks)
+    }
+}
+
+/** Year-in-review card (Home, December to early January). */
+suspend fun shareWrappedImage(
+    ctx: Context,
+    species: MascotSpecies,
+    level: MascotLevel,
+    year: Int,
+    lifetimeBlocks: Long,
+    streakRecord: Int,
+    profileLevel: Int,
+    speciesCollected: Int
+) {
+    val hours = (lifetimeBlocks * Stats.SECONDS_PER_BLOCK) / 3600
+    val caption = ctx.getString(R.string.share_wrapped_text, year, hours, lifetimeBlocks) +
+        "\n" + Invite.storeLink(Invite.CAMPAIGN_WRAPPED)
+    shareCardImage(ctx, "basta_wrapped.png", caption, ctx.getString(R.string.share_wrapped_chooser)) {
+        buildWrappedShareBitmap(
+            ctx, species, level, year, lifetimeBlocks, streakRecord, profileLevel, speciesCollected
+        )
     }
 }

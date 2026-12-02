@@ -114,6 +114,7 @@ class MainActivity : ComponentActivity() {
         Streak.migrateToV21IfNeeded(applicationContext)
         // Avance de racha en segundo plano (independiente de abrir la app).
         StreakWorker.schedule(applicationContext)
+        WeeklySummaryWorker.schedule(applicationContext)
         setContent {
             ReelBlockerTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
@@ -220,6 +221,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     // Subida de nivel de perfil pendiente de celebrar. Se evalúa en ON_RESUME y
     // tras consumir una graduación, nunca a la vez que la ceremonia del día 21.
     var levelUp by remember { mutableStateOf<Profile.LevelUp?>(null) }
+    var freezeNoticeTick by remember { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // ── Lógica de racha / protección (UNIVERSAL, no depende del tab activo) ──
@@ -245,6 +247,8 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
                     Streak.tick(ctx)
                     ReviewPrompt.maybeRequest(ctx)
                 }
+                // The worker may have spent the freeze while the app was closed.
+                if (Streak.consumeFreezeNotice(ctx)) freezeNoticeTick++
                 Streak.setProtectingSeen(ctx, nowProtecting)
                 pendingGraduation = Collection.pendingGraduation(ctx)
                 if (pendingGraduation == null) levelUp = Profile.pendingLevelUp(ctx)
@@ -264,12 +268,27 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         }
     }
 
+    LaunchedEffect(freezeNoticeTick) {
+        if (freezeNoticeTick == 0) return@LaunchedEffect
+        snackbarHostState.showSnackbar(ctx.getString(R.string.streak_freeze_used_snackbar))
+    }
+
     // Subidas normales → snackbar discreto; las de rango → RankUpSheet (abajo).
     LaunchedEffect(levelUp) {
         val lu = levelUp ?: return@LaunchedEffect
+        // New accessories from this level-up: wear each one whose slot is free.
+        val unlocked = Accessory.unlockedBetween(lu.fromLevel, lu.toLevel)
+        unlocked.forEach { Accessories.wearIfSlotEmpty(ctx, it) }
         if (lu.isRankUp) return@LaunchedEffect
         Profile.markLevelSeen(ctx, lu.toLevel)
-        snackbarHostState.showSnackbar(ctx.getString(R.string.profile_level_up_snackbar, lu.toLevel))
+        val newest = unlocked.maxByOrNull { it.unlockLevel }
+        snackbarHostState.showSnackbar(
+            if (newest != null) ctx.getString(
+                R.string.profile_level_up_snackbar_accessory,
+                lu.toLevel, newest.emoji, ctx.getString(newest.nameRes)
+            )
+            else ctx.getString(R.string.profile_level_up_snackbar, lu.toLevel)
+        )
         levelUp = null
     }
 
@@ -460,6 +479,8 @@ private fun HomeScreen(
     var showFounderCard by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isVisible(ctx)) }
     val founderDaysLeft = remember(refreshKey) { FounderCountdown.daysLeft(System.currentTimeMillis()) }
     var showFounderNotice by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isFounderNoticeVisible(ctx)) }
+    var showWrapped by remember(refreshKey) { mutableStateOf(YearWrapped.isVisible(ctx)) }
+    val wrappedScope = rememberCoroutineScope()
 
     Scaffold(
         topBar = {
@@ -559,6 +580,32 @@ private fun HomeScreen(
                     onDismiss = {
                         FounderCountdown.dismissFounderNotice(ctx)
                         showFounderNotice = false
+                    }
+                )
+            }
+
+            // ===== WRAPPED — year-in-review share card, December to early January =====
+            val wrappedYear = YearWrapped.currentYear()
+            if (showWrapped && wrappedYear != null) {
+                YearWrappedCard(
+                    year = wrappedYear,
+                    onShare = {
+                        wrappedScope.launch {
+                            shareWrappedImage(
+                                ctx = ctx,
+                                species = Collection.currentSpecies(ctx),
+                                level = streakState.level,
+                                year = wrappedYear,
+                                lifetimeBlocks = Stats.lifetimeBlocks(ctx),
+                                streakRecord = streakState.record,
+                                profileLevel = Profile.current(ctx).level,
+                                speciesCollected = Collection.uniqueCount(ctx)
+                            )
+                        }
+                    },
+                    onDismiss = {
+                        YearWrapped.dismiss(ctx)
+                        showWrapped = false
                     }
                 )
             }

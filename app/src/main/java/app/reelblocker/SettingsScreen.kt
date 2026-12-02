@@ -313,7 +313,7 @@ fun SettingsScreen(
                                         species = currentSpecies,
                                         level = streakState.level,
                                         sinceText = dateStr ?: "",
-                                        lifetimeBlocks = Stats.totalBlocks(ctx).toLong()
+                                        lifetimeBlocks = Stats.lifetimeBlocks(ctx)
                                     )
                                 }
                             }

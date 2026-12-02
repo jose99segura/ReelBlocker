@@ -2,7 +2,11 @@ package app.reelblocker
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +36,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -112,6 +117,7 @@ private fun ProfileLevelSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 48.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -173,6 +179,8 @@ private fun ProfileLevelSheet(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Spacer(Modifier.height(12.dp))
+            AccessoryPicker(level = state.level)
             Spacer(Modifier.height(16.dp))
             TextButton(
                 onClick = {
@@ -260,6 +268,75 @@ fun RankUpSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.profile_rank_up_action))
+            }
+        }
+    }
+}
+
+/**
+ * Accessory grid inside the level sheet: unlocked ones toggle on tap (one per
+ * slot), locked ones show the level that opens them.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AccessoryPicker(level: Int) {
+    val ctx = LocalContext.current
+    val version = Accessories.version.intValue
+    val worn = remember(version, level) { Accessories.equipped(ctx).toSet() }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = stringResource(R.string.accessories_title),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = stringResource(R.string.accessories_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(10.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Accessory.entries.forEach { acc ->
+                val unlocked = acc.isUnlocked(level)
+                val selected = acc in worn
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .width(64.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            when {
+                                selected -> MaterialTheme.colorScheme.primaryContainer
+                                else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                            }
+                        )
+                        .then(
+                            if (unlocked) Modifier.clickable { Accessories.toggle(ctx, acc) }
+                            else Modifier
+                        )
+                        .padding(vertical = 8.dp)
+                ) {
+                    Text(
+                        text = acc.emoji,
+                        fontSize = 26.sp,
+                        modifier = Modifier.alpha(if (unlocked) 1f else 0.25f)
+                    )
+                    Text(
+                        text = if (unlocked) stringResource(acc.nameRes)
+                               else stringResource(R.string.profile_level_chip, acc.unlockLevel),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        color = if (unlocked) MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }

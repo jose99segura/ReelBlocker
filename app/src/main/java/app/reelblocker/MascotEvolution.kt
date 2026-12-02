@@ -10,6 +10,13 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -111,7 +118,8 @@ fun MascotCanvas(
     animate: Boolean = true,
     sad: Boolean = false,
     species: MascotSpecies = MascotSpecies.CLASICA,
-    silhouetteColor: Color? = null
+    silhouetteColor: Color? = null,
+    accessories: List<Accessory> = emptyList()
 ) {
     val transition = rememberInfiniteTransition(label = "mascot")
     val breath by transition.animateFloat(
@@ -131,20 +139,39 @@ fun MascotCanvas(
         }
     }
 
-    Image(
-        painter = painterResource(species.spriteRes(level)),
-        contentDescription = null,
-        contentScale = ContentScale.Fit,
-        colorFilter = filter,
-        modifier = modifier
-            .then(if (silhouetteColor != null) Modifier.blur(3.dp) else Modifier)
-            .graphicsLayer {
-                val s = 1f + 0.028f * sin(breath * PI).toFloat()
-                scaleX = s
-                scaleY = s
-                rotationZ = if (sad) 4f else 0f
+    BoxWithConstraints(
+        modifier = modifier.graphicsLayer {
+            val s = 1f + 0.028f * sin(breath * PI).toFloat()
+            scaleX = s
+            scaleY = s
+            rotationZ = if (sad) 4f else 0f
+        }
+    ) {
+        Image(
+            painter = painterResource(species.spriteRes(level)),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            colorFilter = filter,
+            modifier = Modifier
+                .fillMaxSize()
+                .then(if (silhouetteColor != null) Modifier.blur(3.dp) else Modifier)
+        )
+        if (silhouetteColor == null) {
+            val box = minOf(maxWidth, maxHeight)
+            val fontSize = with(LocalDensity.current) { (box * 0.26f).toSp() }
+            accessories.forEach { acc ->
+                val (align, dx, dy) = when (acc.slot) {
+                    Accessory.Slot.HEAD -> Triple(Alignment.TopCenter, 0.dp, -box * 0.06f)
+                    Accessory.Slot.SIDE -> Triple(Alignment.BottomEnd, box * 0.02f, -box * 0.08f)
+                }
+                Text(
+                    text = acc.emoji,
+                    fontSize = fontSize,
+                    modifier = Modifier.align(align).offset(dx, dy)
+                )
             }
-    )
+        }
+    }
 }
 
 /**

@@ -41,19 +41,51 @@ COPY = {
         "tag": "Bloquea Reels y Shorts",
         "promise": "Gratis · Sin anuncios · Sin datos",
         "cta": "Disponible en Google Play",
+        "math_big": "15 días",
+        "math_small": "al año en Reels, con 1 hora al día",
+        "math_payoff": "Basta! te los devuelve.",
+        "collect": "Colecciona 5 especies.\nNuevas en 2027.",
     },
 }
 COPY["mx"] = dict(COPY["es"])
+COPY["en"] = {
+    "hook": "I only opened it\nto reply to a message…",
+    "kick": "Basta! kicks you out\nof Reels. Instantly.",
+    "pill": "Reel blocked · 12 today",
+    "grow": "Every day without scrolling,\nyour mascot grows",
+    "days": "days",
+    "day": "day",
+    "apps": "Instagram · YouTube Shorts · TikTok",
+    "tag": "Block Reels and Shorts",
+    "promise": "Free · No ads · No data",
+    "cta": "Get it on Google Play",
+    "math_big": "15 days",
+    "math_small": "a year on Reels, at 1 hour a day",
+    "math_payoff": "Basta! gives them back.",
+    "collect": "Collect 5 species.\nNew ones in 2027.",
+    # No English screenshot of the app yet: show the species row instead.
+    "no_screen": True,
+}
 
 # Alternative first captions (see plan.md, "Alternative video hooks").
 # "{n}" counts down 3, 2, 1 to the moment Basta! fires Back at 3.4 s.
-HOOKS = [
-    "Solo iba a mirar\nun mensaje…",
-    "1 hora al día\n= 15 días al año",
-    "¿Cuánto llevas aquí?",
-    "Instagram sin Reels.\nPor fin.",
-    "Este Reel se cierra\nsolo en {n}…",
-]
+HOOKS = {
+    "es": [
+        "Solo iba a mirar\nun mensaje…",
+        "1 hora al día\n= 15 días al año",
+        "¿Cuánto llevas aquí?",
+        "Instagram sin Reels.\nPor fin.",
+        "Este Reel se cierra\nsolo en {n}…",
+    ],
+    "en": [
+        "I only opened it\nto reply to a message…",
+        "1 hour a day\n= 15 days a year",
+        "How long have\nyou been here?",
+        "Instagram without Reels.\nFinally.",
+        "This Reel closes\nitself in {n}…",
+    ],
+}
+HOOKS["mx"] = HOOKS["es"]
 
 
 def font(path, size, _cache={}):
@@ -270,8 +302,13 @@ def scene_app(canvas, t, c):
     """10.0–12.6 s: the real Bestiary screen slides up inside a phone."""
     lt = t - 10.0
     canvas.paste(NAVY + (255,), (0, 0, W, H))
-    top = 1920 - 1420 * ease_out(lt / 0.6)
-    phone(canvas, SCREEN, W / 2, top, 700)
+    if c.get("no_screen"):
+        for k, (name, x, s) in enumerate((("tortuga", 125, 0.40), ("dragon", 330, 0.44), ("clasica", 540, 0.50),
+                                          ("lobo", 750, 0.44), ("buho", 955, 0.40))):
+            paste_center(canvas, load(f"mascot_{name}_adult"), x, 860, scale=s * pop((lt - 0.12 * k) / 0.4))
+    else:
+        top = 1920 - 1420 * ease_out(lt / 0.6)
+        phone(canvas, SCREEN, W / 2, top, 700)
     caption(canvas, c["apps"], 340, alpha=ease_out((lt - 0.3) / 0.4), size=56)
 
 
@@ -308,14 +345,51 @@ def frame(t, c):
     return canvas.convert("RGB")
 
 
+def static_math(c):
+    """Image ad: the time-math angle."""
+    canvas = Image.new("RGBA", (W, H), INK + (255,))
+    d = ImageDraw.Draw(canvas)
+    d.text((W / 2, 520), c["math_big"], font=font(FONT_BOLD, 230), anchor="mm", fill=ORANGE)
+    d.text((W / 2, 690), c["math_small"], font=font(FONT_BOLD, 58), anchor="mm", fill=WHITE)
+    paste_center(canvas, SPRITE["adult"], W / 2, 960, scale=0.62)
+    d.text((W / 2, 1170), c["math_payoff"], font=font(FONT_BOLD, 64), anchor="mm", fill=WHITE)
+    return canvas.convert("RGB")
+
+
+def static_collection(c):
+    """Image ad: the collection angle, with the 2027 species teaser."""
+    canvas = Image.new("RGBA", (W, H), NAVY + (255,))
+    caption(canvas, c["collect"], 400)
+    for name, x, s in (("tortuga", 125, 0.40), ("dragon", 330, 0.44), ("clasica", 540, 0.50),
+                       ("lobo", 750, 0.44), ("buho", 955, 0.40)):
+        paste_center(canvas, load(f"mascot_{name}_adult"), x, 860, scale=s)
+    ImageDraw.Draw(canvas).text((W / 2, 1120), c["promise"], font=font(FONT_REG, 50), anchor="mm", fill=MUTED)
+    return canvas.convert("RGB")
+
+
+def statics(c, market):
+    """Four 9:16 image ads: two video key frames and two dedicated layouts."""
+    shots = {
+        "kick": frame(5.9, c),
+        "grow": frame(9.95, c),
+        "math": static_math(c),
+        "collection": static_collection(c),
+    }
+    for name, im in shots.items():
+        im.save(os.path.join(OUT_DIR, f"basta_static_{market}_{name}.png"))
+
+
 def main():
     market = sys.argv[1] if len(sys.argv) > 1 else "es"
     c = dict(COPY[market])
     hook = 1
     if "--hook" in sys.argv:
         hook = int(sys.argv[sys.argv.index("--hook") + 1])
-        c["hook"] = HOOKS[hook - 1]
+        c["hook"] = HOOKS[market][hook - 1]
     os.makedirs(OUT_DIR, exist_ok=True)
+    if "--statics" in sys.argv:
+        statics(c, market)
+        return
     if "--stills" in sys.argv:
         for t in (1.5, 4.6, 8.0, 11.5, 14.0):
             frame(t, c).save(os.path.join(OUT_DIR, f"still_{market}_{t:04.1f}.png"))

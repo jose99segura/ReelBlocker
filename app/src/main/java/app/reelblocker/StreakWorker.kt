@@ -41,6 +41,8 @@ class StreakWorker(
         } else {
             Log.d(TAG, "doWork: no protegiendo → no-op")
         }
+        // Founder-deadline and evolution reminders ride on this 6-hourly run.
+        Reminders.check(ctx)
         return Result.success()
     }
 

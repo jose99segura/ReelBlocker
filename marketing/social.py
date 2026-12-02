@@ -172,10 +172,9 @@ def tpl_evolution_row(species, hook_key, fmt, lang):
     fsub = S.font(S.F_SEMI, int(w * 0.034))
     S.draw_block(cv, [sub], w // 2, y + 40, fsub, S.MUTE, gap=0)
 
-    phases = [("egg", "Día 0" if lang == "es" else "Day 0"),
-              ("cracking", "Día 3" if lang == "es" else "Day 3"),
-              ("hatchling", "Día 8" if lang == "es" else "Day 8"),
-              ("adult", "Día 21" if lang == "es" else "Day 21")]
+    day = {"es": "Día", "en": "Day", "it": "Giorno", "fr": "Jour"}.get(lang, "Day")
+    phases = [("egg", f"{day} 0"), ("cracking", f"{day} 3"),
+              ("hatchling", f"{day} 8"), ("adult", f"{day} 21")]
     n = 4
     spacing = w // (n + 1)
     row_y = int(h * 0.64) if h >= w * 1.1 else int(h * 0.60)

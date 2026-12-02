@@ -105,7 +105,7 @@
     <string name="howitworks_section_what_title">Qué hace</string>
     <string name="howitworks_section_what_body">Cuando entras en Reels (Instagram) o Shorts (YouTube), Basta! detecta la pantalla y pulsa el botón Atrás por ti. Sales antes de empezar el scroll. No bloquea el resto de la app.</string>
     <string name="howitworks_section_streak_title">El Hilo</string>
-    <string name="howitworks_section_streak_body">Cada día con el servicio activo suma un día a tu racha. Si lo desactivas o saltas un día completo, vuelve a 0. El récord histórico se queda guardado aunque rompas la racha.</string>
+    <string name="howitworks_section_streak_body">Cada día con el servicio activo suma un día a tu racha. Si lo desactivas, vuelve a 0. Si se pierde un día suelto (por ejemplo, porque el sistema cerró el servicio), el protector de racha lo cubre una vez al mes. El récord histórico se queda guardado aunque rompas la racha.</string>
     <string name="howitworks_section_grows_title">Tu mascota crece</string>
     <string name="howitworks_section_grows_body">La mascota evoluciona contigo:\n  · Día 0  →  Huevo\n  · Día 3  →  Se agrieta\n  · Día 8  →  Cría\n  · Día 21 →  Adulta</string>
     <string name="howitworks_section_graduation_title">Graduación a los 21 días</string>
@@ -424,7 +424,7 @@
     <string name="founder_countdown_body">Pro pasará a %2$s/año o %3$s/mes. Consíguelo ahora por %1$s y será tuyo para siempre, sin suscripción.</string>
     <string name="founder_countdown_cta">Hazte Founder · %1$s</string>
     <string name="founder_notice_title">Gracias por ser Founder</string>
-    <string name="founder_notice_body">Desde el 1 de enero, Pro pasa a %1$s/año o %2$s/mes. Tú eres Founder: lo tienes gratis para siempre, sin suscripción. ¡Gracias por estar desde el principio!</string>
+    <string name="founder_notice_body">Desde el 1 de enero, Pro pasa a %1$s/año o %2$s/mes. Tú eres Founder: lo tienes gratis para siempre, sin suscripción. Si tienes amigos que quieran aprovecharlo, diles que lo consigan antes de enero. ¡Gracias por estar desde el principio!</string>
     <string name="settings_row_founder_share_title">Comparte tu insignia Founder</string>
     <string name="settings_row_founder_share_subtitle">Una tarjeta para tus stories, con tu mascota</string>
 
@@ -646,4 +646,55 @@
         <item quantity="one">Graduada %d vez</item>
         <item quantity="other">Graduada %d veces</item>
     </plurals>
+
+    <!-- 3.0 growth: accessories by level, year in review, weekly summary, streak freeze -->
+    <string name="accessory_coffee">Café</string>
+    <string name="accessory_flower">Flor</string>
+    <string name="accessory_balloon">Globo</string>
+    <string name="accessory_cap">Gorra</string>
+    <string name="accessory_top_hat">Chistera</string>
+    <string name="accessory_books">Libros</string>
+    <string name="accessory_grad_cap">Birrete</string>
+    <string name="accessory_plant">Planta</string>
+    <string name="accessory_crown">Corona</string>
+    <string name="accessory_trophy">Trofeo</string>
+    <string name="accessories_title">Accesorios</string>
+    <string name="accessories_subtitle">Se desbloquean subiendo de nivel. Toca uno para ponérselo a tu mascota.</string>
+    <string name="profile_level_up_snackbar_accessory">¡Nivel %1$d! Nuevo accesorio: %2$s %3$s</string>
+    <string name="share_wrapped_eyebrow">Mi %1$d con Basta!</string>
+    <string name="share_wrapped_blocks_label">bloqueos en total</string>
+    <string name="share_wrapped_text">Mi %1$d con Basta!: %3$d veces que me sacó de Reels y Shorts, unas %2$d h de vuelta.</string>
+    <string name="share_wrapped_chooser">Compartir mi resumen</string>
+    <string name="wrapped_card_title">Tu %1$d con Basta! está listo</string>
+    <string name="wrapped_card_body">Tiempo recuperado, racha récord, especies y nivel en una tarjeta para tus stories.</string>
+    <string name="wrapped_card_cta">Compartir mi resumen</string>
+    <string name="weekly_summary_title">Tu semana con Basta!</string>
+    <string name="weekly_summary_channel_name">Resumen semanal</string>
+    <string name="weekly_summary_channel_desc">Un resumen cada domingo de lo que Basta! bloqueó.</string>
+    <string name="weekly_summary_body_clean">Semana limpia: ni un Reel ni un Short.</string>
+    <string name="streak_freeze_used_snackbar">Tu protector de racha cubrió un día perdido. Tu racha sigue viva.</string>
+    <plurals name="share_wrapped_caption">
+        <item quantity="one">recuperado · Nv. %1$d · %2$d especie</item>
+        <item quantity="other">recuperado · Nv. %1$d · %2$d especies</item>
+    </plurals>
+    <plurals name="weekly_summary_body">
+        <item quantity="one">Esta semana Basta! te sacó %1$d vez del scroll: unos %2$s de vuelta.</item>
+        <item quantity="other">Esta semana Basta! te sacó %1$d veces del scroll: unos %2$s de vuelta.</item>
+    </plurals>
+    <plurals name="weekly_summary_streak">
+        <item quantity="one">Racha: %1$d día.</item>
+        <item quantity="other">Racha: %1$d días.</item>
+    </plurals>
+
+    <!-- 3.0 reminders: Founder deadline, evolution tomorrow -->
+    <string name="reminders_channel_name">Recordatorios</string>
+    <string name="reminders_channel_desc">Los grandes días de tu mascota y fechas clave, como el fin del precio Founder.</string>
+    <string name="reminder_founder_7_title">Última semana del precio Founder</string>
+    <string name="reminder_founder_7_body">Hasta el 31 de diciembre, Pro cuesta %1$s y es tuyo para siempre. Desde el 1 de enero, %2$s al año.</string>
+    <string name="reminder_founder_last_title">Último día para ser Founder</string>
+    <string name="reminder_founder_last_body">Hoy Pro todavía cuesta %1$s, para siempre. Mañana pasa a %2$s al año.</string>
+    <string name="reminder_evolution_title">Mañana es un gran día</string>
+    <string name="reminder_evolution_cracking">Mañana tu huevo empieza a agrietarse. Un día más protegido y lo verás.</string>
+    <string name="reminder_evolution_hatchling">Mañana nace tu %1$s. Un día más protegido.</string>
+    <string name="reminder_evolution_adult">Mañana tu %1$s se gradúa y entra en tu Bestiario. Ya casi está.</string>
 </resources>

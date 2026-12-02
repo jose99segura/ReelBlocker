@@ -31,6 +31,10 @@ object Streak {
     private const val KEY_PENDING_EVOLUTION_FROM = "streak_pending_evolution_from"
     private const val KEY_PENDING_MILESTONE_DAY = "streak_pending_milestone_day"
     private const val KEY_MIGRATION_V21_DONE = "migration_v21_done"
+    /** Month ("2026-12") in which the streak freeze was last spent. */
+    private const val KEY_FREEZE_USED_MONTH = "streak_freeze_used_month"
+    /** Set when a freeze saved the streak; Home shows a one-time snackbar. */
+    private const val KEY_FREEZE_NOTICE = "streak_freeze_notice"
 
     /**
      * Días intermedios de la racha que disparan una celebración compartible
@@ -64,6 +68,7 @@ object Streak {
         val lastDateStr = p.getString(KEY_LAST_DATE, null)
         val currentCount = p.getInt(KEY_COUNT, 0)
 
+        var usedFreeze = false
         val newCount = if (lastDateStr == null) {
             1
         } else {
@@ -72,12 +77,10 @@ object Streak {
                 1
             } else {
                 val daysBetween = ChronoUnit.DAYS.between(lastDate, today)
-                when {
-                    daysBetween == 0L -> currentCount  // ya contado hoy
-                    daysBetween == 1L -> currentCount + 1
-                    daysBetween < 0L -> currentCount  // reloj atras, no hacer nada raro
-                    else -> 1  // se perdio al menos un dia: reiniciar
-                }
+                val freezeAvailable = isFreezeAvailable(p.getString(KEY_FREEZE_USED_MONTH, null), today)
+                val (count, freeze) = resolveTick(daysBetween, currentCount, freezeAvailable)
+                usedFreeze = freeze
+                count
             }
         }
 
@@ -91,6 +94,11 @@ object Streak {
         val editor = p.edit()
             .putInt(KEY_COUNT, newCount)
             .putString(KEY_LAST_DATE, today.toString())
+        if (usedFreeze) {
+            editor.putString(KEY_FREEZE_USED_MONTH, monthKey(today))
+                .putBoolean(KEY_FREEZE_NOTICE, true)
+            Log.d(TAG, "tick: one missed day covered by the streak freeze")
+        }
 
         // Record historico.
         val record = p.getInt(KEY_RECORD, 0)
@@ -158,6 +166,43 @@ object Streak {
             Collection.markPendingGraduation(ctx, Collection.currentSpecies(ctx))
         }
         Log.d(TAG, "devSetDays: $currentCount -> $days (${newLevel.name})")
+    }
+
+    // ---- Streak freeze ------------------------------------------------------
+    // One per calendar month, automatic, for everyone. It covers exactly one
+    // missed day (typically the OS killing the service while the user was not
+    // looking). Turning protection off on purpose still breaks the streak via
+    // [breakStreak]; the freeze never covers that.
+
+    internal fun monthKey(date: LocalDate): String = date.toString().substring(0, 7)
+
+    /** Pure: the freeze is available unless it was already spent this month. */
+    internal fun isFreezeAvailable(usedMonth: String?, today: LocalDate): Boolean =
+        usedMonth != monthKey(today)
+
+    /**
+     * Pure streak arithmetic for [tick]: (new count, freeze spent).
+     * A gap of one missed day (daysBetween == 2) keeps the streak when a freeze
+     * is available; the missed day itself is not counted.
+     */
+    internal fun resolveTick(daysBetween: Long, currentCount: Int, freezeAvailable: Boolean): Pair<Int, Boolean> =
+        when {
+            daysBetween == 0L -> currentCount to false   // already counted today
+            daysBetween == 1L -> currentCount + 1 to false
+            daysBetween < 0L -> currentCount to false    // clock went back, do nothing odd
+            daysBetween == 2L && freezeAvailable && currentCount > 0 -> currentCount + 1 to true
+            else -> 1 to false                            // missed days: restart
+        }
+
+    fun isFreezeAvailable(ctx: Context): Boolean =
+        isFreezeAvailable(prefs(ctx).getString(KEY_FREEZE_USED_MONTH, null), today())
+
+    /** Reads and clears the "a freeze saved your streak" flag. */
+    fun consumeFreezeNotice(ctx: Context): Boolean {
+        val p = prefs(ctx)
+        if (!p.getBoolean(KEY_FREEZE_NOTICE, false)) return false
+        p.edit().remove(KEY_FREEZE_NOTICE).apply()
+        return true
     }
 
     /** Rompe la racha (a 0). Conserva el record. */

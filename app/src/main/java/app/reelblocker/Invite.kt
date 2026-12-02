@@ -61,6 +61,7 @@ object Invite {
     const val CAMPAIGN_INVITE = "invite"
     const val CAMPAIGN_LIFE = "life"
     const val CAMPAIGN_FOUNDER = "founder"
+    const val CAMPAIGN_WRAPPED = "wrapped"
 
     fun storeLink(campaign: String): String {
         val referrer = "utm_source=$UTM_SOURCE&utm_campaign=$campaign"

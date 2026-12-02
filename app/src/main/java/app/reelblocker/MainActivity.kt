@@ -195,7 +195,20 @@ private fun Root() {
 
 @Composable
 private fun ReelBlockerTheme(content: @Composable () -> Unit) {
-    val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+    val dark = isSystemInDarkTheme()
+    val colors = if (dark) darkColorScheme() else lightColorScheme()
+    // On Android 15+ the app draws behind the status bar; keep its icons
+    // readable (dark icons on the light theme, light icons on the dark one).
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) {
+        androidx.compose.runtime.SideEffect {
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
+        }
+    }
     MaterialTheme(
         colorScheme = colors,
         typography = BastaTypography,

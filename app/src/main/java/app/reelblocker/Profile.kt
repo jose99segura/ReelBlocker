@@ -23,8 +23,6 @@ object Profile {
 
     private const val KEY_XP = "profile_xp"
     private const val KEY_SEEDED = "profile_seeded"
-    /** Set once the seeded XP is actually written (the seed runs on a thread). */
-    private const val KEY_SEED_WRITTEN = "profile_seed_written"
     /** Último nivel que el usuario ya vio celebrado (ver [pendingLevelUp]). */
     private const val KEY_LAST_SEEN_LEVEL = "profile_last_seen_level"
 
@@ -173,15 +171,9 @@ object Profile {
     }
 
     /**
-     * True once the one-time XP seed is in place (it runs on a thread, see
-     * [seedIfNeeded]); users seeded by an older version count as written.
+     * True once the one-time XP seed ([seedIfNeeded]) has run.
      */
-    fun isSeedWritten(ctx: Context): Boolean {
-        val p = prefs(ctx)
-        return !seedInFlight && (p.getBoolean(KEY_SEED_WRITTEN, false) || p.getBoolean(KEY_SEEDED, false))
-    }
-
-    @Volatile private var seedInFlight = false
+    fun isSeedWritten(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_SEEDED, false)
 
     fun markLevelSeen(ctx: Context, level: Int) {
         prefs(ctx).edit().putInt(KEY_LAST_SEEN_LEVEL, level).apply()
@@ -194,29 +186,25 @@ object Profile {
      * historial real >30 días ya se purgó, así que es deliberadamente aproximado:
      * solo evita que un usuario fiel arranque en Nv.1.
      *
-     * Se ejecuta en background para no bloquear el hilo principal la primera vez.
+     * Runs synchronously: it only reads a few prefs, and running it on a
+     * thread made the first shop sync see level 1 (no welcome coins, or a
+     * windfall for an upgrading user once the seed landed).
      */
     fun seedIfNeeded(ctx: Context) {
         val p = prefs(ctx)
         if (p.getBoolean(KEY_SEEDED, false)) return
-        // Marcar sembrado YA para que llamadas concurrentes (current(), addXp…)
-        // no lancen hilos duplicados mientras este todavía se ejecuta.
+        // Mark first so the reads below (which may call back into Profile)
+        // cannot re-enter the seed.
         p.edit().putBoolean(KEY_SEEDED, true).apply()
-        val appCtx = ctx.applicationContext
-        seedInFlight = true
-        Thread {
-            val seed = Streak.current(appCtx).record * XP_PER_DAY +
-                Stats.totalBlocks(appCtx) * XP_PER_BLOCK +
-                Collection.read(appCtx).size * XP_PER_GRADUATION
-            // El nivel sembrado no es una subida: marcarlo ya como visto para
-            // que un usuario fiel no reciba 8 niveles de celebración de golpe.
-            prefs(appCtx).edit()
-                .putInt(KEY_XP, seed)
-                .putInt(KEY_LAST_SEEN_LEVEL, levelForXp(seed))
-                .putBoolean(KEY_SEED_WRITTEN, true)
-                .apply()
-            seedInFlight = false
-            Log.d(TAG, "seedIfNeeded: XP inicial sembrado = $seed (nivel ${levelForXp(seed)})")
-        }.apply { isDaemon = true }.start()
+        val seed = Streak.current(ctx).record * XP_PER_DAY +
+            Stats.totalBlocks(ctx) * XP_PER_BLOCK +
+            Collection.read(ctx).size * XP_PER_GRADUATION
+        // The seeded level is not a level-up: mark it as already seen so a
+        // loyal user doesn't get eight celebrations at once.
+        p.edit()
+            .putInt(KEY_XP, seed)
+            .putInt(KEY_LAST_SEEN_LEVEL, levelForXp(seed))
+            .apply()
+        Log.d(TAG, "seedIfNeeded: XP inicial sembrado = $seed (nivel ${levelForXp(seed)})")
     }
 }

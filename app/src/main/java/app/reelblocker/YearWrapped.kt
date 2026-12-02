@@ -103,8 +103,6 @@ internal fun YearWrappedCard(year: Int, onShare: () -> Unit, onDismiss: () -> Un
                 )
                 Spacer(Modifier.height(14.dp))
                 Button(onClick = onShare, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.wrapped_card_cta))
                 }
             }

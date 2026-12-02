@@ -23,6 +23,8 @@ object Profile {
 
     private const val KEY_XP = "profile_xp"
     private const val KEY_SEEDED = "profile_seeded"
+    /** Set once the seeded XP is actually written (the seed runs on a thread). */
+    private const val KEY_SEED_WRITTEN = "profile_seed_written"
     /** Último nivel que el usuario ya vio celebrado (ver [pendingLevelUp]). */
     private const val KEY_LAST_SEEN_LEVEL = "profile_last_seen_level"
 
@@ -39,7 +41,7 @@ object Profile {
      * Reels a propósito "farmearía" nivel — justo lo contrario de lo que la app
      * quiere premiar. Así el nivel mide sobre todo días protegidos.
      */
-    const val MAX_XP_BLOCKS_PER_DAY = 10
+    const val MAX_XP_BLOCKS_PER_DAY = 5
 
     /** Cada cuántos niveles se sube de rango (hito con celebración grande). */
     const val LEVELS_PER_RANK = 5
@@ -170,6 +172,17 @@ object Profile {
         return if (level > seen) LevelUp(seen, level) else null
     }
 
+    /**
+     * True once the one-time XP seed is in place (it runs on a thread, see
+     * [seedIfNeeded]); users seeded by an older version count as written.
+     */
+    fun isSeedWritten(ctx: Context): Boolean {
+        val p = prefs(ctx)
+        return !seedInFlight && (p.getBoolean(KEY_SEED_WRITTEN, false) || p.getBoolean(KEY_SEEDED, false))
+    }
+
+    @Volatile private var seedInFlight = false
+
     fun markLevelSeen(ctx: Context, level: Int) {
         prefs(ctx).edit().putInt(KEY_LAST_SEEN_LEVEL, level).apply()
     }
@@ -190,6 +203,7 @@ object Profile {
         // no lancen hilos duplicados mientras este todavía se ejecuta.
         p.edit().putBoolean(KEY_SEEDED, true).apply()
         val appCtx = ctx.applicationContext
+        seedInFlight = true
         Thread {
             val seed = Streak.current(appCtx).record * XP_PER_DAY +
                 Stats.totalBlocks(appCtx) * XP_PER_BLOCK +
@@ -199,7 +213,9 @@ object Profile {
             prefs(appCtx).edit()
                 .putInt(KEY_XP, seed)
                 .putInt(KEY_LAST_SEEN_LEVEL, levelForXp(seed))
+                .putBoolean(KEY_SEED_WRITTEN, true)
                 .apply()
+            seedInFlight = false
             Log.d(TAG, "seedIfNeeded: XP inicial sembrado = $seed (nivel ${levelForXp(seed)})")
         }.apply { isDaemon = true }.start()
     }

@@ -33,7 +33,7 @@
     <string name="profile_level_dialog_title">Level %1$d</string>
     <string name="profile_xp_progress">%1$d / %2$d XP</string>
     <string name="profile_xp_to_next">%1$d XP to Level %2$d</string>
-    <string name="profile_level_dialog_body">Earn XP every day you stay protected, for Reels or Shorts blocked (up to 10 a day) and each time a mascot graduates — more for every ★ it already has. Every 5 levels you earn a new rank. Your level never goes down, not even if your streak breaks.</string>
+    <string name="profile_level_dialog_body">Earn XP every day you stay protected, for Reels or Shorts blocked (up to 5 a day) and each time a mascot graduates — more for every ★ it already has. Every 5 levels you earn a new rank. Your level never goes down, not even if your streak breaks.</string>
     <string name="profile_rank_rookie">Rookie</string>
     <string name="profile_rank_apprentice">Apprentice</string>
     <string name="profile_rank_guardian">Guardian</string>
@@ -639,25 +639,21 @@
 
     <!-- 3.0 growth: accessories by level, year in review, weekly summary, streak freeze -->
     <string name="accessory_coffee">Coffee</string>
+    <string name="accessory_book">Storybook</string>
+    <string name="accessory_bonsai">Bonsai</string>
+    <string name="accessory_lantern">Lantern</string>
+    <string name="accessory_crystal">Crystal</string>
     <string name="accessory_flower">Flower</string>
-    <string name="accessory_balloon">Balloon</string>
-    <string name="accessory_cap">Cap</string>
-    <string name="accessory_top_hat">Top hat</string>
-    <string name="accessory_books">Books</string>
-    <string name="accessory_grad_cap">Grad cap</string>
-    <string name="accessory_plant">Plant</string>
     <string name="accessory_crown">Crown</string>
-    <string name="accessory_trophy">Trophy</string>
     <string name="accessories_title">Accessories</string>
-    <string name="accessories_subtitle">Unlocked as you level up. Tap one to put it on your mascot.</string>
-    <string name="profile_level_up_snackbar_accessory">Level %1$d! New accessory: %2$s %3$s</string>
     <string name="share_wrapped_eyebrow">My %1$d with Basta!</string>
+    <string name="share_wrapped_caption_no_species">won back · Lv. %1$d</string>
     <string name="share_wrapped_blocks_label">blocks in total</string>
     <string name="share_wrapped_text">My %1$d with Basta!: it pulled me out of Reels and Shorts %3$d times, about %2$d h back.</string>
     <string name="share_wrapped_chooser">Share my year</string>
     <string name="wrapped_card_title">Your %1$d with Basta! is ready</string>
     <string name="wrapped_card_body">Time won back, best streak, species and level on one card for your stories.</string>
-    <string name="wrapped_card_cta">Share my year</string>
+    <string name="wrapped_card_cta">See my year</string>
     <string name="weekly_summary_title">Your week with Basta!</string>
     <string name="weekly_summary_channel_name">Weekly summary</string>
     <string name="weekly_summary_channel_desc">A Sunday summary of what Basta! blocked.</string>
@@ -683,8 +679,60 @@
     <string name="reminder_founder_7_body">Until 31 December, Pro is %1$s, yours forever. From 1 January it is %2$s a year.</string>
     <string name="reminder_founder_last_title">Last day to become a Founder</string>
     <string name="reminder_founder_last_body">Today Pro is still %1$s, forever. Tomorrow it becomes %2$s a year.</string>
+    <string name="reminder_wrapped_title">Your %1$d with Basta! is ready</string>
+    <string name="reminder_wrapped_body">Tap to see your year: time won back, best streak and your beasts.</string>
     <string name="reminder_evolution_title">Tomorrow is a big day</string>
     <string name="reminder_evolution_cracking">Tomorrow your egg starts to crack. One more protected day and you\'ll see it.</string>
     <string name="reminder_evolution_hatchling">Tomorrow your %1$s hatches. One more protected day.</string>
     <string name="reminder_evolution_adult">Tomorrow your %1$s graduates and joins your Bestiary. Almost there.</string>
+
+    <!-- 3.0 shop (coins, auras, accessories) and year-in-review stories -->
+    <string name="auras_title">Auras</string>
+    <string name="aura_ember">Ember</string>
+    <string name="aura_ocean">Ocean</string>
+    <string name="aura_violet">Violet</string>
+    <string name="aura_sakura">Sakura</string>
+    <string name="aura_gold">Gold</string>
+    <string name="aura_aurora">Aurora</string>
+    <string name="aura_galaxy">Galaxy</string>
+    <string name="aura_prism">Prism</string>
+    <string name="profile_level_up_snackbar_coins">Level %1$d! +%2$d coins</string>
+    <string name="shop_welcome_snackbar">New: the shop! Here are %1$d coins to start.</string>
+    <string name="shop_title">Shop</string>
+    <string name="shop_open_cta">Open the shop</string>
+    <string name="shop_how_to_earn">Earn coins every protected day (+%1$d), on days 7, 14 and 21 of your streak (+%3$d / +%4$d / +%5$d) and each level (+%2$d).</string>
+    <string name="shop_action_buy">Buy %1$s</string>
+    <string name="shop_action_equip">Wear it</string>
+    <string name="shop_action_unequip">Take it off</string>
+    <string name="shop_action_missing">%1$d more coins needed</string>
+    <string name="shop_status_worn">Wearing</string>
+    <string name="shop_status_owned">Yours</string>
+    <string name="wrapped_card_cta_share">Share my year</string>
+    <string name="wrapped_story_cover_eyebrow">Your year with Basta!</string>
+    <string name="wrapped_story_cover_body">Less scroll, more life. Here\'s how it went.</string>
+    <string name="wrapped_story_time_eyebrow">You won back</string>
+    <string name="wrapped_story_time_body">of your life from the endless feed.</string>
+    <string name="wrapped_story_blocks_eyebrow">Basta! pulled you out</string>
+    <string name="wrapped_story_blocks_body">times. Each one, a decision you didn\'t have to make.</string>
+    <string name="wrapped_story_hour_eyebrow">Your riskiest hour</string>
+    <string name="wrapped_story_hour_body">When you tried hardest to get in. Basta! was there.</string>
+    <string name="wrapped_story_streak_eyebrow">Your best streak</string>
+    <string name="wrapped_story_streak_body_habit">Past day 21, where a habit takes hold. That\'s yours now.</string>
+    <string name="wrapped_story_streak_body_next">Next one: go for 21 days, where a habit takes hold.</string>
+    <string name="wrapped_story_bestiary_eyebrow">Your Bestiary</string>
+    <string name="wrapped_story_bestiary_body">Species that graduated with you.</string>
+    <string name="wrapped_story_bestiary_body_empty">Your first mascot is on its way. 21 days and it graduates.</string>
+    <string name="wrapped_story_level_body">Your level never goes down. Everything you\'ve done counts.</string>
+    <string name="wrapped_story_invite_cta">Invite a friend</string>
+    <string name="wrapped_story_share_eyebrow">Your year in one card</string>
+    <string name="wrapped_story_share_headline">Share it</string>
+    <string name="wrapped_story_share_body">Someone you know could use it too.</string>
+    <plurals name="wrapped_story_time_movies">
+        <item quantity="one">That\'s %1$d whole film.</item>
+        <item quantity="other">That\'s %1$d whole films.</item>
+    </plurals>
+    <plurals name="wrapped_story_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
 </resources>

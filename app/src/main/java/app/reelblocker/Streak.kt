@@ -35,6 +35,8 @@ object Streak {
     private const val KEY_FREEZE_USED_MONTH = "streak_freeze_used_month"
     /** Set when a freeze saved the streak; Home shows a one-time snackbar. */
     private const val KEY_FREEZE_NOTICE = "streak_freeze_notice"
+    /** Calendar date on which the day's XP and coins were last paid. */
+    private const val KEY_DAY_REWARD_DATE = "day_reward_paid_date"
 
     /**
      * Días intermedios de la racha que disparan una celebración compartible
@@ -125,7 +127,17 @@ object Streak {
         // XP de perfil: hemos pasado el guard de no-op, así que se registra un
         // día protegido nuevo (como mucho una vez por día natural). Suma aunque
         // la racha se haya reiniciado a 1 — cada día activo cuenta de por vida.
-        Profile.addDayXp(ctx)
+        // Day rewards (XP + shop coins) are paid once per calendar date. Without
+        // this, turning protection off and on again (which clears the last
+        // date) re-paid them on every cycle, and so did the graduation day.
+        if (p.getString(KEY_DAY_REWARD_DATE, null) != today.toString()) {
+            p.edit().putString(KEY_DAY_REWARD_DATE, today.toString()).apply()
+            Profile.addDayXp(ctx)
+            Accessories.earn(
+                ctx,
+                Accessories.COINS_PER_DAY + if (newCount > currentCount) Accessories.milestoneCoins(newCount) else 0
+            )
+        }
 
         // Graduación: si acaba de alcanzar ADULT, archivar la mascota.
         // El editor anterior ya está apply'd; markPendingGraduation usa otro write.

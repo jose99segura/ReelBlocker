@@ -26,7 +26,8 @@ object Notifier {
         channelDesc: String,
         id: Int,
         title: String,
-        body: String
+        body: String,
+        extra: String? = null
     ) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS)
@@ -43,6 +44,7 @@ object Notifier {
         }
         val launch = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            extra?.let { putExtra(it, true) }
         }
         val pending = launch?.let {
             PendingIntent.getActivity(ctx, id, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -77,6 +79,9 @@ object Reminders {
     private const val KEY_FOUNDER_7_SENT = "reminder_founder_7_sent"
     private const val KEY_FOUNDER_LAST_SENT = "reminder_founder_last_sent"
     private const val KEY_EVOLUTION_SENT_FOR = "reminder_evolution_sent_for"
+    private const val KEY_WRAPPED_SENT_YEAR = "reminder_wrapped_sent_year"
+    const val EXTRA_OPEN_WRAPPED = "open_wrapped"
+    private const val NOTIF_WRAPPED = 4303
 
     private const val CHANNEL_ID = "reminders"
     private const val NOTIF_FOUNDER = 4301
@@ -113,6 +118,7 @@ object Reminders {
         if (!isDaytime(now.toLocalTime())) return
         checkFounder(ctx)
         checkEvolution(ctx, now.toLocalDate())
+        checkWrapped(ctx)
     }
 
     private fun checkFounder(ctx: Context) {
@@ -150,10 +156,27 @@ object Reminders {
         p.edit().putString(KEY_EVOLUTION_SENT_FOR, tomorrow).apply()
     }
 
-    private fun post(ctx: Context, id: Int, title: String, body: String) = Notifier.post(
+    /**
+     * Once per season: "your year is ready". Runs from the worker, so it also
+     * fires shortly after the update that brings the feature lands.
+     */
+    private fun checkWrapped(ctx: Context) {
+        val p = prefs(ctx)
+        val year = YearWrapped.currentYear() ?: return
+        if (p.getInt(KEY_WRAPPED_SENT_YEAR, 0) == year || !YearWrapped.isVisible(ctx)) return
+        post(
+            ctx, NOTIF_WRAPPED,
+            ctx.getString(R.string.reminder_wrapped_title, year),
+            ctx.getString(R.string.reminder_wrapped_body),
+            EXTRA_OPEN_WRAPPED
+        )
+        p.edit().putInt(KEY_WRAPPED_SENT_YEAR, year).apply()
+    }
+
+    private fun post(ctx: Context, id: Int, title: String, body: String, extra: String? = null) = Notifier.post(
         ctx, CHANNEL_ID,
         ctx.getString(R.string.reminders_channel_name),
         ctx.getString(R.string.reminders_channel_desc),
-        id, title, body
+        id, title, body, extra
     )
 }

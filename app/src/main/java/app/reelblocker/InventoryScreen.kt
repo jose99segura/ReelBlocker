@@ -120,6 +120,7 @@ fun InventoryScreen(
                         fontWeight = FontWeight.Black
                     )
                 },
+                actions = { CoinChip(Modifier.padding(end = 12.dp)) },
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0)
             )
         }

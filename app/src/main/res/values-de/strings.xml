@@ -33,7 +33,7 @@
     <string name="profile_level_dialog_title">Level %1$d</string>
     <string name="profile_xp_progress">%1$d / %2$d XP</string>
     <string name="profile_xp_to_next">%1$d XP bis Level %2$d</string>
-    <string name="profile_level_dialog_body">Du sammelst XP für jeden Tag, an dem du geschützt bleibst, für blockierte Reels oder Shorts (bis zu 10 pro Tag) und jedes Mal, wenn ein Maskottchen seinen Abschluss macht — mehr für jeden ★, den es schon hat. Alle 5 Level steigst du im Rang auf. Dein Level sinkt nie, nicht mal, wenn deine Serie reißt.</string>
+    <string name="profile_level_dialog_body">Du sammelst XP für jeden Tag, an dem du geschützt bleibst, für blockierte Reels oder Shorts (bis zu 5 pro Tag) und jedes Mal, wenn ein Maskottchen seinen Abschluss macht — mehr für jeden ★, den es schon hat. Alle 5 Level steigst du im Rang auf. Dein Level sinkt nie, nicht mal, wenn deine Serie reißt.</string>
     <string name="profile_rank_rookie">Neuling</string>
     <string name="profile_rank_apprentice">Lehrling</string>
     <string name="profile_rank_guardian">Wächter</string>
@@ -639,25 +639,21 @@
 
     <!-- 3.0 growth: accessories by level, year in review, weekly summary, streak freeze -->
     <string name="accessory_coffee">Kaffee</string>
+    <string name="accessory_book">Buch</string>
+    <string name="accessory_bonsai">Bonsai</string>
+    <string name="accessory_lantern">Laterne</string>
+    <string name="accessory_crystal">Kristall</string>
     <string name="accessory_flower">Blume</string>
-    <string name="accessory_balloon">Ballon</string>
-    <string name="accessory_cap">Kappe</string>
-    <string name="accessory_top_hat">Zylinder</string>
-    <string name="accessory_books">Bücher</string>
-    <string name="accessory_grad_cap">Barett</string>
-    <string name="accessory_plant">Pflanze</string>
     <string name="accessory_crown">Krone</string>
-    <string name="accessory_trophy">Pokal</string>
     <string name="accessories_title">Accessoires</string>
-    <string name="accessories_subtitle">Werden mit jedem Level freigeschaltet. Tippe eins an, um es deinem Maskottchen anzuziehen.</string>
-    <string name="profile_level_up_snackbar_accessory">Level %1$d! Neues Accessoire: %2$s %3$s</string>
     <string name="share_wrapped_eyebrow">Mein %1$d mit Basta!</string>
+    <string name="share_wrapped_caption_no_species">zurückgewonnen · Lv. %1$d</string>
     <string name="share_wrapped_blocks_label">Blockaden gesamt</string>
     <string name="share_wrapped_text">Mein %1$d mit Basta!: %3$d-mal aus Reels und Shorts geholt, etwa %2$d Std. zurück.</string>
     <string name="share_wrapped_chooser">Jahresrückblick teilen</string>
     <string name="wrapped_card_title">Dein %1$d mit Basta! ist fertig</string>
     <string name="wrapped_card_body">Zurückgewonnene Zeit, beste Serie, Arten und Level auf einer Karte für deine Stories.</string>
-    <string name="wrapped_card_cta">Jahresrückblick teilen</string>
+    <string name="wrapped_card_cta">Meinen Rückblick ansehen</string>
     <string name="weekly_summary_title">Deine Woche mit Basta!</string>
     <string name="weekly_summary_channel_name">Wochenrückblick</string>
     <string name="weekly_summary_channel_desc">Jeden Sonntag ein Überblick, was Basta! blockiert hat.</string>
@@ -683,8 +679,60 @@
     <string name="reminder_founder_7_body">Bis 31. Dezember kostet Pro %1$s und gehört dir für immer. Ab 1. Januar %2$s pro Jahr.</string>
     <string name="reminder_founder_last_title">Letzter Tag, um Founder zu werden</string>
     <string name="reminder_founder_last_body">Heute kostet Pro noch %1$s, für immer. Ab morgen %2$s pro Jahr.</string>
+    <string name="reminder_wrapped_title">Dein %1$d mit Basta! ist fertig</string>
+    <string name="reminder_wrapped_body">Tippe für deinen Jahresrückblick: gewonnene Zeit, beste Serie und deine Wesen.</string>
     <string name="reminder_evolution_title">Morgen ist ein großer Tag</string>
     <string name="reminder_evolution_cracking">Morgen bekommt dein Ei die ersten Risse. Noch ein geschützter Tag, dann siehst du es.</string>
     <string name="reminder_evolution_hatchling">Morgen schlüpft dein Maskottchen %1$s. Noch ein geschützter Tag.</string>
     <string name="reminder_evolution_adult">Morgen macht dein Maskottchen %1$s seinen Abschluss und zieht in dein Bestiarium. Fast geschafft.</string>
+
+    <!-- 3.0 shop (coins, auras, accessories) and year-in-review stories -->
+    <string name="auras_title">Auren</string>
+    <string name="aura_ember">Glut</string>
+    <string name="aura_ocean">Ozean</string>
+    <string name="aura_violet">Violett</string>
+    <string name="aura_sakura">Sakura</string>
+    <string name="aura_gold">Gold</string>
+    <string name="aura_aurora">Polarlicht</string>
+    <string name="aura_galaxy">Galaxie</string>
+    <string name="aura_prism">Prisma</string>
+    <string name="profile_level_up_snackbar_coins">Level %1$d! +%2$d Münzen</string>
+    <string name="shop_welcome_snackbar">Neu: der Shop! Hier sind %1$d Münzen zum Start.</string>
+    <string name="shop_title">Shop</string>
+    <string name="shop_open_cta">Shop öffnen</string>
+    <string name="shop_how_to_earn">Münzen gibt es für jeden geschützten Tag (+%1$d), an Tag 7, 14 und 21 deiner Serie (+%3$d / +%4$d / +%5$d) und für jedes Level (+%2$d).</string>
+    <string name="shop_action_buy">%1$s kaufen</string>
+    <string name="shop_action_equip">Anziehen</string>
+    <string name="shop_action_unequip">Ausziehen</string>
+    <string name="shop_action_missing">Dir fehlen %1$d Münzen</string>
+    <string name="shop_status_worn">Angezogen</string>
+    <string name="shop_status_owned">Deins</string>
+    <string name="wrapped_card_cta_share">Jahresrückblick teilen</string>
+    <string name="wrapped_story_cover_eyebrow">Dein Jahr mit Basta!</string>
+    <string name="wrapped_story_cover_body">Weniger Scrollen, mehr Leben. So lief es.</string>
+    <string name="wrapped_story_time_eyebrow">Du hast zurückgewonnen</string>
+    <string name="wrapped_story_time_body">Lebenszeit vom endlosen Feed.</string>
+    <string name="wrapped_story_blocks_eyebrow">Basta! hat dich rausgeholt</string>
+    <string name="wrapped_story_blocks_body">Mal. Jedes Mal eine Entscheidung, die du nicht treffen musstest.</string>
+    <string name="wrapped_story_hour_eyebrow">Deine riskanteste Stunde</string>
+    <string name="wrapped_story_hour_body">Wann du es am häufigsten versucht hast. Basta! war da.</string>
+    <string name="wrapped_story_streak_eyebrow">Deine beste Serie</string>
+    <string name="wrapped_story_streak_body_habit">Über Tag 21 hinaus, wo eine Gewohnheit sitzt. Sie gehört jetzt dir.</string>
+    <string name="wrapped_story_streak_body_next">Nächstes Ziel: 21 Tage, dann sitzt die Gewohnheit.</string>
+    <string name="wrapped_story_bestiary_eyebrow">Dein Bestiarium</string>
+    <string name="wrapped_story_bestiary_body">Arten, die mit dir ihren Abschluss gemacht haben.</string>
+    <string name="wrapped_story_bestiary_body_empty">Dein erstes Maskottchen ist unterwegs. 21 Tage bis zum Abschluss.</string>
+    <string name="wrapped_story_level_body">Dein Level sinkt nie. Alles, was du geschafft hast, zählt.</string>
+    <string name="wrapped_story_invite_cta">Freund einladen</string>
+    <string name="wrapped_story_share_eyebrow">Dein Jahr auf einer Karte</string>
+    <string name="wrapped_story_share_headline">Teile es</string>
+    <string name="wrapped_story_share_body">Bestimmt kann es jemand, den du kennst, auch gebrauchen.</string>
+    <plurals name="wrapped_story_time_movies">
+        <item quantity="one">Das ist %1$d ganzer Film.</item>
+        <item quantity="other">Das sind %1$d ganze Filme.</item>
+    </plurals>
+    <plurals name="wrapped_story_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
 </resources>

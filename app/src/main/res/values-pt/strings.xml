@@ -33,7 +33,7 @@
     <string name="profile_level_dialog_title">Nível %1$d</string>
     <string name="profile_xp_progress">%1$d / %2$d XP</string>
     <string name="profile_xp_to_next">%1$d XP para o Nível %2$d</string>
-    <string name="profile_level_dialog_body">Ganhe XP a cada dia protegido, por cada Reel ou Short bloqueado (até 10 por dia) e a cada formatura de mascote — mais por cada ★ que ela já tiver. A cada 5 níveis você sobe de patente. Seu nível nunca diminui, nem se a sequência se romper.</string>
+    <string name="profile_level_dialog_body">Ganhe XP a cada dia protegido, por cada Reel ou Short bloqueado (até 5 por dia) e a cada formatura de mascote — mais por cada ★ que ela já tiver. A cada 5 níveis você sobe de patente. Seu nível nunca diminui, nem se a sequência se romper.</string>
     <string name="profile_rank_rookie">Novato</string>
     <string name="profile_rank_apprentice">Aprendiz</string>
     <string name="profile_rank_guardian">Guardião</string>
@@ -654,25 +654,21 @@
 
     <!-- 3.0 growth: accessories by level, year in review, weekly summary, streak freeze -->
     <string name="accessory_coffee">Café</string>
+    <string name="accessory_book">Livro</string>
+    <string name="accessory_bonsai">Bonsai</string>
+    <string name="accessory_lantern">Lanterna</string>
+    <string name="accessory_crystal">Cristal</string>
     <string name="accessory_flower">Flor</string>
-    <string name="accessory_balloon">Balão</string>
-    <string name="accessory_cap">Boné</string>
-    <string name="accessory_top_hat">Cartola</string>
-    <string name="accessory_books">Livros</string>
-    <string name="accessory_grad_cap">Capelo</string>
-    <string name="accessory_plant">Planta</string>
     <string name="accessory_crown">Coroa</string>
-    <string name="accessory_trophy">Troféu</string>
     <string name="accessories_title">Acessórios</string>
-    <string name="accessories_subtitle">Desbloqueiam conforme você sobe de nível. Toque em um para colocar no seu mascote.</string>
-    <string name="profile_level_up_snackbar_accessory">Nível %1$d! Novo acessório: %2$s %3$s</string>
     <string name="share_wrapped_eyebrow">Meu %1$d com Basta!</string>
+    <string name="share_wrapped_caption_no_species">recuperado · Nv. %1$d</string>
     <string name="share_wrapped_blocks_label">bloqueios no total</string>
     <string name="share_wrapped_text">Meu %1$d com Basta!: %3$d vezes fora de Reels e Shorts, cerca de %2$d h de volta.</string>
     <string name="share_wrapped_chooser">Compartilhar meu ano</string>
     <string name="wrapped_card_title">Seu %1$d com Basta! está pronto</string>
     <string name="wrapped_card_body">Tempo recuperado, maior sequência, espécies e nível em um cartão para seus stories.</string>
-    <string name="wrapped_card_cta">Compartilhar meu ano</string>
+    <string name="wrapped_card_cta">Ver meu ano</string>
     <string name="weekly_summary_title">Sua semana com Basta!</string>
     <string name="weekly_summary_channel_name">Resumo semanal</string>
     <string name="weekly_summary_channel_desc">Todo domingo, um resumo do que o Basta! bloqueou.</string>
@@ -698,8 +694,60 @@
     <string name="reminder_founder_7_body">Até 31 de dezembro, o Pro custa %1$s e é seu para sempre. A partir de 1º de janeiro, %2$s por ano.</string>
     <string name="reminder_founder_last_title">Último dia para virar Founder</string>
     <string name="reminder_founder_last_body">Hoje o Pro ainda custa %1$s, para sempre. Amanhã passa a %2$s por ano.</string>
+    <string name="reminder_wrapped_title">Seu %1$d com Basta! está pronto</string>
+    <string name="reminder_wrapped_body">Toque para ver seu ano: tempo recuperado, melhor sequência e suas criaturas.</string>
     <string name="reminder_evolution_title">Amanhã é um grande dia</string>
     <string name="reminder_evolution_cracking">Amanhã seu ovo começa a rachar. Mais um dia protegido e você vai ver.</string>
     <string name="reminder_evolution_hatchling">Amanhã nasce seu mascote %1$s. Mais um dia protegido.</string>
     <string name="reminder_evolution_adult">Amanhã seu mascote %1$s se forma e entra no seu Bestiário. Quase lá.</string>
+
+    <!-- 3.0 shop (coins, auras, accessories) and year-in-review stories -->
+    <string name="auras_title">Auras</string>
+    <string name="aura_ember">Brasa</string>
+    <string name="aura_ocean">Oceano</string>
+    <string name="aura_violet">Violeta</string>
+    <string name="aura_sakura">Sakura</string>
+    <string name="aura_gold">Ouro</string>
+    <string name="aura_aurora">Aurora</string>
+    <string name="aura_galaxy">Galáxia</string>
+    <string name="aura_prism">Prisma</string>
+    <string name="profile_level_up_snackbar_coins">Nível %1$d! +%2$d moedas</string>
+    <string name="shop_welcome_snackbar">Novidade: a loja! Você tem %1$d moedas para começar.</string>
+    <string name="shop_title">Loja</string>
+    <string name="shop_open_cta">Abrir a loja</string>
+    <string name="shop_how_to_earn">Ganhe moedas a cada dia protegido (+%1$d), nos dias 7, 14 e 21 da sua sequência (+%3$d / +%4$d / +%5$d) e a cada nível (+%2$d).</string>
+    <string name="shop_action_buy">Comprar %1$s</string>
+    <string name="shop_action_equip">Usar</string>
+    <string name="shop_action_unequip">Tirar</string>
+    <string name="shop_action_missing">Faltam %1$d moedas</string>
+    <string name="shop_status_worn">Em uso</string>
+    <string name="shop_status_owned">Seu</string>
+    <string name="wrapped_card_cta_share">Compartilhar meu ano</string>
+    <string name="wrapped_story_cover_eyebrow">Seu ano com Basta!</string>
+    <string name="wrapped_story_cover_body">Menos scroll, mais vida. Veja como foi.</string>
+    <string name="wrapped_story_time_eyebrow">Você recuperou</string>
+    <string name="wrapped_story_time_body">de vida que ia para o feed infinito.</string>
+    <string name="wrapped_story_blocks_eyebrow">O Basta! te tirou</string>
+    <string name="wrapped_story_blocks_body">vezes. Cada uma, uma decisão que você não precisou tomar.</string>
+    <string name="wrapped_story_hour_eyebrow">Sua hora mais perigosa</string>
+    <string name="wrapped_story_hour_body">Quando você mais tentou entrar. O Basta! estava lá.</string>
+    <string name="wrapped_story_streak_eyebrow">Sua melhor sequência</string>
+    <string name="wrapped_story_streak_body_habit">Além do dia 21, quando o hábito se consolida. Agora é seu.</string>
+    <string name="wrapped_story_streak_body_next">A próxima: vá até 21 dias, quando o hábito se consolida.</string>
+    <string name="wrapped_story_bestiary_eyebrow">Seu Bestiário</string>
+    <string name="wrapped_story_bestiary_body">Espécies que se formaram com você.</string>
+    <string name="wrapped_story_bestiary_body_empty">Seu primeiro mascote está a caminho. 21 dias e ele se forma.</string>
+    <string name="wrapped_story_level_body">Seu nível nunca cai. Tudo o que você fez conta.</string>
+    <string name="wrapped_story_invite_cta">Convidar um amigo</string>
+    <string name="wrapped_story_share_eyebrow">Seu ano em um cartão</string>
+    <string name="wrapped_story_share_headline">Compartilhe</string>
+    <string name="wrapped_story_share_body">Com certeza alguém que você conhece também precisa.</string>
+    <plurals name="wrapped_story_time_movies">
+        <item quantity="one">Isso é %1$d filme inteiro.</item>
+        <item quantity="other">Isso são %1$d filmes inteiros.</item>
+    </plurals>
+    <plurals name="wrapped_story_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
 </resources>

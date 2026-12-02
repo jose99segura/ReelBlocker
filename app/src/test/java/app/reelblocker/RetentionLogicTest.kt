@@ -12,31 +12,47 @@ import java.time.LocalDateTime
 /** Pure tests for accessories, the year-in-review window, the weekly timing and the streak freeze. */
 class RetentionLogicTest {
 
-    // ---- Accessories ----
+    // ---- Shop ----
 
     @Test
-    fun accessories_have_unique_ids_and_increasing_levels() {
-        val ids = Accessory.entries.map { it.id }
-        assertEquals(ids.size, ids.toSet().size)
-        val levels = Accessory.entries.map { it.unlockLevel }
-        assertEquals(levels.sorted(), levels)
-        assertTrue(levels.first() >= 2)
+    fun shop_items_have_unique_keys_and_positive_prices() {
+        val all = ShopItem.auras + ShopItem.accessories
+        assertEquals(all.size, all.map { it.key }.toSet().size)
+        assertTrue(all.all { it.price > 0 })
     }
 
     @Test
-    fun both_slots_have_an_early_accessory() {
-        Accessory.Slot.entries.forEach { slot ->
-            assertTrue(Accessory.entries.any { it.slot == slot && it.unlockLevel <= 5 })
-        }
+    fun a_first_item_is_affordable_with_the_welcome_coins() {
+        val cheapest = (ShopItem.auras + ShopItem.accessories).minOf { it.price }
+        assertTrue(cheapest <= Accessories.WELCOME_COINS)
     }
 
     @Test
-    fun unlocked_between_levels() {
-        assertEquals(listOf(Accessory.COFFEE), Accessory.unlockedBetween(1, 2))
-        assertEquals(listOf(Accessory.COFFEE, Accessory.FLOWER), Accessory.unlockedBetween(1, 3))
-        assertTrue(Accessory.unlockedBetween(3, 4).isEmpty())
-        assertEquals(Accessory.COFFEE, Accessory.nextLocked(1))
-        assertNull(Accessory.nextLocked(99))
+    fun streak_milestones_pay_coins() {
+        assertEquals(30, Accessories.milestoneCoins(7))
+        assertEquals(60, Accessories.milestoneCoins(14))
+        assertEquals(120, Accessories.milestoneCoins(21))
+        assertEquals(0, Accessories.milestoneCoins(8))
+    }
+
+    @Test
+    fun hat_anchor_finds_head_between_horns() {
+        // 20x20 figure: two horns at the top corners, head starting lower in the middle.
+        val w = 20; val h = 20
+        val mask = Array(h) { y -> BooleanArray(w) { x ->
+            (y in 2..6 && (x in 3..4 || x in 15..16)) || (y >= 6 && x in 4..15)
+        } }
+        val a = Accessories.hatAnchorFromMask(mask, w, h)
+        assertEquals(6f / h, a.topY, 0.001f)
+        assertEquals(0.45f, a.centerX, 0.06f)
+    }
+
+    @Test
+    fun peak_hour_needs_enough_data() {
+        val few = IntArray(24).also { it[22] = 5 }
+        assertNull(WrappedData.peakHour(few))
+        val many = IntArray(24).also { it[22] = 30; it[9] = 4 }
+        assertEquals(22, WrappedData.peakHour(many))
     }
 
     // ---- Year in review ----

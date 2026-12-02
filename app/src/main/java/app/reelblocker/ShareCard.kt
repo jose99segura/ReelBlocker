@@ -83,7 +83,7 @@ fun buildGraduationShareBitmap(
     // sharing again instead of looking identical to the first one.
     val eyebrow = if (stars >= 2) ctx.getString(R.string.share_card_eyebrow_stars, stars)
         else ctx.getString(R.string.share_card_eyebrow)
-    drawCardBase(ctx, canvas, accent, species, MascotLevel.ADULT, eyebrow, accessories = Accessories.equipped(ctx))
+    drawCardBase(ctx, canvas, accent, species, MascotLevel.ADULT, eyebrow, worn = Accessories.worn(ctx))
     drawHeadlineCaption(
         canvas,
         ctx.getString(R.string.share_card_days, daysReached),
@@ -112,7 +112,7 @@ fun buildStatsShareBitmap(
     val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val accent = species.accentTint
-    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_stats_eyebrow), accessories = Accessories.equipped(ctx))
+    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_stats_eyebrow), worn = Accessories.worn(ctx))
     drawHeadlineCaption(
         canvas,
         formatTimeSaved(lifetimeBlocks * Stats.SECONDS_PER_BLOCK),
@@ -165,7 +165,7 @@ fun buildFounderShareBitmap(
     val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val accent = species.accentTint
-    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_founder_eyebrow), accessories = Accessories.equipped(ctx))
+    drawCardBase(ctx, canvas, accent, species, level, ctx.getString(R.string.share_founder_eyebrow), worn = Accessories.worn(ctx))
     drawHeadlineCaption(
         canvas,
         ctx.getString(R.string.share_founder_headline),
@@ -202,21 +202,22 @@ fun buildWrappedShareBitmap(
         ctx, canvas, accent, species, level,
         ctx.getString(R.string.share_wrapped_eyebrow, year),
         showSpeciesName = false,
-        accessories = Accessories.equipped(ctx)
+        worn = Accessories.worn(ctx)
     )
     drawHeadlineCaption(
         canvas,
         formatTimeSaved(lifetimeBlocks * Stats.SECONDS_PER_BLOCK),
-        ctx.resources.getQuantityString(
+        // No graduation yet: "0 species" reads like a failure, so leave it out.
+        if (speciesCollected > 0) ctx.resources.getQuantityString(
             R.plurals.share_wrapped_caption, speciesCollected, profileLevel, speciesCollected
-        )
+        ) else ctx.getString(R.string.share_wrapped_caption_no_species, profileLevel)
     )
     drawTwoChips(
         canvas, accent,
         lifetimeBlocks.toString(), ctx.getString(R.string.share_wrapped_blocks_label),
         ctx.getString(R.string.share_card_streak_value, streakRecord), ctx.getString(R.string.share_card_stat_streak_label)
     )
-    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_WRAPPED)
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_WRAPPED, showQr = false)
     return bmp
 }
 
@@ -235,7 +236,7 @@ private fun drawCardBase(
     level: MascotLevel,
     eyebrowText: String,
     showSpeciesName: Boolean = true,
-    accessories: List<Accessory> = emptyList()
+    worn: Accessories.Worn? = null
 ) {
     val accentInt = accent.toArgb()
     val glowCy = 630f
@@ -274,28 +275,53 @@ private fun drawCardBase(
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); letterSpacing = 0.24f
         }
     )
-    canvas.drawCircle(
+    // Thin ring frames a bare mascot; with an aura it would only add a hard circle.
+    if (worn?.aura == null) canvas.drawCircle(
         CARD_CX, glowCy, 340f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE; strokeWidth = 3f; color = accent.copy(alpha = 0.55f).toArgb()
         }
     )
     val mascotPx = 600
+    // Equipped aura glows behind the mascot, over the default glow.
+    val spriteRes = species.spriteRes(level)
+    worn?.aura?.let { drawAuraStatic(canvas, it, CARD_CX, glowCy, 470f, auraGlowMask(ctx, spriteRes), mascotPx.toFloat()) }
     val mascot = renderMascotBitmap(ctx, species, level, mascotPx)
-    canvas.drawBitmap(mascot, CARD_CX - mascotPx / 2f, glowCy - mascotPx / 2f, null)
-    mascot.recycle()
-    // Same placement as MascotCanvas: head item on top, held item bottom-right.
-    val emojiPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER; textSize = mascotPx * 0.26f
-    }
+    val mascotLeft = CARD_CX - mascotPx / 2f
     val mascotTop = glowCy - mascotPx / 2f
-    accessories.forEach { acc ->
-        when (acc.slot) {
-            Accessory.Slot.HEAD -> canvas.drawText(acc.emoji, CARD_CX, mascotTop + mascotPx * 0.19f, emojiPaint)
-            Accessory.Slot.SIDE -> canvas.drawText(
-                acc.emoji, CARD_CX + mascotPx * 0.37f, mascotTop + mascotPx * 0.85f, emojiPaint
-            )
+    canvas.drawBitmap(mascot, mascotLeft, mascotTop, null)
+    mascot.recycle()
+    // Hat, placed exactly like MascotCanvas does on screen.
+    worn?.hat?.let { hat ->
+        val anchor = Accessories.hatAnchor(ctx, spriteRes)
+        val hatBmp = android.graphics.BitmapFactory.decodeResource(ctx.resources, hat.drawableRes)
+        val hatW = mascotPx * anchor.width * hat.widthFactor
+        val hatH = hatW * hatBmp.height / hatBmp.width
+        val left = mascotLeft + mascotPx * anchor.centerX - hatW / 2f
+        val top = mascotTop + mascotPx * anchor.topY - hatH * (1f - hat.overlap)
+        canvas.drawBitmap(
+            hatBmp, null, RectF(left, top, left + hatW, top + hatH),
+            Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        )
+        hatBmp.recycle()
+    }
+    // Companion beside the mascot, same placement as on screen (glow drawn flat).
+    worn?.companion?.let { comp ->
+        val bmp = android.graphics.BitmapFactory.decodeResource(ctx.resources, comp.drawableRes)
+        val size = mascotPx * 0.36f
+        val left = mascotLeft + mascotPx * 0.72f
+        val top = mascotTop + mascotPx * 0.55f
+        if (comp.effect == Accessory.Effect.WARM_GLOW || comp.effect == Accessory.Effect.SPARKLE) {
+            val glow = if (comp.effect == Accessory.Effect.WARM_GLOW) 0x8CFFB347.toInt() else 0x8CFF8FC8.toInt()
+            canvas.drawCircle(left + size / 2, top + size / 2, size * 0.75f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = RadialGradient(left + size / 2, top + size / 2, size * 0.75f, glow, 0, Shader.TileMode.CLAMP)
+            })
         }
+        val scale = minOf(size / bmp.width, size / bmp.height)
+        val dw = bmp.width * scale; val dh = bmp.height * scale
+        val dl = left + (size - dw) / 2; val dt = top + size - dh
+        canvas.drawBitmap(bmp, null, RectF(dl, dt, dl + dw, dt + dh), Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+        bmp.recycle()
     }
 
     if (!showSpeciesName) return
@@ -362,7 +388,7 @@ private fun drawTwoChips(
 }
 
 /** Lema + tagline + fila con QR al store y CTA "Disponible en Google Play". */
-private fun drawBrandFooter(ctx: Context, canvas: Canvas, campaign: String) {
+private fun drawBrandFooter(ctx: Context, canvas: Canvas, campaign: String, showQr: Boolean = true) {
     canvas.drawText(
         ctx.getString(R.string.share_card_motto), CARD_CX, 1610f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -377,7 +403,27 @@ private fun drawBrandFooter(ctx: Context, canvas: Canvas, campaign: String) {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
         }
     )
-    drawStoreQrRow(ctx, canvas, Invite.storeLink(campaign))
+    if (showQr) drawStoreQrRow(ctx, canvas, Invite.storeLink(campaign)) else drawStoreBadge(ctx, canvas)
+}
+
+/** QR-less footer: app icon + "Get it on Google Play", centred. */
+private fun drawStoreBadge(ctx: Context, canvas: Canvas) {
+    val ctaText = ctx.getString(R.string.share_card_get_on_play)
+    val ctaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = whiteAlpha(235); textAlign = Paint.Align.LEFT; textSize = 40f
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); letterSpacing = 0.02f
+    }
+    val iconSize = 72
+    val icon = appIconRounded(ctx, iconSize, 18f)
+    val advance = if (icon != null) iconSize + 18f else 0f
+    val total = advance + ctaPaint.measureText(ctaText)
+    val startX = CARD_CX - total / 2f
+    val cy = 1770f
+    icon?.let {
+        canvas.drawBitmap(it, startX, cy - iconSize / 2f, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+        it.recycle()
+    }
+    canvas.drawText(ctaText, startX + advance, cy + 14f, ctaPaint)
 }
 
 /**

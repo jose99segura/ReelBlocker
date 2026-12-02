@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -380,6 +381,18 @@ private fun MascotWithRing(
                 .size(220.dp),
             contentAlignment = Alignment.Center
         ) {
+            val accessoriesVersion = Accessories.version.intValue
+            val worn = LocalContext.current.let { c -> remember(accessoriesVersion) { Accessories.worn(c) } }
+            // Equipped aura replaces the default halo; both float with the mascot.
+            if (worn.aura != null) AuraBackdrop(
+                aura = worn.aura,
+                animate = animate,
+                spriteRes = species.spriteRes(level),
+                mascotFraction = 180f / 300f,
+                modifier = Modifier
+                    .requiredSize(300.dp)
+                    .graphicsLayer { translationY = floatY.dp.toPx() - lift.toPx() }
+            ) else
             // Halo místico detrás de la mascota — palpita y flota con ella.
             Canvas(
                 modifier = Modifier
@@ -429,13 +442,12 @@ private fun MascotWithRing(
                         indication = null,
                         onClick = onTap
                     )
-                val accessoriesVersion = Accessories.version.intValue
-                val worn = LocalContext.current.let { c -> remember(accessoriesVersion) { Accessories.equipped(c) } }
                 MascotCanvas(
                     level = currentLevel,
                     species = species,
                     animate = animate,
-                    accessories = worn,
+                    hat = worn.hat,
+                    companion = worn.companion,
                     modifier = mascotModifier
                 )
             }

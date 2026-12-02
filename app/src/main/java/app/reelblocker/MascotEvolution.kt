@@ -14,9 +14,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -119,7 +118,8 @@ fun MascotCanvas(
     sad: Boolean = false,
     species: MascotSpecies = MascotSpecies.CLASICA,
     silhouetteColor: Color? = null,
-    accessories: List<Accessory> = emptyList()
+    hat: Accessory? = null,
+    companion: Accessory? = null
 ) {
     val transition = rememberInfiniteTransition(label = "mascot")
     val breath by transition.animateFloat(
@@ -156,20 +156,54 @@ fun MascotCanvas(
                 .fillMaxSize()
                 .then(if (silhouetteColor != null) Modifier.blur(3.dp) else Modifier)
         )
-        if (silhouetteColor == null) {
+        if (silhouetteColor == null && hat != null) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val spriteRes = species.spriteRes(level)
+            val anchor = remember(spriteRes) { Accessories.hatAnchor(ctx, spriteRes) }
             val box = minOf(maxWidth, maxHeight)
-            val fontSize = with(LocalDensity.current) { (box * 0.26f).toSp() }
-            accessories.forEach { acc ->
-                val (align, dx, dy) = when (acc.slot) {
-                    Accessory.Slot.HEAD -> Triple(Alignment.TopCenter, 0.dp, -box * 0.06f)
-                    Accessory.Slot.SIDE -> Triple(Alignment.BottomEnd, box * 0.02f, -box * 0.08f)
-                }
-                Text(
-                    text = acc.emoji,
-                    fontSize = fontSize,
-                    modifier = Modifier.align(align).offset(dx, dy)
+            val hatW = box * anchor.width * hat.widthFactor
+            val hatPainter = painterResource(hat.drawableRes)
+            val ratio = hatPainter.intrinsicSize.let { if (it.width > 0f) it.height / it.width else 0.8f }
+            val hatH = hatW * ratio
+            val hatX = box * anchor.centerX - hatW / 2
+            val hatY = box * anchor.topY - hatH * (1f - hat.overlap)
+            // Soft contact shadow where the hat meets the head, so it sits on it
+            // instead of floating like a sticker.
+            androidx.compose.foundation.Canvas(
+                Modifier
+                    .align(Alignment.TopStart)
+                    .offset(x = hatX + hatW * 0.12f, y = hatY + hatH * 0.78f)
+                    .size(width = hatW * 0.76f, height = hatH * 0.26f)
+            ) {
+                drawOval(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        listOf(Color.Black.copy(alpha = 0.28f), Color.Transparent),
+                        center = center, radius = size.width / 2f
+                    )
                 )
             }
+            Image(
+                painter = hatPainter,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                colorFilter = filter,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .offset(x = hatX, y = hatY)
+                    .size(width = hatW, height = hatH)
+            )
+        }
+        // Companion floats at the mascot's side, a little outside its box.
+        if (silhouetteColor == null && companion != null) {
+            val box = minOf(maxWidth, maxHeight)
+            CompanionItem(
+                accessory = companion,
+                animate = animate,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .offset(x = box * 0.72f, y = box * 0.55f)
+                    .size(box * 0.36f)
+            )
         }
     }
 }

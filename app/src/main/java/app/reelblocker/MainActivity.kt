@@ -222,6 +222,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     // tras consumir una graduación, nunca a la vez que la ceremonia del día 21.
     var levelUp by remember { mutableStateOf<Profile.LevelUp?>(null) }
     var freezeNoticeTick by remember { mutableIntStateOf(0) }
+    var welcomeCoinsTick by remember { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // ── Lógica de racha / protección (UNIVERSAL, no depende del tab activo) ──
@@ -252,6 +253,8 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
                 Streak.setProtectingSeen(ctx, nowProtecting)
                 pendingGraduation = Collection.pendingGraduation(ctx)
                 if (pendingGraduation == null) levelUp = Profile.pendingLevelUp(ctx)
+                // Pays coins for new levels; the very first call is the welcome grant.
+                if (Accessories.syncLevelCoins(ctx) == Accessories.WELCOME_COINS && levelUp == null) welcomeCoinsTick++
                 StreakWidget.refresh(ctx)
             }
         }
@@ -268,6 +271,11 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         }
     }
 
+    LaunchedEffect(welcomeCoinsTick) {
+        if (welcomeCoinsTick == 0) return@LaunchedEffect
+        snackbarHostState.showSnackbar(ctx.getString(R.string.shop_welcome_snackbar, Accessories.WELCOME_COINS))
+    }
+
     LaunchedEffect(freezeNoticeTick) {
         if (freezeNoticeTick == 0) return@LaunchedEffect
         snackbarHostState.showSnackbar(ctx.getString(R.string.streak_freeze_used_snackbar))
@@ -276,18 +284,13 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     // Subidas normales → snackbar discreto; las de rango → RankUpSheet (abajo).
     LaunchedEffect(levelUp) {
         val lu = levelUp ?: return@LaunchedEffect
-        // New accessories from this level-up: wear each one whose slot is free.
-        val unlocked = Accessory.unlockedBetween(lu.fromLevel, lu.toLevel)
-        unlocked.forEach { Accessories.wearIfSlotEmpty(ctx, it) }
         if (lu.isRankUp) return@LaunchedEffect
         Profile.markLevelSeen(ctx, lu.toLevel)
-        val newest = unlocked.maxByOrNull { it.unlockLevel }
         snackbarHostState.showSnackbar(
-            if (newest != null) ctx.getString(
-                R.string.profile_level_up_snackbar_accessory,
-                lu.toLevel, newest.emoji, ctx.getString(newest.nameRes)
+            ctx.getString(
+                R.string.profile_level_up_snackbar_coins,
+                lu.toLevel, (lu.toLevel - lu.fromLevel) * Accessories.COINS_PER_LEVEL
             )
-            else ctx.getString(R.string.profile_level_up_snackbar, lu.toLevel)
         )
         levelUp = null
     }
@@ -349,6 +352,13 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
                 },
                 nextFreeSpecies = Collection.currentSpecies(ctx)
             )
+        }
+
+        if (ShopNav.open) {
+            ShopScreen(onClose = { ShopNav.open = false })
+        }
+        WrappedNav.data?.let { data ->
+            WrappedStories(data = data, onClose = { WrappedNav.data = null })
         }
 
         // Celebración día 21 — sustituye al GraduationDialog modal. Se renderiza
@@ -480,7 +490,15 @@ private fun HomeScreen(
     val founderDaysLeft = remember(refreshKey) { FounderCountdown.daysLeft(System.currentTimeMillis()) }
     var showFounderNotice by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isFounderNoticeVisible(ctx)) }
     var showWrapped by remember(refreshKey) { mutableStateOf(YearWrapped.isVisible(ctx)) }
-    val wrappedScope = rememberCoroutineScope()
+    // Opened from the "your year is ready" notification: go straight to the stories.
+    LaunchedEffect(Unit) {
+        val act = ctx as? Activity
+        val year = YearWrapped.currentYear()
+        if (act?.intent?.getBooleanExtra(Reminders.EXTRA_OPEN_WRAPPED, false) == true && year != null) {
+            act.intent.removeExtra(Reminders.EXTRA_OPEN_WRAPPED)
+            WrappedNav.data = WrappedData.read(ctx, year)
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -589,20 +607,7 @@ private fun HomeScreen(
             if (showWrapped && wrappedYear != null) {
                 YearWrappedCard(
                     year = wrappedYear,
-                    onShare = {
-                        wrappedScope.launch {
-                            shareWrappedImage(
-                                ctx = ctx,
-                                species = Collection.currentSpecies(ctx),
-                                level = streakState.level,
-                                year = wrappedYear,
-                                lifetimeBlocks = Stats.lifetimeBlocks(ctx),
-                                streakRecord = streakState.record,
-                                profileLevel = Profile.current(ctx).level,
-                                speciesCollected = Collection.uniqueCount(ctx)
-                            )
-                        }
-                    },
+                    onShare = { WrappedNav.data = WrappedData.read(ctx, wrappedYear) },
                     onDismiss = {
                         YearWrapped.dismiss(ctx)
                         showWrapped = false

@@ -138,6 +138,15 @@ section{padding:72px 0}
 .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:1.2rem;margin-bottom:14px;box-shadow:0 8px 18px -8px var(--accent)}
 .steps p,.cards p{color:var(--muted);margin:0}
 @media (max-width:820px){.steps ol{grid-template-columns:1fr}}
+/* app screenshots */
+.shot-row{list-style:none;padding:8px 4px 18px;margin:30px 0 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.shot-row figure{margin:0;text-align:center}
+.shot{border-radius:30px;padding:7px;background:#05060a;box-shadow:0 24px 48px -22px rgba(5,6,20,.6),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .2s}
+.shot img{display:block;width:100%;height:auto;border-radius:24px}
+.shot-row li:nth-child(odd) .shot{transform:translateY(14px)}
+.shot-row li:hover .shot{transform:translateY(-4px)}
+.shot-row figcaption{font-size:.9rem;font-weight:600;color:var(--muted);margin-top:24px;text-wrap:balance}
+@media (max-width:820px){.shot-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-16px;margin-right:-16px;padding:8px 16px 18px}.shot-row li{flex:0 0 62%;scroll-snap-align:center}.shot-row li:nth-child(odd) .shot{transform:none}}
 /* mascot */
 .mascot>.wrap{background:linear-gradient(180deg,var(--bg2),transparent);border:1px solid var(--line);border-radius:36px;padding:56px 20px}
 .mascot h2,.mascot>.wrap>.sec-lede{text-align:center;margin-left:auto;margin-right:auto}

@@ -90,6 +90,7 @@ function appSchema(c) {
     downloadUrl: SITE.playBase,
     installUrl: SITE.playBase,
     image: abs('/img/icon-512.png'),
+    screenshot: SHOT_FILES.map((f) => abs(`/img/shots/${f}.webp`)),
     inLanguage: LANGS,
     author: { '@id': PERSON_ID },
     publisher: { '@id': ORG_ID },
@@ -125,6 +126,25 @@ const THEME_LABEL = { en: 'Switch light/dark mode', es: 'Cambiar modo claro/oscu
 // Runs in <head> before first paint so a stored choice never flashes.
 const THEME_BOOT = "try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}";
 const THEME_TOGGLE = "document.querySelector('.theme').addEventListener('click',function(){var d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})";
+
+// ---------- app screenshots (real captures, Spanish UI) ----------
+const SHOTS = {
+  en: { h2: 'A look inside the app', note: 'Screenshots from the Spanish version. The app is available in English, Spanish, French, German, Italian and Portuguese.', items: ['Your streak and your mascot, front and centre', 'The Journal: every Reel and Short you skipped', 'The Bestiary: the species you have collected', 'Day 21: your mascot graduates'] },
+  es: { h2: 'Así es la app por dentro', note: '', items: ['Tu racha y tu mascota, lo primero que ves', 'El Diario: cada Reel y Short que te has saltado', 'El Bestiario: las especies que has coleccionado', 'Día 21: tu mascota se gradúa'] },
+  fr: { h2: 'L’appli en images', note: 'Captures de la version espagnole. L’appli existe en français, anglais, espagnol, allemand, italien et portugais.', items: ['Ta série et ta mascotte, en premier', 'Le Journal : chaque Reel et Short évité', 'Le Bestiaire : les espèces collectionnées', 'Jour 21 : ta mascotte est diplômée'] },
+  de: { h2: 'So sieht die App aus', note: 'Screenshots der spanischen Version. Die App gibt es auf Deutsch, Englisch, Spanisch, Französisch, Italienisch und Portugiesisch.', items: ['Deine Serie und dein Maskottchen auf einen Blick', 'Das Tagebuch: jedes übersprungene Reel und Short', 'Das Bestiarium: deine gesammelten Arten', 'Tag 21: dein Maskottchen schließt ab'] },
+  it: { h2: 'Com’è l’app dentro', note: 'Screenshot della versione spagnola. L’app è disponibile in italiano, inglese, spagnolo, francese, tedesco e portoghese.', items: ['La tua serie e la tua mascotte, in primo piano', 'Il Diario: ogni reel e Short che hai saltato', 'Il Bestiario: le specie che hai collezionato', 'Giorno 21: la tua mascotte si diploma'] },
+  pt: { h2: 'Como é o app por dentro', note: 'Capturas da versão em espanhol. O app está disponível em português, inglês, espanhol, francês, alemão e italiano.', items: ['Sua sequência e seu mascote em destaque', 'O Diário: cada Reel e Short que você pulou', 'O Bestiário: as espécies que você colecionou', 'Dia 21: seu mascote se forma'] },
+};
+// Label in front of a statistic's citation (ui.source is the footer's "source code" link).
+const SOURCE_LABEL = { en: 'Source', es: 'Fuente', fr: 'Source', de: 'Quelle', it: 'Fonte', pt: 'Fonte' };
+const SHOT_FILES = ['home', 'journal', 'collection', 'graduation'];
+
+function shotsSection(c) {
+  const t = SHOTS[c.lang];
+  const items = SHOT_FILES.map((f, i) => `<li><figure><div class="shot"><img src="/img/shots/${f}.webp" width="420" height="943" alt="${esc(t.items[i])}" loading="lazy" decoding="async"></div><figcaption>${esc(t.items[i])}</figcaption></figure></li>`).join('');
+  return `<section class="shots" aria-labelledby="shots-h"><div class="wrap"><h2 id="shots-h" class="center">${esc(t.h2)}</h2><ul class="shot-row">${items}</ul>${t.note ? `<p class="small center">${esc(t.note)}</p>` : ''}</div></section>`;
+}
 
 // ---------- shared chrome ----------
 function playBadge(c, campaign, extraClass = '') {
@@ -246,7 +266,7 @@ function homePage(c) {
   const h = c.home;
   const key = 'home';
   const stats = h.problem.stats
-    .map((s) => `<div class="stat"><p class="stat-v">${esc(s.value)}</p><p class="stat-l">${s.label}</p><p class="stat-s">${esc(c.ui.source)}: <a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a></p></div>`)
+    .map((s) => `<div class="stat"><p class="stat-v">${esc(s.value)}</p><p class="stat-l">${s.label}</p><p class="stat-s">${esc(SOURCE_LABEL[c.lang])}: <a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a></p></div>`)
     .join('');
   const steps = h.steps.items.map((s, i) => `<li><span class="num">${i + 1}</span><h3>${esc(s.t)}</h3><p>${s.d}</p></li>`).join('');
   const stageImgs = ['egg', 'cracking', 'hatchling', 'adult']
@@ -284,6 +304,8 @@ ${demoPhone(c)}
 <section class="problem"><div class="wrap"><h2>${esc(h.problem.h2)}</h2><p class="sec-lede">${h.problem.text}</p><div class="stats">${stats}</div></div></section>
 
 <section id="how" class="steps"><div class="wrap"><h2>${esc(h.steps.h2)}</h2><ol>${steps}</ol></div></section>
+
+${shotsSection(c)}
 
 <section class="mascot"><div class="wrap">
 <h2>${esc(h.mascot.h2)}</h2><p class="sec-lede">${h.mascot.text}</p>

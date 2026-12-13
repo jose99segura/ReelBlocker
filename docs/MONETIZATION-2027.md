@@ -1,5 +1,7 @@
 # Monetization plan 2027
 
+> **Update 2026-12-13 — cutoff moved again, to 2027-01-15.** Reason: the subscription should launch together with a big update (new creatures + social features to beat the dopamine loop, see `SOCIAL-2027.md`), so the 19,99 €/year has something new behind it. The paywall banner, countdown, reminders and bastareels.com now announce that. Every date below that says 2026-12-15 now means 2027-01-15. **Needs an app release live before 2026-12-15 00:00 UTC**: installed 3.0 builds still flip to subscription on the old date.
+>
 > **Update 2026-12-02 — cutoff moved to 2026-12-15** (the day the subscription version ships); every "2027-01-01" below now means 2026-12-15.
 >
 > **Update 2026-12-02 — final prices:** from 2027-01-01 Pro is **subscription only: 19,99 €/year

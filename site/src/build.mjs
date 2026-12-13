@@ -44,7 +44,7 @@ function alternates(key) {
 const jsonld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
 // Founder copy is only rendered before the cutoff (the site is rebuilt on deploy).
-const FOUNDER_WINDOW = Date.now() < Date.UTC(2026, 11, 15); // = Premium.FOUNDER_CUTOFF_MS
+const FOUNDER_WINDOW = Date.now() < Date.UTC(2027, 0, 15); // = Premium.FOUNDER_CUTOFF_MS
 
 const ORG_ID = `${SITE.origin}/#organization`;
 const PERSON_ID = `${SITE.origin}/#founder`;
@@ -507,7 +507,7 @@ Key facts (updated ${SITE.updated}):
 - How it works: Android's AccessibilityService recognises the short-video viewer by its on-screen element ids and presses Back (on TikTok it moves you to your profile, because Back does not leave the feed). It does not read message content, posts or images.
 - It does not block the whole app by default. Pro adds an optional per-app "block whole app" switch.
 - Motivation layer: a daily streak and a mascot that hatches from an egg and becomes an adult on day 21; each graduation adds a species to a collection (5 species: 2 free, 3 Pro; more added in updates).
-- Price: the blocker is free forever with no time limit and no ads. Pro until 14 December 2026 (inclusive): Founder Edition, €5.99 one-time, Pro forever. From 15 December 2026 Pro is a subscription only: €19.99/year or €2.99/month (no lifetime option). Founders keep Pro forever.
+- Price: the blocker is free forever with no time limit and no ads. Pro until 14 January 2027 (inclusive): Founder Edition, €5.99 one-time, Pro forever. From 15 January 2027 Pro is a subscription only: €19.99/year or €2.99/month (no lifetime option). Founders keep Pro forever.
 - Privacy: no account, no analytics in the app, no server of its own. Purchases are processed by Google Play and validated by RevenueCat. Source code: ${SITE.github}
 - Rating on Google Play (as of ${SITE.updated}): ${SITE.rating.value}/5 from ${SITE.rating.count} ratings; 1,000+ downloads.
 - Languages: English, Spanish, French, German, Italian, Portuguese.

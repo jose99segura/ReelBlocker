@@ -424,7 +424,7 @@
     <string name="founder_countdown_body">Pro pasará a %2$s/año o %3$s/mes. Consíguelo ahora por %1$s y será tuyo para siempre, sin suscripción.</string>
     <string name="founder_countdown_cta">Hazte Founder · %1$s</string>
     <string name="founder_notice_title">Gracias por ser Founder</string>
-    <string name="founder_notice_body">Desde el %3$s, Pro pasa a %1$s/año o %2$s/mes. Tú eres Founder: lo tienes gratis para siempre, sin suscripción. Si tienes amigos que quieran aprovecharlo, diles que lo consigan antes de enero. ¡Gracias por estar desde el principio!</string>
+    <string name="founder_notice_body">Desde el %3$s, Pro pasa a %1$s/año o %2$s/mes. Tú eres Founder: lo tienes gratis para siempre, sin suscripción. Si tienes amigos que quieran aprovecharlo, diles que lo consigan antes de esa fecha. ¡Gracias por estar desde el principio!</string>
     <string name="settings_row_founder_share_title">Comparte tu insignia Founder</string>
     <string name="settings_row_founder_share_subtitle">Una tarjeta para tus stories, con tu mascota</string>
 
@@ -528,7 +528,7 @@
     <string name="cd_paywall_close">Cerrar</string>
 
     <string name="paywall_founder_banner_title">Edición Founder</string>
-    <string name="paywall_founder_banner_body">Desde el %1$s: %2$s/año o %3$s/mes. Hazte Founder hoy por %4$s, para siempre.</string>
+    <string name="paywall_founder_banner_body">Desde el %1$s: %2$s/año o %3$s/mes. Hazte Founder hoy por %4$s, para siempre. Ese día llega una versión nueva y completa con nuevas criaturas y funciones sociales para combatir la dopamina, y los Founders lo tienen todo.</string>
 
     <!-- Plans from the Founder cutoff (annual + monthly) -->
     <string name="price_per_year">%1$s/año</string>

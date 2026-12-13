@@ -87,17 +87,19 @@ object Premium {
     /**
      * Founder Edition cutoff. Any Pro purchase before this instant marks the
      * user as a permanent Founder (badge in Settings, "Founder · Pro since X").
-     * 1_797_292_800_000L = 2026-12-15 00:00:00 UTC, the day the subscription
-     * version ships (moved from 2027-01-01 on 2026-12-02). Shown in the
-     * paywall, the Home countdown, the Founder notice and the reminders.
+     * 1_799_971_200_000L = 2027-01-15 00:00:00 UTC, the day the big 3.x update
+     * (new creatures + social features) and the subscription ship. Moved from
+     * 2027-01-01 to 2026-12-15 on 2026-12-02 and from there to 2027-01-15 on
+     * 2026-12-13. Shown in the paywall, the Home countdown, the Founder notice
+     * and the reminders.
      */
-    const val FOUNDER_CUTOFF_MS = 1_797_292_800_000L
+    const val FOUNDER_CUTOFF_MS = 1_799_971_200_000L
 
-    /** "15 December" in the device locale, read in UTC like the paywall. */
+    /** "15 January" in the device locale, read in UTC like the paywall. */
     fun cutoffDayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
         dayLabel(FOUNDER_CUTOFF_MS, locale)
 
-    /** The last day the Founder price is on sale ("14 December"). */
+    /** The last day the Founder price is on sale ("14 January"). */
     fun lastFounderDayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
         dayLabel(FOUNDER_CUTOFF_MS - 24L * 60 * 60 * 1000, locale)
 

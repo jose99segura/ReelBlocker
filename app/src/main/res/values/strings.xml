@@ -416,7 +416,7 @@
     <string name="founder_countdown_body">Pro becomes %2$s/year or %3$s/month. Get it now for %1$s and it\'s yours forever, no subscription.</string>
     <string name="founder_countdown_cta">Become a Founder · %1$s</string>
     <string name="founder_notice_title">Thank you for being a Founder</string>
-    <string name="founder_notice_body">From 15 December, Pro becomes %1$s/year or %2$s/month. You\'re a Founder: you keep it free forever, no subscription. If you have friends who want in, tell them to get it before January. Thanks for being here from the start!</string>
+    <string name="founder_notice_body">From 15 December, Pro becomes %1$s/year or %2$s/month. You\'re a Founder: you keep it free forever, no subscription. If you have friends who want in, tell them to get it before then. Thanks for being here from the start!</string>
     <string name="settings_row_founder_share_title">Share your Founder badge</string>
     <string name="settings_row_founder_share_subtitle">A card for your stories, with your mascot</string>
 
@@ -520,7 +520,7 @@
     <string name="cd_paywall_close">Close</string>
 
     <string name="paywall_founder_banner_title">Founder Edition</string>
-    <string name="paywall_founder_banner_body">From %1$s: %2$s/year or %3$s/month. Become a Founder today for %4$s, forever.</string>
+    <string name="paywall_founder_banner_body">From %1$s: %2$s/year or %3$s/month. Become a Founder today for %4$s, forever. On that day a major new version arrives with new creatures and social features to beat the dopamine loop, and Founders get everything.</string>
 
     <!-- Plans from the Founder cutoff (annual + monthly) -->
     <string name="price_per_year">%1$s/year</string>

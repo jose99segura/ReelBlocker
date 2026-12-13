@@ -906,7 +906,11 @@ internal fun isAccessibilityEnabled(ctx: Context): Boolean {
     // sistema y evitamos un falso negativo temporal.
     val prefs = ctx.getSharedPreferences("reelblocker_prefs", Context.MODE_PRIVATE)
     if (!prefs.contains(BlockerService.KEY_SERVICE_CONNECTED)) return true
-    if (prefs.getBoolean(BlockerService.KEY_SERVICE_CONNECTED, false)) return true
+    if (prefs.getBoolean(BlockerService.KEY_SERVICE_CONNECTED, false)) {
+        // "Connected" is only written on connect/unbind, so a hard kill leaves it
+        // stuck at true. A stopped heartbeat is how we tell the service is dead.
+        return !HealthCheck.isServiceHeartbeatStale(ctx)
+    }
     val disconnectedMs = prefs.getLong(BlockerService.KEY_SERVICE_DISCONNECTED_MS, 0L)
     if (disconnectedMs == 0L) return false
     val now = android.os.SystemClock.elapsedRealtime()

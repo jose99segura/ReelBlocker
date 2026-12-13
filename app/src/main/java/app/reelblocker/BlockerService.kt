@@ -2,6 +2,8 @@ package app.reelblocker
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
@@ -117,6 +119,11 @@ class BlockerService : AccessibilityService() {
         // servicio en este tiempo. Pasado este margen, el proceso principal
         // considera la protección caída aunque el registro siga activo.
         internal const val SERVICE_GRACE_MS = 30_000L
+        // Liveness beat (SystemClock.uptimeMillis). onUnbind only runs on an
+        // orderly shutdown; a hard kill leaves KEY_SERVICE_CONNECTED stuck at
+        // true. A stale beat is what exposes that (see HealthCheck.isHeartbeatStale).
+        internal const val KEY_SERVICE_HEARTBEAT = "service_heartbeat_uptime_ms"
+        private const val HEARTBEAT_INTERVAL_MS = 60_000L
 
         // How often, at most, the service itself ticks the daily streak.
         private const val STREAK_TICK_INTERVAL_MS = 60L * 60 * 1000
@@ -149,6 +156,18 @@ class BlockerService : AccessibilityService() {
     private var lastHealthCheck = 0L
     // Last time the service ticked the streak (elapsedRealtime).
     private var lastStreakTick = 0L
+    // When lastReelsPackage was set (elapsedRealtime); lets the latch expire.
+    private var lastReelsMarkedAt = 0L
+
+    private val heartbeatHandler = Handler(Looper.getMainLooper())
+    private val heartbeat = object : Runnable {
+        override fun run() {
+            getSharedPreferences("reelblocker_prefs", MODE_PRIVATE).edit()
+                .putLong(KEY_SERVICE_HEARTBEAT, SystemClock.uptimeMillis())
+                .apply()
+            heartbeatHandler.postDelayed(this, HEARTBEAT_INTERVAL_MS)
+        }
+    }
 
     /**
      * Log verbose solo en builds debug. El lambda evita construir el string
@@ -168,6 +187,8 @@ class BlockerService : AccessibilityService() {
             .putLong(KEY_SERVICE_DISCONNECTED_MS, 0L)
             .apply()
         Log.d(TAG, "==> Servicio CONECTADO  pantalla=${displayWidth}x${displayHeight}")
+        heartbeatHandler.removeCallbacks(heartbeat)
+        heartbeat.run()
         tickStreakIfProtecting()
     }
 
@@ -373,14 +394,17 @@ class BlockerService : AccessibilityService() {
             return
         }
 
-        if (lastReelsPackage == pkg) {
+        if (DetectionLogic.isStillLatched(lastReelsPackage, pkg, lastReelsMarkedAt, now)) {
             logv { "Ya marcado dentro de Reels en $pkg, no repito back" }
             return
         }
 
         Log.d(TAG, "DETECTADO Reels/Shorts en $pkg por id: $matchedId -> back")
         lastReelsPackage = pkg
-        triggerBack(pkg)
+        lastReelsMarkedAt = now
+        // If no action was taken (anti-bounce, or the system refused it) do not
+        // stay latched: the next event must be allowed to try again.
+        if (!triggerBack(pkg)) lastReelsPackage = null
     }
 
     private fun handleReelsAbsent(pkg: String) {
@@ -668,11 +692,12 @@ class BlockerService : AccessibilityService() {
         return null
     }
 
-    private fun triggerBack(pkg: String) {
+    /** Returns true if the exit action was performed. */
+    private fun triggerBack(pkg: String): Boolean {
         val now = SystemClock.elapsedRealtime()
         if (now - lastActionTime < MIN_INTERVAL_MS) {
             logv { "Anti-rebote: ignorando" }
-            return
+            return false
         }
         lastActionTime = now
         // En TikTok el BACK no saca del feed (lo interpreta como "video
@@ -685,6 +710,7 @@ class BlockerService : AccessibilityService() {
             HealthCheck.recordBlock(this)
             bubble.show()
         }
+        return ok
     }
 
     /**
@@ -766,9 +792,15 @@ class BlockerService : AccessibilityService() {
             .putBoolean(KEY_SERVICE_CONNECTED, false)
             .putLong(KEY_SERVICE_DISCONNECTED_MS, SystemClock.elapsedRealtime())
             .apply()
+        heartbeatHandler.removeCallbacks(heartbeat)
         bubble.dismiss()
         HealthCheck.notifyProtectionOff(this)
         return super.onUnbind(intent)
+    }
+
+    override fun onDestroy() {
+        heartbeatHandler.removeCallbacks(heartbeat)
+        super.onDestroy()
     }
 
     override fun onInterrupt() {

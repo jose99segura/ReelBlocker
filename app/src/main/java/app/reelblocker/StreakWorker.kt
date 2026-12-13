@@ -7,6 +7,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import kotlinx.coroutines.delay
 import java.util.concurrent.TimeUnit
 
 /**
@@ -40,6 +41,16 @@ class StreakWorker(
             StreakWidget.refresh(ctx)
         } else {
             Log.d(TAG, "doWork: no protegiendo → no-op")
+        }
+        // Service that is switched on in Settings but stopped beating: the system
+        // killed it silently. Re-check after a pause so a service that Android is
+        // just rebinding is not reported.
+        if (isAccessibilityRegistered(ctx) && HealthCheck.isServiceHeartbeatStale(ctx)) {
+            delay(15_000L)
+            if (HealthCheck.isServiceHeartbeatStale(ctx)) {
+                Log.d(TAG, "doWork: servicio sin latido → aviso")
+                HealthCheck.notifyServiceDeadIfNeeded(ctx)
+            }
         }
         // Founder-deadline and evolution reminders ride on this 6-hourly run.
         Reminders.check(ctx)

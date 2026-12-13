@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -44,6 +45,12 @@ object HealthCheck {
     private const val KEY_EVER_BLOCKED = "health_ever_blocked"
     private const val KEY_BREAKAGE_NOTIFIED_MS = "health_breakage_notified_ms"
     private const val KEY_SUPPRESS_OFF_UNTIL_MS = "health_suppress_off_until_ms"
+    private const val KEY_DEAD_NOTIFIED_MS = "health_dead_notified_ms"
+
+    /** Heartbeat older than this (awake time) with "connected" set ⇒ service died. */
+    const val HEARTBEAT_STALE_MS = 3L * 60 * 1000
+    /** Do not repeat the "service died" notification more often than this. */
+    const val DEAD_RENOTIFY_MS = 12L * 60 * 60 * 1000
 
     /** Sin bloqueos durante esta ventana (con actividad) ⇒ probable rotura. */
     const val BREAKAGE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000
@@ -88,7 +95,51 @@ object HealthCheck {
             nowMs - lastBlockMs >= BREAKAGE_WINDOW_MS &&
             nowMs - lastNotifiedMs >= BREAKAGE_RENOTIFY_MS
 
+    /**
+     * True when the service says it is connected but its heartbeat stopped. This
+     * is the hard-kill case: the system (or an aggressive battery manager) killed
+     * the process without calling onUnbind, so the "connected" flag is stuck at
+     * true and nothing else would ever notice. Times are [SystemClock.uptimeMillis]
+     * on purpose: it stops while the phone sleeps, so a long sleep is not mistaken
+     * for a dead service. After a reboot uptime restarts below the stored value,
+     * which gives a negative age and is treated as "not stale".
+     */
+    fun isHeartbeatStale(
+        connected: Boolean,
+        heartbeatUptimeMs: Long,
+        nowUptimeMs: Long
+    ): Boolean {
+        if (!connected || heartbeatUptimeMs <= 0L) return false
+        return nowUptimeMs - heartbeatUptimeMs > HEARTBEAT_STALE_MS
+    }
+
+    fun shouldNotifyServiceDead(lastNotifiedMs: Long, nowMs: Long): Boolean =
+        nowMs - lastNotifiedMs >= DEAD_RENOTIFY_MS || lastNotifiedMs > nowMs
+
     // ---- Disparadores ----
+
+    /** Reads the heartbeat the service writes and applies [isHeartbeatStale]. */
+    fun isServiceHeartbeatStale(ctx: Context): Boolean {
+        val p = prefs(ctx)
+        return isHeartbeatStale(
+            connected = p.getBoolean(BlockerService.KEY_SERVICE_CONNECTED, false),
+            heartbeatUptimeMs = p.getLong(BlockerService.KEY_SERVICE_HEARTBEAT, 0L),
+            nowUptimeMs = SystemClock.uptimeMillis()
+        )
+    }
+
+    /**
+     * Tells the user the service died silently, at most once per
+     * [DEAD_RENOTIFY_MS]. Reuses the "protection off" notification: the fix on
+     * their side is the same (open the app, re-enable, exempt from battery).
+     */
+    fun notifyServiceDeadIfNeeded(ctx: Context) {
+        val p = prefs(ctx)
+        val now = System.currentTimeMillis()
+        if (!shouldNotifyServiceDead(p.getLong(KEY_DEAD_NOTIFIED_MS, 0L), now)) return
+        p.edit().putLong(KEY_DEAD_NOTIFIED_MS, now).apply()
+        notifyProtectionOff(ctx)
+    }
 
     /**
      * Llamar desde el servicio cuando ve actividad de IG/YT (el caller debe

@@ -60,6 +60,48 @@ class HealthCheckLogicTest {
         )
     }
 
+    // ---- Heartbeat (service killed without onUnbind) ----
+
+    private val minute = 60_000L
+
+    @Test
+    fun latido_reciente_no_es_servicio_muerto() {
+        assertFalse(HealthCheck.isHeartbeatStale(true, 1_000_000L, 1_000_000L + minute))
+    }
+
+    @Test
+    fun latido_viejo_con_servicio_conectado_es_servicio_muerto() {
+        assertTrue(
+            HealthCheck.isHeartbeatStale(
+                true, 1_000_000L, 1_000_000L + HealthCheck.HEARTBEAT_STALE_MS + 1
+            )
+        )
+    }
+
+    @Test
+    fun servicio_desconectado_ordenadamente_no_cuenta_como_muerto() {
+        assertFalse(HealthCheck.isHeartbeatStale(false, 1_000_000L, 1_000_000L + 60 * minute))
+    }
+
+    @Test
+    fun sin_latido_registrado_no_se_asume_muerto() {
+        // Service from an older build, or not beating yet.
+        assertFalse(HealthCheck.isHeartbeatStale(true, 0L, 60 * minute))
+    }
+
+    @Test
+    fun tras_reinicio_el_uptime_baja_y_no_se_asume_muerto() {
+        assertFalse(HealthCheck.isHeartbeatStale(true, 500 * minute, 2 * minute))
+    }
+
+    @Test
+    fun aviso_de_servicio_muerto_se_limita_por_ventana() {
+        val t = 1_000_000_000_000L
+        assertTrue(HealthCheck.shouldNotifyServiceDead(0L, t))
+        assertFalse(HealthCheck.shouldNotifyServiceDead(t - 60 * minute, t))
+        assertTrue(HealthCheck.shouldNotifyServiceDead(t - HealthCheck.DEAD_RENOTIFY_MS, t))
+    }
+
     @Test
     fun reavisa_pasada_la_ventana_de_renotificacion() {
         assertTrue(

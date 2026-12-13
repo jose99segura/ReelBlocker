@@ -142,7 +142,7 @@ export default {
         badge: 'Edición Founder',
         title: 'Pro',
         price: '5,99 € una vez',
-        sub: 'hasta el 14 dic 2026 – Pro para siempre',
+        sub: 'hasta el 14 ene 2027 – Pro para siempre',
         items: [
           'Bloquea también los Reels de Facebook',
           'Tres especies más, y todas las que vengan',

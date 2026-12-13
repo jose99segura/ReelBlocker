@@ -142,7 +142,7 @@ export default {
         badge: 'Founder Edition',
         title: 'Pro',
         price: '5,99 € einmalig',
-        sub: 'bis 14.12.2026 – Pro für immer',
+        sub: 'bis 14.01.2027 – Pro für immer',
         items: [
           'Auch Facebook Reels blockieren',
           'Drei weitere Arten, plus alle künftigen',

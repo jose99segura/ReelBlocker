@@ -98,7 +98,7 @@ function appSchema(c) {
     offers: [
       { '@type': 'Offer', name: 'Basta! (free)', price: '0', priceCurrency: 'EUR', category: 'free' },
       ...(FOUNDER_WINDOW
-        ? [{ '@type': 'Offer', name: 'Basta! Pro – Founder Edition (one-time)', price: '5.99', priceCurrency: 'EUR', priceValidUntil: '2026-12-14' }]
+        ? [{ '@type': 'Offer', name: 'Basta! Pro – Founder Edition (one-time)', price: '5.99', priceCurrency: 'EUR', priceValidUntil: '2027-01-14' }]
         : [
             { '@type': 'Offer', name: 'Basta! Pro – yearly', price: '19.99', priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: '19.99', priceCurrency: 'EUR', billingDuration: 'P1Y' } },
             { '@type': 'Offer', name: 'Basta! Pro – monthly', price: '2.99', priceCurrency: 'EUR', priceSpecification: { '@type': 'UnitPriceSpecification', price: '2.99', priceCurrency: 'EUR', billingDuration: 'P1M' } },

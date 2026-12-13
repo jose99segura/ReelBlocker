@@ -142,7 +142,7 @@ export default {
         badge: 'Founder Edition',
         title: 'Pro',
         price: '€5.99 once',
-        sub: 'until 14 Dec 2026 – Pro forever',
+        sub: 'until 14 Jan 2027 – Pro forever',
         items: [
           'Block Facebook Reels too',
           'Three more species, plus every future one',

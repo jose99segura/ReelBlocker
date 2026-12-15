@@ -1,0 +1,530 @@
+Activity Resolver Table:
+  Schemes:
+      genericidp:
+        4d6f642 com.backtolife.app/com.google.firebase.auth.internal.GenericIdpActivity filter 6883d9e
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "genericidp"
+          Authority: "firebase.auth": -1
+          Path: "PatternMatcher{LITERAL: /}"
+      recaptcha:
+        79b2653 com.backtolife.app/com.google.firebase.auth.internal.RecaptchaActivity filter fc907f
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "recaptcha"
+          Authority: "firebase.auth": -1
+          Path: "PatternMatcher{LITERAL: /}"
+      leoduaso:
+        3765ee2 com.backtolife.app/.MainActivity filter 832ca20
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "leoduaso"
+          Authority: "open": -1
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        3765ee2 com.backtolife.app/.MainActivity filter 92cc523
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+      android.appwidget.action.APPWIDGET_CONFIGURE:
+        320e83a com.backtolife.app/.HomeWidgetConfigureActivity filter bf5ffd9
+          Action: "android.appwidget.action.APPWIDGET_CONFIGURE"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.intent.action.BATTERY_OKAY:
+        78a4a43 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter b1cfb50
+          Action: "android.intent.action.BATTERY_OKAY"
+          Action: "android.intent.action.BATTERY_LOW"
+      android.intent.action.ACTION_POWER_DISCONNECTED:
+        c9d73f2 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 6693d13
+          Action: "android.intent.action.ACTION_POWER_DISCONNECTED"
+          Action: "android.intent.action.ACTION_POWER_CONNECTED"
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        2a49d25 com.backtolife.app/androidx.profileinstaller.ProfileInstallReceiver filter ead2081
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      android.intent.action.DEVICE_STORAGE_LOW:
+        b5438c0 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter fc99149
+          Action: "android.intent.action.DEVICE_STORAGE_LOW"
+          Action: "android.intent.action.DEVICE_STORAGE_OK"
+      android.net.conn.CONNECTIVITY_CHANGE:
+        a6d9f9 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy filter a8d4a4e
+          Action: "android.net.conn.CONNECTIVITY_CHANGE"
+      android.intent.action.DEVICE_STORAGE_OK:
+        b5438c0 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter fc99149
+          Action: "android.intent.action.DEVICE_STORAGE_LOW"
+          Action: "android.intent.action.DEVICE_STORAGE_OK"
+      com.amazon.inapp.purchasing.NOTIFY:
+        d74cf31 com.backtolife.app/com.amazon.device.iap.ResponseReceiver filter 377bd5a
+          Action: "com.amazon.inapp.purchasing.NOTIFY"
+      EXTRA_CHOSEN_COMPONENT:
+        e344b6 com.backtolife.app/dev.fluttercommunity.plus.share.SharePlusPendingIntent filter 5ab74e4
+          Action: "EXTRA_CHOSEN_COMPONENT"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        2a49d25 com.backtolife.app/androidx.profileinstaller.ProfileInstallReceiver filter 3493b8b
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      com.google.android.c2dm.intent.RECEIVE:
+        445de63 com.backtolife.app/io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingReceiver filter e2e1077
+          Action: "com.google.android.c2dm.intent.RECEIVE"
+        f94c124 com.backtolife.app/com.google.firebase.iid.FirebaseInstanceIdReceiver filter 3f66d4d
+          Action: "com.google.android.c2dm.intent.RECEIVE"
+      android.intent.action.BATTERY_LOW:
+        78a4a43 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter b1cfb50
+          Action: "android.intent.action.BATTERY_OKAY"
+          Action: "android.intent.action.BATTERY_LOW"
+      android.intent.action.TIMEZONE_CHANGED:
+        d0add3e com.backtolife.app/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 120976f
+          Action: "android.intent.action.TIMEZONE_CHANGED"
+          Action: "android.intent.action.TIME_SET"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.intent.action.TIME_SET:
+        d0add3e com.backtolife.app/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 120976f
+          Action: "android.intent.action.TIMEZONE_CHANGED"
+          Action: "android.intent.action.TIME_SET"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      androidx.profileinstaller.action.SKIP_FILE:
+        2a49d25 com.backtolife.app/androidx.profileinstaller.ProfileInstallReceiver filter ed4e468
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        2a49d25 com.backtolife.app/androidx.profileinstaller.ProfileInstallReceiver filter 4645526
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      android.intent.action.BOOT_COMPLETED:
+        d0add3e com.backtolife.app/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 120976f
+          Action: "android.intent.action.TIMEZONE_CHANGED"
+          Action: "android.intent.action.TIME_SET"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.intent.action.ACTION_POWER_CONNECTED:
+        c9d73f2 com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 6693d13
+          Action: "android.intent.action.ACTION_POWER_DISCONNECTED"
+          Action: "android.intent.action.ACTION_POWER_CONNECTED"
+      android.appwidget.action.APPWIDGET_UPDATE:
+        f1b7273 com.backtolife.app/.InstagramHomeView filter ca684c
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+        380f530 com.backtolife.app/.YoutubeHomeView filter 8bdc095
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+        bbd35a9 com.backtolife.app/.TwitterHomeView filter 1b695aa
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+        f9f872e com.backtolife.app/.TiktokHomeView filter 7d3b59b
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+        db0c2cf com.backtolife.app/.FacebookHomeView filter 75bbd38
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+        ab8345c com.backtolife.app/.CustomHomeView filter 706d111
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+        b8a8365 com.backtolife.app/.CustomDarkHomeView filter 5c06276
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:
+        3a420ec com.backtolife.app/androidx.work.impl.diagnostics.DiagnosticsReceiver filter 790f905
+          Action: "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      android.intent.action.MY_PACKAGE_REPLACED:
+        1270ccb com.backtolife.app/androidx.glance.appwidget.MyPackageReplacedReceiver filter bc83002
+          Action: "android.intent.action.MY_PACKAGE_REPLACED"
+      androidx.work.impl.background.systemalarm.UpdateProxies:
+        8fd479f com.backtolife.app/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter 7de7c7c
+          Action: "androidx.work.impl.background.systemalarm.UpdateProxies"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.google.firebase.MESSAGING_EVENT:
+        c254e06 com.backtolife.app/.BlockingFcmService filter a47df14
+          Action: "com.google.firebase.MESSAGING_EVENT"
+          mPriority=1, mOrder=0, mHasStaticPartialTypes=false, mHasDynamicPartialTypes=false
+        eb84492 com.backtolife.app/io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingService filter 40a43bd
+          Action: "com.google.firebase.MESSAGING_EVENT"
+        b07648d com.backtolife.app/com.google.firebase.messaging.FirebaseMessagingService filter 6b9103
+          Action: "com.google.firebase.MESSAGING_EVENT"
+          mPriority=-500, mOrder=0, mHasStaticPartialTypes=false, mHasDynamicPartialTypes=false
+      android.accessibilityservice.AccessibilityService:
+        2a0bceb com.backtolife.app/.BlockingAccessibilityService filter 20e0567 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+      com.google.android.gms.metadata.MODULE_DEPENDENCIES:
+        89cc578 com.backtolife.app/com.google.android.gms.metadata.ModuleDependencies filter a309db2
+          Action: "com.google.android.gms.metadata.MODULE_DEPENDENCIES"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.backtolife.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (38add7f):
+    sourcePackage=com.backtolife.app
+    uid=10365 gids=[] type=0 prot=signature
+    perm=PermissionInfo{d7314c com.backtolife.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.backtolife.app/io.sentry.ndk.SentryNdkPreloadProvider:
+    Provider{b52ccab com.backtolife.app/io.sentry.ndk.SentryNdkPreloadProvider}
+  com.backtolife.app/com.google.firebase.provider.FirebaseInitProvider:
+    Provider{b538f4a com.backtolife.app/com.google.firebase.provider.FirebaseInitProvider}
+  com.backtolife.app/androidx.startup.InitializationProvider:
+    Provider{90873c1 com.backtolife.app/androidx.startup.InitializationProvider}
+  com.backtolife.app/dev.fluttercommunity.plus.share.ShareFileProvider:
+    Provider{1bad451 com.backtolife.app/dev.fluttercommunity.plus.share.ShareFileProvider}
+  com.backtolife.app/io.sentry.android.core.SentryPerformanceProvider:
+    Provider{c424a33 com.backtolife.app/io.sentry.android.core.SentryPerformanceProvider}
+  com.backtolife.app/io.flutter.plugins.imagepicker.ImagePickerFileProvider:
+    Provider{f4eb6db com.backtolife.app/io.flutter.plugins.imagepicker.ImagePickerFileProvider}
+  com.backtolife.app/io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingInitProvider:
+    Provider{f140a60 com.backtolife.app/io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingInitProvider}
+
+ContentProvider Authorities:
+  [com.backtolife.app.SentryNdkPreloadProvider]:
+    Provider{b52ccab com.backtolife.app/io.sentry.ndk.SentryNdkPreloadProvider}
+      applicationInfo=ApplicationInfo{96d5595 com.backtolife.app}
+  [com.backtolife.app.flutter.image_provider]:
+    Provider{f4eb6db com.backtolife.app/io.flutter.plugins.imagepicker.ImagePickerFileProvider}
+      applicationInfo=ApplicationInfo{9df06aa com.backtolife.app}
+  [com.backtolife.app.SentryPerformanceProvider]:
+    Provider{c424a33 com.backtolife.app/io.sentry.android.core.SentryPerformanceProvider}
+      applicationInfo=ApplicationInfo{979d29b com.backtolife.app}
+  [com.backtolife.app.firebaseinitprovider]:
+    Provider{b538f4a com.backtolife.app/com.google.firebase.provider.FirebaseInitProvider}
+      applicationInfo=ApplicationInfo{5ec1638 com.backtolife.app}
+  [com.backtolife.app.androidx-startup]:
+    Provider{90873c1 com.backtolife.app/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{b9ab611 com.backtolife.app}
+  [com.backtolife.app.flutterfirebasemessaginginitprovider]:
+    Provider{f140a60 com.backtolife.app/io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingInitProvider}
+      applicationInfo=ApplicationInfo{67ee376 com.backtolife.app}
+  [com.backtolife.app.flutter.share_provider]:
+    Provider{1bad451 com.backtolife.app/dev.fluttercommunity.plus.share.ShareFileProvider}
+      applicationInfo=ApplicationInfo{98fd77 com.backtolife.app}
+
+Key Set Manager:
+  [com.backtolife.app]
+      Signing KeySets: 644
+
+Packages:
+  Package [com.backtolife.app] (cf6a377):
+    appId=10365
+    pccId=-1
+    pkg=Package{f685de4 com.backtolife.app}
+    codePath=/data/app/~~65hFDIY1yKfoDbSngS6Wrw==/com.backtolife.app-K9b3Z6dybo9S0osO4NDLDA==
+    resourcePath=/data/app/~~65hFDIY1yKfoDbSngS6Wrw==/com.backtolife.app-K9b3Z6dybo9S0osO4NDLDA==
+    legacyNativeLibraryDir=/data/app/~~65hFDIY1yKfoDbSngS6Wrw==/com.backtolife.app-K9b3Z6dybo9S0osO4NDLDA==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=194 minSdk=32 targetSdk=36
+    minExtensionVersions=[]
+    versionName=1.10.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base, config.arm64_v8a, config.en, config.es, config.xxhdpi]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesPackages=[com.google.android.youtube, com.instagram.android, com.x.android, com.tiktok.android, com.facebook.katana]
+    queriesIntents=[Intent { act=android.intent.action.PROCESS_TEXT dat=content://*/... typ=text/plain }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }, Intent { act=android.intent.action.VIEW dat=https:/... }, Intent { act=android.intent.action.VIEW dat=http:/... }, Intent { act=android.intent.action.VIEW dat=market:/... }, Intent { act=android.support.customtabs.action.CustomTabsService }, Intent { act=com.android.vending.billing.InAppBillingService.BIND }, Intent { act=com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-12-02 13:31:23
+    lastUpdateTime=2026-12-02 13:31:24
+    installerPackageName=com.android.vending
+    installerPackageUid=10160
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+    updateOwnerPackageName=com.android.vending
+    packageSource=0
+    appMetadataFilePath=/data/app/~~65hFDIY1yKfoDbSngS6Wrw==/com.backtolife.app-K9b3Z6dybo9S0osO4NDLDA==/app.metadata
+    appMetadataSource=2
+    signatures=PackageSignatures{e63a24d version:3, signatures:[7d16e706], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.backtolife.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+      com.google.android.c2dm.permission.RECEIVE
+      android.permission.MODIFY_AUDIO_SETTINGS
+      com.google.android.providers.gsf.permission.READ_GSERVICES
+      com.backtolife.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.ACCESS_LOCAL_NETWORK
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.FOREGROUND_SERVICE
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+      android.permission.INTERNET
+      com.android.vending.CHECK_LICENSE
+      com.android.vending.BILLING
+      android.permission.PACKAGE_USAGE_STATS
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.CAMERA
+      android.permission.USE_FINGERPRINT
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+      android.permission.VIBRATE
+      android.permission.USE_BIOMETRIC
+      android.permission.RECORD_AUDIO
+      android.permission.WAKE_LOCK
+    install permissions:
+      com.google.android.c2dm.permission.RECEIVE: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      com.google.android.providers.gsf.permission.READ_GSERVICES: granted=true
+      com.backtolife.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: granted=true
+      android.permission.INTERNET: granted=true
+      com.android.vending.CHECK_LICENSE: granted=true
+      com.android.vending.BILLING: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.USE_FINGERPRINT: granted=true
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK: granted=true
+      android.permission.VIBRATE: granted=true
+      android.permission.USE_BIOMETRIC: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=1496618 deDataInode=1496655 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=4
+      dataDir=/data/user/0/com.backtolife.app
+      firstInstallTime=2026-12-02 13:31:24
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-Rjsa.frro
+        /data/resource-cache/com.android.systemui-accent-qoTX.frro
+        /data/resource-cache/com.android.systemui-dynamic-UNsD.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      lastDisabledCaller: com.android.vending
+      gids=[3003]
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      enabledComponents:
+        androidx.work.impl.background.systemjob.SystemJobService
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+    com.backtolife.app:
+      com.google.android.youtube
+      com.instagram.android
+  queries via component:
+    com.google.android.as.oss:
+      com.backtolife.app
+    com.google.android.apps.diagnosticstool:
+      com.backtolife.app
+    com.google.android.apps.camera.services:
+      com.backtolife.app
+    com.google.android.as:
+      com.backtolife.app
+    com.google.android.apps.messaging:
+      com.backtolife.app
+    com.google.android.settings.intelligence:
+      com.backtolife.app
+    com.google.android.apps.accessibility.voiceaccess:
+      com.backtolife.app
+    com.verizon.mips.services:
+      com.backtolife.app
+    com.whatsapp:
+      com.backtolife.app
+    com.streema.simpleradio:
+      com.backtolife.app
+    com.chollometro:
+      com.backtolife.app
+    com.amazon.mShop.android.shopping:
+      com.backtolife.app
+    com.revolut.revolut:
+      com.backtolife.app
+    atws.app:
+      com.backtolife.app
+    com.dealabs.apps.android:
+      com.backtolife.app
+    com.LuxTrustMobile:
+      com.backtolife.app
+    com.ryanair.cheapflights:
+      com.backtolife.app
+    com.microsoft.office.outlook:
+      com.backtolife.app
+    com.wallet.crypto.trustapp:
+      com.backtolife.app
+    com.backtolife.app:
+      com.google.android.documentsui
+      com.google.android.apps.weather
+      com.google.android.apps.nbu.files
+      com.google.android.apps.restore
+      com.google.android.apps.recorder
+      com.goodreads
+      com.google.android.apps.pixel.creativeassistant
+      com.google.android.apps.diagnosticstool
+      com.google.android.apps.tips
+      com.google.android.apps.bard
+      com.verizon.services
+      dev.lovable.build
+      com.google.android.apps.messaging
+      com.google.audio.hearing.visualization.accessibility.scribe
+      com.google.android.apps.pixel.agent
+      com.google.android.setupwizard
+      com.google.android.deskclock
+      com.google.android.projection.gearhead
+      com.google.ambient.streaming
+      com.google.android.dialer
+      com.google.android.googlequicksearchbox
+      com.google.android.apps.safetyhub
+      com.google.android.GoogleCamera
+      com.google.android.accessibility.soundamplifier
+      com.google.android.contacts
+      com.google.android.videos
+      com.google.android.apps.accessibility.voiceaccess
+      com.google.android.calendar
+      com.google.android.apps.photos
+      com.google.android.apps.tachyon
+      com.google.android.apps.maps
+      io.heckel.ntfy
+      com.google.android.youtube
+      com.google.android.gm
+      com.google.android.apps.credentialmanager
+      com.google.android.calculator
+      com.google.android.apps.docs
+      com.android.chrome
+      com.google.android.apps.youtube.music
+      com.google.android.inputmethod.latin
+      com.google.android.apps.pixel.nowplaying
+      [app id 10227 not installed]
+      com.google.android.apps.work.clouddpc
+      com.google.android.apps.nexuslauncher
+      com.google.android.devicelockcontroller
+      com.google.android.cellbroadcastreceiver
+      lux.up.app
+      com.android.virtualization.terminal
+      com.whatsapp
+      com.amazon.avod.thirdpartyclient
+      com.streema.simpleradio
+      org.telegram.messenger
+      com.wbd.stream
+      com.netflix.mediaclient
+      tv.twitch.android.app
+      com.discord
+      com.ivoox.app
+      io.controlc.tslux
+      com.chollometro
+      com.disney.disneyplus
+      com.microsoft.xboxone.smartglass
+      de.traderepublic.app
+      lu.bgl.spm.retail
+      com.amazon.mShop.android.shopping
+      com.hidglobal.ia.trustops
+      com.revolut.revolut
+      com.idealista.android
+      atws.app
+      com.strava
+      com.dealabs.apps.android
+      eu.epicompany.wero.wallet
+      com.vsct.vsc.mobile.horaireetresa.android
+      com.garmin.android.apps.connectmobile
+      com.resultadosfutbol.mobile
+      com.LuxTrustMobile
+      com.microsoft.teams
+      world.skratch.app
+      com.garmin.connectiq
+      com.google.android.apps.walletnfcrel
+      vivino.web.app
+      com.ryanair.cheapflights
+      com.google.android.apps.docs.editors.sheets
+      com.google.android.keep
+      com.bbva.bbvacontigo
+      com.playtomic
+      com.microsoft.todos
+      org.chromium.webapk.a21b850de49d623f3_v2
+      com.microsoft.office.outlook
+      ch.publisheria.bring
+      com.google.android.apps.chromecast.app
+      com.x8bit.bitwarden
+      com.google.android.apps.subscriptions.red
+      com.google.android.apps.translate
+      com.wallet.crypto.trustapp
+      online.senaproject.casa
+      de.hafas.android.cdt
+      com.tribab.tricount.android
+      com.azure.authenticator
+      com.google.android.apps.authenticator2
+      com.google.android.apps.googleassistant
+      com.paypal.android.p2pmobile
+      com.google.android.apps.docs.editors.docs
+      com.google.android.apps.adm
+      com.google.android.apps.magazines
+      co.mangotechnologies.clickup
+      com.airbnb.android
+      com.bet365Wrapper.Bet365_Application
+      lu.bionext.app
+      com.luxair.androidapp
+      org.chromium.webapk.a2ca87112f9fe9838_v2
+      com.booking
+      com.comuto
+      com.technogym.tgapp
+      com.wolt.android
+      com.anthropic.claude
+      com.jcdecaux.vls.luxembourg
+      com.spotify.music
+      com.JindoBlu.OfflineGames
+      com.google.android.apps.playconsole
+      com.openai.chatgpt
+      com.github.android
+      com.imdb.mobile
+      app.reelblocker
+      com.valvesoftware.android.steam.community
+      com.udemy.android
+      com.flightradar24free
+      com.trenicom.sport4lux
+      com.kdsplayer.player
+      org.chromium.webapk.a013ff079bd57d9db_v2
+      es.aeat.pin24h
+      com.polarsteps
+      com.bsport_105__278_5805
+      com.philharmonieluxembourg.app
+      com.italki.app
+      es.rfef.entradas
+      com.instagram.android
+      com.linkedin.android
+    com.airbnb.android:
+      com.backtolife.app
+    com.comuto:
+      com.backtolife.app
+    com.JindoBlu.OfflineGames:
+      com.backtolife.app
+    com.openai.chatgpt:
+      com.backtolife.app
+    com.flightradar24free:
+      com.backtolife.app
+    com.kdsplayer.player:
+      com.backtolife.app
+    es.rfef.entradas:
+      com.backtolife.app
+    com.instagram.android:
+      com.backtolife.app
+  queryable via interaction:
+    User 0:
+      [com.android.DeviceAsWebcam,android,com.android.dynsystem,com.android.keychain,com.android.settings,com.android.providers.settings,com.google.pixel.camera.services,com.google.android.repairmode,com.android.localtransport,com.google.android.iwlan,com.google.android.settings.future.biometrics.faceenroll,com.android.server.telecom,com.google.android.satellite,com.google.SSRestartDetector,com.android.location.fused,com.android.inputdevices,com.android.qns]:
+        com.backtolife.app
+      com.android.vending:
+        com.backtolife.app
+      com.google.android.gms:
+        com.backtolife.app
+      com.google.android.inputmethod.latin:
+        com.backtolife.app
+      com.google.android.permissioncontroller:
+        com.backtolife.app
+      com.backtolife.app:
+        [com.android.DeviceAsWebcam,android,com.android.dynsystem,com.android.keychain,com.android.settings,com.android.providers.settings,com.google.pixel.camera.services,com.google.android.repairmode,com.android.localtransport,com.google.android.iwlan,com.google.android.settings.future.biometrics.faceenroll,com.android.server.telecom,com.google.android.satellite,com.google.SSRestartDetector,com.android.location.fused,com.android.inputdevices,com.android.qns]
+  queryable via uses-library:
+
+Dexopt state:
+  [com.backtolife.app]
+    path: /data/app/~~65hFDIY1yKfoDbSngS6Wrw==/com.backtolife.app-K9b3Z6dybo9S0osO4NDLDA==/base.apk
+      arm64: [status=verify] [reason=vdex-dm] [primary-abi]
+        [location is primary.vdex mapped directly in memory from /data/app/~~65hFDIY1yKfoDbSngS6Wrw==/com.backtolife.app-K9b3Z6dybo9S0osO4NDLDA==/base.dm]

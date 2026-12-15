@@ -284,7 +284,7 @@ export default {
       cardText: 'L’astuce « Pas intéressé » ne dure que 30 jours. Une méthode définitive qui garde les vidéos normales.',
       title: 'Désactiver YouTube Shorts sur Android pour de bon (2026)',
       description:
-        'YouTube n’a pas d’option pour désactiver les Shorts pour de bon. Ce que font « Pas intéressé » et le minuteur, et comment bloquer les Shorts sur Android.',
+        'La seule façon définitive de désactiver YouTube Shorts sur Android : gratuit, sans root, et tes vidéos normales restent. Et pourquoi « Pas intéressé » ne dure pas.',
       h1: 'Comment désactiver YouTube Shorts sur Android',
       readTime: '6 min de lecture',
       about: 'YouTube Shorts',
@@ -323,6 +323,14 @@ export default {
 </tbody></table>`,
         },
         {
+          h2: 'Empêcher YouTube de s’ouvrir sur les Shorts, ou voir un Short comme une vidéo normale',
+          html: `<p>On tombe souvent sur les Shorts sans les chercher : YouTube s’ouvre sur l’onglet Shorts, une notification t’y envoie directement ou quelqu’un te passe un lien <code>youtube.com/shorts/…</code>. L’appli officielle n’a aucun réglage pour l’éviter.</p>
+<ul>
+<li><strong>Avec Basta! activée, peu importe par où tu arrives</strong> : dès que le lecteur de Shorts s’ouvre, Basta! le quitte et tu reviens à l’accueil ou là où tu étais.</li>
+<li><strong>Pour regarder un Short précis comme une vidéo normale</strong>, ouvre-le dans un navigateur et remplace <code>/shorts/</code> par <code>/watch?v=</code> dans l’adresse. Il se lit dans le lecteur classique, avec barre de progression et sans passer au Short suivant. Ça marche surtout dans un navigateur d’ordinateur ; l’appli YouTube peut le rouvrir comme un Short.</li>
+</ul>`,
+        },
+        {
           h2: 'Enfants et ados',
           html: `<p>Pour le téléphone d’un enfant, <strong>YouTube Kids</strong> et les comptes Google supervisés donnent plus de contrôle aux parents, et Family Link permet de fixer des limites de temps. Basta! est conçue pour les personnes qui veulent se freiner elles-mêmes, pas comme un outil de contrôle parental : quiconque tient le téléphone peut la désactiver. En revanche, pour un ado qui veut de l’aide pour décrocher, c’est une bonne option, parce qu’elle retire les Shorts sans lui enlever YouTube.</p>`,
         },
@@ -348,6 +356,7 @@ export default {
       faq: [
         { q: 'Peut-on supprimer le bouton Shorts de YouTube ?', a: '<p>Pas dans l’appli officielle. Basta! ne peut pas supprimer le bouton non plus, mais quoi que tu touches, le lecteur de Shorts se ferme aussitôt.</p>' },
         { q: 'Les vidéos normales marcheront toujours ?', a: '<p>Oui. Seul le lecteur de Shorts est fermé. Les vidéos classiques, la recherche, les abonnements, les playlists et les commentaires ne sont pas touchés.</p>' },
+        { q: 'Comment empêcher YouTube de s’ouvrir sur les Shorts ?', a: '<p>L’appli YouTube n’a pas de réglage pour ça. Avec Basta! activée, si YouTube s’ouvre sur les Shorts ou qu’un lien t’y envoie, le lecteur se ferme aussitôt et tu reviens à l’accueil ou là où tu étais.</p>' },
         { q: 'Ça marche avec YouTube Music ?', a: '<p>Basta! ne touche ni à YouTube Music, ni à YouTube Kids, ni à YouTube Studio.</p>' },
         { q: 'Ça bloque les Shorts sur une smart TV ?', a: '<p>Non, seulement sur le téléphone ou la tablette Android où Basta! est installée.</p>' },
       ],
@@ -425,6 +434,74 @@ export default {
         { name: 'Aide Android – Gérer le temps passé sur votre téléphone (Bien-être numérique)', url: 'https://support.google.com/android/answer/9346420?hl=fr' },
       ],
     },
+    youshorts: {
+      slug: 'youshorts-xiaomi-quest-ce-que-cest',
+      navTitle: 'YouShorts sur Xiaomi : qu’est-ce que c’est et comment l’enlever',
+      cardText: 'Cette icône apparue toute seule n’est pas YouTube Shorts. Ce que c’est et comment l’enlever de ton Xiaomi, Redmi ou POCO.',
+      title: 'YouShorts sur Xiaomi : c’est quoi et comment l’enlever (2026)',
+      description:
+        'YouShorts est apparu sur ton Xiaomi, Redmi ou POCO ? Ce n’est pas YouTube Shorts : c’est un raccourci de Mi Video. Comment enlever l’icône et le désactiver.',
+      h1: 'YouShorts sur Xiaomi : qu’est-ce que c’est et comment l’enlever',
+      readTime: '4 min de lecture',
+      about: 'YouShorts (Xiaomi Mi Video)',
+      answer:
+        '<strong>YouShorts n’est pas une appli à part et n’a rien à voir avec YouTube Shorts</strong> : c’est un raccourci qui ouvre la section de vidéos courtes de <strong>Mi Video</strong>, le lecteur préinstallé sur les Xiaomi, Redmi et POCO. Pour l’enlever, appuie longuement sur l’icône et touche <em>Supprimer</em>. Pour qu’il ne revienne pas, désactive ou désinstalle Mi Video si ton téléphone le permet. Et si ce sont les Shorts de YouTube ou les Reels Instagram qui t’accrochent, <strong>Basta!</strong> (gratuite) s’en occupe.',
+      ctaAfter: 3,
+      ctaTitle: 'Le vrai problème, ce sont les Reels et les Shorts ?',
+      ctaText: 'Basta! ferme les Reels Instagram, les Shorts YouTube et le fil TikTok dès leur ouverture. Gratuit, sans compte.',
+      sections: [
+        {
+          h2: 'Ce qu’est YouShorts et pourquoi il est sur ton téléphone',
+          html: `<p>YouShorts apparaît souvent sur l’écran d’accueil des Xiaomi, Redmi et POCO sans que tu l’aies installé. Malgré son nom, <strong>il ne vient pas de Google</strong> : c’est un raccourci vers la section de vidéos courtes de <strong>Mi Video</strong>, l’appli vidéo de Xiaomi.</p>
+<p>C’est pourquoi tu ne le trouves pas dans la liste des applis, et pourquoi « désinstaller YouShorts » ne marche pas comme pour une appli normale : derrière, il y a Mi Video.</p>`,
+        },
+        {
+          h2: 'Comment enlever l’icône YouShorts',
+          html: `<ol class="steps-list">
+<li><strong>Appuie longuement sur l’icône</strong> YouShorts de l’écran d’accueil.</li>
+<li><strong>Touche Supprimer</strong> (sur certaines versions, c’est le signe − dans le coin de l’icône).</li>
+<li><strong>Confirme.</strong> Le raccourci disparaît ; Mi Video reste installée.</li>
+</ol>
+<p>Sur certaines versions, on peut aussi le désactiver dans <em>Paramètres → Applications</em>, via le menu à trois points, dans la gestion des raccourcis de l’écran d’accueil. Les noms des menus varient selon ta version de HyperOS ou MIUI.</p>`,
+        },
+        {
+          h2: 'Comment s’en débarrasser pour de bon : désactiver Mi Video',
+          html: `<p>Si tu n’enlèves que l’icône, Mi Video peut la remettre. Pour qu’il disparaisse vraiment, il faut s’occuper de l’appli qui est derrière :</p>
+<ul>
+<li>Va dans <em>Paramètres → Applications → Gérer les applications</em>, cherche <strong>Mi Video</strong> et touche <em>Désinstaller</em> ou <em>Désactiver</em> si l’option existe. Sur beaucoup de modèles, c’est une appli système et le bouton est absent.</li>
+<li>Si ce n’est pas possible, les utilisateurs avancés peuvent la désactiver depuis un ordinateur avec <strong>ADB</strong>. C’est une méthode non officielle : ne le fais que si tu sais ce que tu fais, et jamais avec des applis que tu ne reconnais pas.</li>
+<li><strong>Une grosse mise à jour de HyperOS peut la réinstaller</strong>, il faudra peut-être recommencer.</li>
+</ul>
+<p>Sans Mi Video, tu peux regarder tes vidéos avec un autre lecteur, comme VLC.</p>`,
+        },
+        {
+          h2: 'Si ce sont les Reels et les Shorts qui t’accrochent',
+          html: `<p>YouShorts n’est qu’une porte d’entrée vers les vidéos courtes. Si le vrai problème, ce sont <strong>les Reels Instagram, les Shorts YouTube ou le fil TikTok</strong>, enlever une icône ne suffit pas : ces applis te les remettent sous les yeux à chaque visite.</p>
+<p><strong>Basta!</strong> est une appli Android gratuite, y compris sur Xiaomi, Redmi et POCO, qui ferme les Reels, les Shorts et le fil TikTok dès leur ouverture, pendant que le reste de chaque appli (messages, recherche, vidéos normales) continue de marcher. Basta! ne bloque ni YouShorts ni Mi Video : pour ça, suis les étapes ci-dessus.</p>
+<p>Sur Xiaomi, active le <em>Démarrage automatique</em> de Basta! et règle sa batterie sur <em>Non restreinte</em>, car HyperOS ferme les applis en arrière-plan. Plus de détails dans <a href="/fr/desactiver-shorts-youtube-android/">comment désactiver YouTube Shorts sur Android</a>.</p>`,
+        },
+      ],
+      howto: {
+        name: 'Enlever YouShorts d’un téléphone Xiaomi',
+        anchor: 2,
+        tool: null,
+        steps: [
+          { name: 'Appuie longuement sur l’icône', text: 'Appuie longuement sur l’icône YouShorts de l’écran d’accueil.' },
+          { name: 'Touche Supprimer', text: 'Touche Supprimer, ou le signe − dans le coin de l’icône, et confirme.' },
+          { name: 'Désactive Mi Video', text: 'Pour qu’il ne revienne pas, va dans Paramètres → Applications → Gérer les applications → Mi Video et désinstalle-la ou désactive-la si ton téléphone le permet.' },
+        ],
+      },
+      faq: [
+        { q: 'YouShorts vient-il de YouTube ?', a: '<p>Non. C’est un raccourci vers Mi Video, l’appli vidéo de Xiaomi. Ni Google ni YouTube n’y sont pour rien.</p>' },
+        { q: 'YouShorts est-il un virus ?', a: '<p>Non. Il vient de Xiaomi, dans l’appli Mi Video livrée avec le téléphone. C’est pénible, mais ce n’est pas un malware.</p>' },
+        { q: 'Pourquoi YouShorts est-il revenu ?', a: '<p>Les mises à jour de HyperOS peuvent restaurer Mi Video et ses raccourcis. S’il revient, recommence les étapes.</p>' },
+        { q: 'Basta! bloque-t-elle YouShorts ?', a: '<p>Non. Basta! ferme les Reels Instagram, les Shorts YouTube et le fil TikTok (et les Reels Facebook avec Pro). Pour YouShorts, enlève l’icône ou désactive Mi Video.</p>' },
+      ],
+      sources: [
+        { name: 'AndroidInsider – Qu’est-ce que YouShorts sur Xiaomi et comment le supprimer (en russe)', url: 'https://androidinsider.ru/polezno-znat/chto-za-prilozhenie-youshorts-poyavilos-na-xiaomi-i-kak-ego-udalit.html' },
+      ],
+    },
+
     accessibility: {
       slug: 'autorisation-accessibilite',
       navTitle: 'Pourquoi Basta! a besoin de l’autorisation d’accessibilité',

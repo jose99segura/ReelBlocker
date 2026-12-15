@@ -194,6 +194,7 @@ thead th{background:var(--surface2);font-size:.88rem}
 .compare td:nth-child(2){font-weight:700;color:var(--ok)}
 /* guides */
 .guide-cards{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.guide-cards li:last-child:nth-child(odd){grid-column:1/-1}
 .guide-cards a{display:block;height:100%;padding:24px;text-decoration:none;color:var(--ink);transition:transform .18s,border-color .18s}
 .guide-cards a:hover{transform:translateY(-3px);border-color:var(--accent)}
 .guide-cards p{color:var(--muted);margin:0 0 8px}

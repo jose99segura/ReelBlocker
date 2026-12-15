@@ -372,7 +372,8 @@ function guidePage(c, g) {
   const toc = p.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h2)}</a></li>`).join('');
   const secs = p.sections
     .map((s, i) => {
-      const cta = i === p.ctaAfter ? `<aside class="inline-cta"><img src="/img/mascots/clasica_adult.webp" width="72" height="72" alt="" loading="lazy"><div><p><strong>${esc(c.ui.ctaBoxTitle)}</strong></p><p>${esc(c.ui.ctaBoxText)}</p>${g !== 'accessibility' && c.guides.accessibility ? `<p><a href="${pathFor(c.lang, 'accessibility')}">${esc(c.ui.accessLink)}</a></p>` : ''}</div>${playBadge(c, `guide-${g}_inline`, 'play-sm')}</aside>` : '';
+      // A guide about something Basta! does not block (YouShorts) overrides the box copy.
+      const cta = i === p.ctaAfter ? `<aside class="inline-cta"><img src="/img/mascots/clasica_adult.webp" width="72" height="72" alt="" loading="lazy"><div><p><strong>${esc(p.ctaTitle ?? c.ui.ctaBoxTitle)}</strong></p><p>${esc(p.ctaText ?? c.ui.ctaBoxText)}</p>${g !== 'accessibility' && c.guides.accessibility ? `<p><a href="${pathFor(c.lang, 'accessibility')}">${esc(c.ui.accessLink)}</a></p>` : ''}</div>${playBadge(c, `guide-${g}_inline`, 'play-sm')}</aside>` : '';
       return `<section id="s${i + 1}"><h2>${esc(s.h2)}</h2>${s.html}</section>${cta}`;
     })
     .join('\n');
@@ -421,7 +422,8 @@ ${sources}
       inLanguage: c.lang,
       totalTime: 'PT3M',
       estimatedCost: { '@type': 'MonetaryAmount', currency: 'EUR', value: '0' },
-      tool: [{ '@type': 'HowToTool', name: 'Basta! (Android)' }],
+      // howto.tool: null when the steps do not use Basta! (e.g. removing YouShorts).
+      ...(p.howto.tool === null ? {} : { tool: [{ '@type': 'HowToTool', name: 'Basta! (Android)' }] }),
       step: p.howto.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: abs(path) + '#s' + (p.howto.anchor ?? 1) })),
     },
     faqSchema(p.faq),

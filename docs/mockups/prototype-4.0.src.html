@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basta! 4.0 — prototipo</title>
+<!-- Source file: image placeholders are inlined by docs/mockups/build.sh -> prototype-4.0.html -->
+<style>
+  :root{
+    --bg:#121117; --surface:#1d1b22; --card:#26242d; --card2:#2e2b36; --line:#3a3644;
+    --text:#ecebf1; --muted:#a19dac; --dim:#6f6a7a;
+    --lav:#c9b8ff; --lav-d:#8b7cf6; --lav-bg:#3b3354;
+    --gold:#f2b84b; --ok:#5cc97b; --ok-bg:#1f3a28; --red:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0a0f;color:var(--text);font-family:Roboto,"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  .layout{max-width:1220px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:32px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.side{order:2}}
+  .side{min-width:0}
+  .stage{position:sticky;top:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .where{font-size:12.5px;color:var(--muted)} .where b{color:var(--text)}
+  .ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .ctrl button{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em} h1 b{color:var(--red)}
+  .side p{color:var(--muted);line-height:1.55;margin:0 0 12px;font-size:14px}
+  h3.s{font-size:15px;margin:22px 0 8px}
+  .flows{display:grid;gap:8px}
+  .flow-b{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;cursor:pointer;color:var(--text);text-align:left}
+  .flow-b:hover{border-color:var(--lav-d)}
+  .flow-b span{color:var(--muted)}
+  /* nav map */
+  .map{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;overflow-x:auto}
+  .map svg{display:block;min-width:640px;width:100%;height:auto}
+  .map .n rect{fill:#26242d;stroke:#3a3644;rx:10}
+  .map .n.tab rect{fill:#2b2540;stroke:#8b7cf6}
+  .map .n.new rect{stroke:#dc2626;stroke-dasharray:4 3}
+  .map .n.on rect{fill:#3b3354;stroke:#c9b8ff;stroke-width:2}
+  .map .n{cursor:pointer}
+  .map text{fill:#ecebf1;font-size:12px;font-family:inherit}
+  .map text.sub{fill:#a19dac;font-size:10px}
+  .map path{stroke:#6f6a7a;fill:none;stroke-width:1.4;marker-end:url(#arr)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  /* phone */
+  .phone{width:340px;max-width:100%;height:720px;background:var(--bg);border-radius:36px;border:9px solid #000;
+         box-shadow:0 0 0 1px #333,0 24px 60px rgba(0,0,0,.55);position:relative;overflow:hidden}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+  .screen.on{display:flex}
+  .status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:11.5px;color:#ddd;flex:none;position:relative;z-index:2}
+  .top{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;flex:none;position:relative;z-index:2}
+  .top h2{font-size:17px;margin:0;flex:1;font-weight:600}
+  .top .act{font-size:12.5px;color:var(--lav);font-weight:600}
+  .scroll{flex:1;overflow-y:auto;padding:0 14px 14px;position:relative;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .nav{height:60px;flex:none;display:flex;justify-content:space-around;align-items:center;background:var(--surface);font-size:10.5px;color:var(--muted)}
+  .nav span{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+  .nav i{font-style:normal;font-size:15px;padding:3px 14px;border-radius:12px}
+  .nav .on i{background:var(--lav-bg)} .nav .on{color:var(--text)}
+  [data-go],[data-act]{cursor:pointer}
+  .card{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .muted{color:var(--muted)} .small{font-size:12px} .tiny{font-size:11px}
+  .row{display:flex;align-items:center;gap:10px} .grow{flex:1}
+  .av{width:38px;height:38px;border-radius:50%;background:var(--card2);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
+  .av img{width:115%;height:115%;object-fit:contain;margin-top:6px}
+  .pill{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .btn{display:block;text-align:center;border-radius:99px;padding:11px;font-weight:600;font-size:14px;user-select:none}
+  .btn-lav{background:var(--lav);color:#1b1530} .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-white{background:#fff;color:#222;display:flex;gap:10px;justify-content:center;align-items:center}
+  .btn-red{border:1px solid #6b2a30;color:#ff8f8f}
+  .bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--lav-d),var(--lav));border-radius:9px}
+  .bignum{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .tabs{display:flex;background:var(--card);border-radius:12px;padding:3px;margin:0 0 10px}
+  .tabs span{flex:1;text-align:center;font-size:13px;padding:7px;border-radius:9px;color:var(--muted);cursor:pointer}
+  .tabs .on{background:var(--lav);color:#1b1530;font-weight:700}
+  .negg{width:56px;height:70px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;position:relative;flex:none;margin:0 auto;
+        box-shadow:inset -8px -10px 18px rgba(0,0,0,.45),inset 6px 6px 14px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.4)}
+  .negg::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:rgba(255,255,255,.85);text-shadow:0 0 10px rgba(255,255,255,.7)}
+  .negg.fire{background:radial-gradient(circle at 35% 30%,#ffd08a,#ff7a2f 45%,#a3240f)}
+  .negg.sea{background:radial-gradient(circle at 35% 30%,#b8fbff,#2bb3c0 45%,#0d4b5c)}
+  .negg.moon{background:radial-gradient(circle at 35% 30%,#ffffff,#d9c6ff 45%,#6b4fa8)}
+  .negg.sm{width:40px;height:50px} .negg.sm::after{font-size:16px}
+  .negg.xs{width:18px;height:24px} .negg.xs::after{font-size:9px}
+  .negg.lg{width:110px;height:138px} .negg.lg::after{font-size:44px}
+  .nest{position:relative;height:262px;margin:2px 0 6px}
+  .ring{position:absolute;left:50%;top:50%;width:226px;height:226px;margin:-113px 0 0 -113px;border-radius:50%;
+        background:conic-gradient(var(--lav) 0 var(--deg,154deg),var(--card2) var(--deg,154deg) 360deg);-webkit-mask:radial-gradient(circle,transparent 105px,#000 106px);mask:radial-gradient(circle,transparent 105px,#000 106px)}
+  .pedestal{position:absolute;left:50%;top:50%;width:165px;margin:-30px 0 0 -82px;opacity:.95}
+  .creature{position:absolute;left:50%;top:50%;width:146px;margin:-106px 0 0 -73px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+  .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted)}
+  .seat .av{width:44px;height:44px;border:2px solid var(--line)}
+  .seat.lit .av{border-color:var(--ok);box-shadow:0 0 12px rgba(92,201,123,.45)}
+  .seat.wait .av{border-color:var(--gold);border-style:dashed}
+  .seat.fell .av{border-color:#a54a52} .seat.fell img{filter:grayscale(.8) brightness(.8)}
+  .seat .dot{position:absolute;right:-2px;bottom:12px;width:16px;height:16px;border-radius:50%;font-size:10px;display:grid;place-items:center;color:#0b0a0f;font-weight:900}
+  .seat.lit .dot{background:var(--ok)} .seat.wait .dot{background:var(--gold)} .seat.fell .dot{background:#ff8f8f}
+  .feed .it{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4}
+  .feed .it:first-child{border-top:0}
+  .cheer{margin-left:auto;font-size:11px;background:var(--lav-bg);color:var(--lav);border-radius:99px;padding:4px 10px;font-weight:700;white-space:nowrap;cursor:pointer}
+  .cheer.done{background:var(--ok-bg);color:var(--ok)}
+  .rank{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--line)}
+  .rank:first-child{border-top:0}
+  .rank .pos{width:18px;text-align:center;font-weight:800;color:var(--muted)}
+  .days{display:flex;gap:3px}
+  .days i{width:9px;height:18px;border-radius:3px;background:var(--card2)}
+  .days i.y{background:var(--ok)} .days i.n{background:#5a2a30} .days i.t{background:var(--gold)}
+  .overlay{position:absolute;inset:0;display:none;z-index:20}
+  .overlay.on{display:block}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:24px 24px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+  .sheet .grab{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+  .dialog{position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:24px;padding:20px}
+  .check{display:flex;gap:9px;font-size:12.5px;line-height:1.45;margin:7px 0;color:var(--muted)}
+  .check b{color:var(--text);font-weight:600}
+  .code{font-family:ui-monospace,Consolas,monospace;font-size:28px;letter-spacing:.18em;font-weight:800;text-align:center;background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+  .egg-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 12px}
+  .egg-pick div{background:var(--card);border-radius:14px;padding:7px 2px 6px;text-align:center;font-size:10.5px;color:var(--muted);border:2px solid transparent;position:relative;cursor:pointer}
+  .egg-pick div.sel{border-color:var(--lav);color:var(--text)}
+  .egg-pick img{width:44px;height:50px;object-fit:contain;display:block;margin:0 auto 3px}
+  .egg-pick .negg{margin:0 auto 3px}
+  .new{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;font-size:8.5px;font-weight:800;border-radius:99px;padding:1px 5px;letter-spacing:.04em}
+  .pro{color:var(--lav);font-weight:700}
+  .confetti{position:absolute;inset:0;background:
+     radial-gradient(circle at 15% 20%,var(--gold) 0 3px,transparent 4px),radial-gradient(circle at 80% 14%,var(--lav) 0 3px,transparent 4px),
+     radial-gradient(circle at 70% 40%,var(--ok) 0 2px,transparent 3px),radial-gradient(circle at 25% 46%,var(--red) 0 2px,transparent 3px),
+     radial-gradient(circle at 88% 55%,var(--gold) 0 2px,transparent 3px),radial-gradient(circle at 10% 60%,var(--lav) 0 3px,transparent 4px);opacity:.8}
+  .stamp{display:inline-flex;gap:6px;align-items:center;background:var(--lav-bg);color:var(--lav);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+  .const{position:relative;height:330px;margin:6px 0 4px}
+  .slot{position:absolute;width:74px;height:84px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;color:var(--muted);gap:2px}
+  .slot img{width:58px;height:58px;object-fit:contain}
+  .slot.center{width:100px;height:112px;border:2px solid var(--gold);background:#2d2a24}
+  .slot.center img{width:82px;height:82px}
+  .slot.locked img{filter:brightness(0) opacity(.35)}
+  .slot .nb{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:8px;font-weight:800;border-radius:99px;padding:1px 5px}
+  .slot.tap{cursor:pointer;border:1px solid #5a2a30}
+  .wn{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px;margin-bottom:10px}
+  .wn .ic{width:64px;height:64px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .wn h4{margin:0 0 3px;font-size:14.5px} .wn p{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+  .plan{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;gap:10px;cursor:pointer}
+  .plan.sel{border-color:var(--lav);background:#241f33}
+  .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:none}
+  .plan.sel .radio{border:5px solid var(--lav)}
+  .perk{display:flex;gap:9px;font-size:12.5px;margin:6px 0} .perk span:first-child{color:var(--lav)}
+  .set-sec{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);font-weight:700;margin:12px 4px 6px}
+  .set{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:8px}
+  .set .it{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);font-size:13.5px}
+  .set .it:first-child{border-top:0}
+  .set .it small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .input{background:var(--card);border:1px solid var(--lav-d);border-radius:14px;padding:12px 14px;font-size:15px}
+  .chart{display:flex;align-items:flex-end;gap:10px;height:130px;padding:0 4px;margin:8px 0}
+  .chart div{flex:1;background:var(--card2);border-radius:6px 6px 0 0;position:relative}
+  .chart div.today{background:var(--lav)}
+  .toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#ecebf1;color:#1b1530;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:12px;z-index:30;display:none;white-space:nowrap}
+  .hl{outline:2px dashed rgba(201,184,255,.0);transition:outline-color .3s}
+  body.hints .hl{outline-color:rgba(201,184,255,.55);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ================= PHONE ================= -->
+<div class="stage">
+  <div class="phone" id="phone">
+
+    <!-- WHAT'S NEW -->
+    <section class="screen" id="s-whatsnew" data-title="Novedades (primera apertura)">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="scroll" style="padding-top:18px">
+        <div class="label" style="text-align:center">Basta! 4.0</div>
+        <div style="font-size:26px;font-weight:900;text-align:center;letter-spacing:-.02em;margin:6px 0 4px">No lo hagas solo</div>
+        <div class="small muted" style="text-align:center;margin-bottom:16px">Lo nuevo de 2027</div>
+        <div class="wn"><div class="ic" style="gap:1px"><div class="negg xs fire"></div><div class="negg xs sea"></div><div class="negg xs moon"></div></div><div><h4>3 bestias nuevas</h4><p>Fénix, Kraken y Kitsune llegan al Bestiario. Ya sois 8.</p></div></div>
+        <div class="wn"><div class="ic"><img src="{{img:mascot_dragon_hatchling}}" style="width:60px" alt=""></div><div><h4>Salas con amigos</h4><p>Criad una criatura juntos. Cada día que la mayoría aguanta, crece. Opcional.</p></div></div>
+        <div class="wn"><div class="ic" style="color:var(--lav);font-size:28px">★</div><div><h4>Pro, ahora mensual o anual</h4><p>Si eras Founder, sigues siendo Pro para siempre.</p></div></div>
+        <div class="btn btn-lav hl" style="margin-top:14px" data-go="home">Empezar</div>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section class="screen" id="s-home" data-title="Inicio" data-tab="home">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><span class="pill" style="background:var(--card);color:var(--muted)">Nv. 10</span><h2 style="text-align:center">Basta!</h2><span class="pill hl" style="background:var(--lav-bg);color:var(--lav)" data-go="paywall">Pro</span></div>
+      <div class="scroll">
+        <div style="text-align:center" class="label">Adulto</div>
+        <div style="position:relative;height:190px">
+          <div class="ring" style="width:172px;height:172px;margin:-86px 0 0 -86px;--deg:360deg;-webkit-mask:radial-gradient(circle,transparent 80px,#000 81px);mask:radial-gradient(circle,transparent 80px,#000 81px)"></div>
+          <img class="creature" style="width:124px;margin:-72px 0 0 -62px" src="{{img:mascot_clasica_adult}}" alt="">
+        </div>
+        <div style="text-align:center;margin-bottom:12px"><span class="bignum">24</span> <span class="muted">días</span></div>
+        <!-- signed out -->
+        <div class="card hl only-out" style="border:1px dashed #463c66" data-act="signin">
+          <div class="row">
+            <div style="display:flex"><img src="{{img:mascot_dragon_egg}}" style="width:34px" alt=""><img src="{{img:mascot_buho_egg}}" style="width:34px;margin-left:-10px" alt=""></div>
+            <div class="grow"><div style="font-weight:700;font-size:14px">Criad una criatura con amigos</div><div class="tiny muted">Nuevo · opcional</div></div>
+            <span class="tiny muted">✕</span>
+          </div>
+        </div>
+        <!-- signed in -->
+        <div class="card hl only-in" style="background:linear-gradient(135deg,#2b2540,#26242d);border:1px solid #463c66" data-go="room">
+          <div class="row">
+            <img src="{{img:mascot_dragon_hatchling}}" style="width:56px;height:56px;object-fit:contain" alt="">
+            <div class="grow">
+              <div class="label" style="color:var(--lav)">Tu nido · <span class="roomname">Los del piso</span></div>
+              <div style="font-weight:700;font-size:15px;margin:2px 0"><span class="nestday">Día 9</span> de 21 juntos</div>
+              <div class="tiny muted">2 de 4 protegidos hoy · falta Marcos</div>
+            </div>
+            <span style="font-size:20px;color:var(--muted)">›</span>
+          </div>
+        </div>
+        <div class="card row" style="padding:10px 14px">
+          <div class="grow small"><b>30d</b> <span class="muted tiny">récord</span></div>
+          <div class="grow small"><b>12</b> <span class="muted tiny">hoy</span></div>
+          <div class="grow small"><b>46m</b> <span class="muted tiny">recuperado</span></div>
+        </div>
+        <div class="small muted" style="border-left:3px solid var(--line);padding-left:10px;line-height:1.5;font-style:italic">Pon una canción y baila 3 minutos. El cuerpo lo agradece.</div>
+      </div>
+      <div class="nav"></div>
+    </section>
+
+    <!-- DIARIO -->
+    <section class="screen" id="s-diario" data-title="Diario" data-tab="diario">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><h2 style="text-align:center">El Diario</h2></div>
+      <div class="scroll">
+        <div class="small muted">Hoy</div>
+        <div class="bignum" style="font-size:56px">12</div>
+        <div class="small muted">caídas evitadas en Reels y Shorts</div>
+        <div class="tabs" style="margin-top:12px"><span class="on">Semana</span><span>Mes</span></div>
+        <div class="chart"><div style="height:20%"></div><div style="height:95%"></div><div style="height:28%"></div><div style="height:9%"></div><div style="height:3%"></div><div style="height:25%"></div><div class="today" style="height:33%"></div></div>
+        <div class="card"><div class="small muted">Tiempo recuperado</div><div style="font-size:26px;font-weight:800">46m</div></div>
+        <div class="card"><div class="small muted">Récord histórico</div><div style="font-size:26px;font-weight:800">30 días</div></div>
+        <div class="tiny muted" style="text-align:center">Sin cambios en la 4.0</div>
+      </div>
+      <div class="nav"></div>
+    </section>
+
+    <!-- BESTIARIO -->
+    <section class="screen" id="s-bestiario" data-title="Bestiario (8 especies)" data-tab="bestiario">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><h2 style="text-align:center">Bestiario</h2></div>
+      <div class="scroll">
+        <div class="small muted">Especies</div>
+        <div class="row" style="align-items:baseline"><span style="font-size:30px;font-weight:800">4 / 8</span><span class="pill" style="background:#3a2226;color:#ff9b9b">3 nuevas</span></div>
+        <div class="small muted" style="margin-top:3px;line-height:1.45">Toca una bestia nueva para conocerla.</div>
+        <div class="const">
+          <div class="slot center" style="left:50%;top:50%;margin:-56px 0 0 -50px"><img src="{{img:mascot_clasica_adult}}" alt=""><span>Activa · 24 d</span></div>
+          <div class="slot" style="left:2px;top:6px"><img src="{{img:mascot_dragon_adult}}" alt="">3 jun</div>
+          <div class="slot" style="left:50%;top:0;margin-left:-37px"><img src="{{img:mascot_tortuga_adult}}" alt="">10 jul</div>
+          <div class="slot" style="right:2px;top:6px"><img src="{{img:mascot_lobo_adult}}" alt="">2 sep</div>
+          <div class="slot locked" style="left:2px;top:122px"><img src="{{img:mascot_buho_adult}}" alt="">?</div>
+          <div class="slot tap hl" style="right:2px;top:122px" data-beast="fenix"><span class="nb">NUEVA</span><div class="negg sm fire"></div>Fénix</div>
+          <div class="slot tap hl" style="left:2px;bottom:2px" data-beast="kraken"><span class="nb">NUEVA</span><div class="negg sm sea"></div>Kraken</div>
+          <div class="slot tap hl" style="left:50%;bottom:-4px;margin-left:-37px" data-beast="kitsune"><span class="nb">NUEVA</span><div class="negg sm moon"></div>Kitsune</div>
+          <div class="slot" style="right:2px;bottom:2px;opacity:.35"><span style="font-size:20px">+</span>pronto</div>
+        </div>
+        <div class="card small only-in hl" style="background:#2b2540;border:1px solid #463c66" data-go="room">🪺 <b>Criando en sala:</b> <span class="muted">Dragón · <span class="roomname">Los del piso</span></span></div>
+      </div>
+      <div class="nav"></div>
+    </section>
+
+    <!-- BEAST DETAIL -->
+    <section class="screen" id="s-beast" data-title="Ficha de bestia nueva">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><span class="hl" style="font-size:20px;color:var(--muted)" data-back>←</span><h2></h2></div>
+      <div class="scroll" style="text-align:center">
+        <span class="pill" style="background:var(--red);color:#fff">NUEVA EN 4.0</span>
+        <div id="b-name" style="font-size:30px;font-weight:900;letter-spacing:-.02em;margin:10px 0 2px">Fénix</div>
+        <div class="small muted" id="b-kind">Especie Pro · Fuego</div>
+        <div style="margin:24px 0 16px"><div class="negg lg fire" id="b-egg"></div></div>
+        <p class="small muted" id="b-story" style="line-height:1.5;margin:0 10px 14px"></p>
+        <div class="row" style="justify-content:center;gap:16px;margin-bottom:16px" id="b-stages"></div>
+        <div class="btn btn-lav hl" data-go="paywall">Desbloquear con Pro</div>
+        <div class="tiny muted" style="margin-top:8px">También podéis criarla en una sala con un miembro Pro</div>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section class="screen" id="s-ajustes" data-title="Ajustes" data-tab="ajustes">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><h2>Ajustes</h2></div>
+      <div class="scroll">
+        <div class="card row" style="background:var(--ok-bg);border:1px solid #2f5a3c"><span style="font-size:20px">🛡</span><div><b style="color:var(--ok)">Estás protegido</b><div class="tiny" style="color:#9fd8ad">Los Reels y Shorts se cierran solos</div></div></div>
+        <div class="set-sec">Amigos y salas</div>
+        <div class="set only-out">
+          <div class="it hl" data-act="signin"><span style="font-weight:800;color:#4285F4">G</span><div class="grow">Continuar con Google<small>Opcional: para criar con amigos en salas</small></div><span class="muted">›</span></div>
+        </div>
+        <div class="set only-in">
+          <div class="it"><div class="av" style="width:32px;height:32px"><img src="{{img:mascot_clasica_adult}}" alt=""></div><div class="grow">Jose<small>Conectado con Google</small></div></div>
+          <div class="it hl" data-go="room"><span>🪺</span><div class="grow">Mis salas<small class="roomname">Los del piso</small></div><span class="muted">›</span></div>
+          <div class="it hl" data-act="signout"><span>⎋</span><div class="grow">Cerrar sesión</div></div>
+          <div class="it hl" style="color:#ff8f8f" data-act="askdelete"><span>🗑</span><div class="grow">Borrar cuenta<small>Borra tus salas y datos del servidor</small></div></div>
+        </div>
+        <div class="set-sec">Pro</div>
+        <div class="set"><div class="it hl" data-go="paywall"><span style="color:var(--lav)">★</span><div class="grow">Basta! Pro<small>Anual o mensual · Founders: para siempre</small></div><span class="muted">›</span></div></div>
+        <div class="set-sec">El cerco</div>
+        <div class="set">
+          <div class="it"><span>📷</span><div class="grow">Instagram<small>Opciones avanzadas</small></div><span class="pill" style="background:var(--lav);color:#1b1530">ON</span></div>
+          <div class="it"><span>▶</span><div class="grow">YouTube</div><span class="pill" style="background:var(--lav);color:#1b1530">ON</span></div>
+          <div class="it"><span>♪</span><div class="grow">TikTok</div><span class="pill" style="background:var(--lav);color:#1b1530">ON</span></div>
+        </div>
+      </div>
+      <div class="nav"></div>
+    </section>
+
+    <!-- CREATE ROOM -->
+    <section class="screen" id="s-create" data-title="Nueva sala">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><span class="hl" style="font-size:20px;color:var(--muted)" data-back>←</span><h2>Nueva sala</h2></div>
+      <div class="scroll">
+        <div class="small muted" style="margin-bottom:4px">Tu nombre visible</div>
+        <div class="input" style="border-color:var(--line);margin-bottom:10px">Jose</div>
+        <div class="small muted" style="margin-bottom:4px">Nombre de la sala</div>
+        <div class="input">Los del piso<span style="color:var(--lav)">|</span></div>
+        <div class="small muted" style="margin:12px 0 0">Elige el huevo que vais a criar</div>
+        <div class="egg-pick" id="eggpick">
+          <div class="sel" data-egg="Dragón"><img src="{{img:mascot_dragon_egg}}" alt="">Dragón</div>
+          <div data-egg="Clásica"><img src="{{img:mascot_clasica_egg}}" alt="">Clásica</div>
+          <div data-egg="Tortuga"><img src="{{img:mascot_tortuga_egg}}" alt="">Tortuga <span class="pro">Pro</span></div>
+          <div data-egg="Lobo"><img src="{{img:mascot_lobo_egg}}" alt="">Lobo <span class="pro">Pro</span></div>
+          <div data-egg="Búho"><img src="{{img:mascot_buho_egg}}" alt="">Búho <span class="pro">Pro</span></div>
+          <div data-egg="Fénix"><span class="new">NUEVA</span><div class="negg sm fire"></div>Fénix <span class="pro">Pro</span></div>
+          <div data-egg="Kraken"><span class="new">NUEVA</span><div class="negg sm sea"></div>Kraken <span class="pro">Pro</span></div>
+          <div data-egg="Kitsune"><span class="new">NUEVA</span><div class="negg sm moon"></div>Kitsune <span class="pro">Pro</span></div>
+        </div>
+        <div class="card small muted" style="line-height:1.5">Especies Pro: si en la sala hay al menos un miembro Pro. Al graduar, todos reciben el sello.</div>
+        <div class="btn btn-lav hl" data-act="createroom">Crear sala</div>
+        <div class="btn hl" style="color:var(--muted)" data-act="joinroom">Tengo un código</div>
+      </div>
+    </section>
+
+    <!-- ROOM -->
+    <section class="screen" id="s-room" data-title="Sala · Nido / Semana">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><span class="hl" style="font-size:20px;color:var(--muted)" data-go="home">←</span><h2 class="roomname">Los del piso</h2><span class="act hl" data-act="invite">Invitar</span></div>
+      <div class="scroll">
+        <div class="tabs"><span class="on" data-rtab="nest">Nido</span><span data-rtab="week" class="hl">Semana</span></div>
+        <div id="r-nest">
+          <div style="text-align:center" class="label">Cría · <span class="nestday">día 9</span> de 21</div>
+          <div class="nest">
+            <div class="ring" id="nestring"></div>
+            <img class="pedestal" src="{{img:pedestal_island}}" alt="">
+            <img class="creature" src="{{img:mascot_dragon_hatchling}}" alt="">
+            <div class="seat lit" style="left:4px;top:12px"><div class="av"><img src="{{img:mascot_clasica_adult}}" alt=""><span class="dot">✓</span></div>Tú</div>
+            <div class="seat lit" style="right:4px;top:12px"><div class="av"><img src="{{img:mascot_dragon_adult}}" alt=""><span class="dot">✓</span></div>Lucía</div>
+            <div class="seat wait" style="left:4px;bottom:4px"><div class="av"><img src="{{img:mascot_lobo_cracking}}" alt=""><span class="dot">…</span></div>Marcos</div>
+            <div class="seat fell" style="right:4px;bottom:4px"><div class="av"><img src="{{img:mascot_buho_adult}}" alt=""><span class="dot">!</span></div>Ana</div>
+          </div>
+          <div class="card" style="padding:10px 14px">
+            <div class="row small"><b>Hoy: 2 de 4</b><span class="muted grow">· hacen falta 3 para que cuente</span></div>
+            <div class="bar" style="margin-top:8px"><div style="width:50%"></div></div>
+          </div>
+          <div class="card feed">
+            <div class="it"><div class="av" style="width:26px;height:26px"><img src="{{img:mascot_buho_adult}}" alt=""></div><span><b>Ana</b> perdió su racha de 6 días.</span><span class="cheer hl" data-act="cheer">Ánimo 💪</span></div>
+            <div class="it"><div class="av" style="width:26px;height:26px"><img src="{{img:mascot_dragon_adult}}" alt=""></div><span><b>Lucía</b> te mandó ánimos.</span></div>
+          </div>
+          <div class="btn btn-ghost hl" style="font-size:12px;padding:8px" data-act="skip21">▶ Demo: saltar al día 21</div>
+        </div>
+        <div id="r-week" style="display:none">
+          <div class="row" style="margin:2px 2px 10px"><div class="grow"><div class="label" style="color:var(--muted)">Lunes 18 – domingo 24</div><div class="small muted" style="margin-top:3px">Días protegidos esta semana</div></div><span class="pill" style="background:var(--card);color:var(--muted)">reinicio en 3 d</span></div>
+          <div class="card">
+            <div class="rank"><span class="pos" style="color:var(--gold)">1</span><div class="av"><img src="{{img:mascot_dragon_adult}}" alt=""></div><div class="grow"><b class="small">Lucía</b><div class="days" style="margin-top:4px"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="t"></i><i></i><i></i></div></div><b>4</b></div>
+            <div class="rank"><span class="pos" style="color:var(--gold)">1</span><div class="av"><img src="{{img:mascot_clasica_adult}}" alt=""></div><div class="grow"><b class="small">Tú</b><div class="days" style="margin-top:4px"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="t"></i><i></i><i></i></div></div><b>4</b></div>
+            <div class="rank"><span class="pos">3</span><div class="av"><img src="{{img:mascot_lobo_cracking}}" alt=""></div><div class="grow"><b class="small">Marcos</b><div class="days" style="margin-top:4px"><i class="y"></i><i class="n"></i><i class="y"></i><i class="y"></i><i class="t"></i><i></i><i></i></div></div><b>3</b></div>
+            <div class="rank"><span class="pos">3</span><div class="av"><img src="{{img:mascot_buho_adult}}" alt=""></div><div class="grow"><b class="small">Ana</b><div class="days" style="margin-top:4px"><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i class="t"></i><i></i><i></i></div></div><b>3</b></div>
+          </div>
+          <div class="card small muted" style="line-height:1.5">Por días protegidos; los empates comparten puesto. Nunca por Reels bloqueados.</div>
+          <div class="card row"><span style="font-size:22px">🏆</span><div class="grow small"><b>Semana pasada</b><div class="muted tiny">Marcos, 7 de 7</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADUATION -->
+    <section class="screen" id="s-grad" data-title="Graduación juntos" style="background:radial-gradient(circle at 50% 30%,#3b3354,#121117 70%)">
+      <div class="confetti"></div>
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="scroll" style="text-align:center;padding-top:18px">
+        <div class="label">Día 21 juntos</div>
+        <div style="font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px">¡Lo habéis criado juntos!</div>
+        <div class="small muted"><span class="roomname">Los del piso</span> · 21 días de nido</div>
+        <img src="{{img:mascot_dragon_adult}}" style="width:190px;margin:12px auto 4px;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))" alt="">
+        <div style="display:flex;justify-content:center;gap:6px;margin:4px 0 14px">
+          <div class="av"><img src="{{img:mascot_clasica_adult}}" alt=""></div>
+          <div class="av"><img src="{{img:mascot_dragon_adult}}" alt=""></div>
+          <div class="av"><img src="{{img:mascot_lobo_hatchling}}" alt=""></div>
+          <div class="av"><img src="{{img:mascot_buho_adult}}" alt=""></div>
+        </div>
+        <span class="stamp">🪺 Sello: criado en el nido de <span class="roomname">Los del piso</span></span>
+        <p class="small muted" style="margin:12px 6px 14px;line-height:1.45">El Dragón entra en el bestiario de la sala. Un huevo nuevo os espera.</p>
+        <div class="btn btn-lav hl" data-act="share">Compartir</div>
+        <div class="btn hl" style="color:var(--muted)" data-go="create">Elegir el siguiente huevo</div>
+        <div class="btn hl" style="color:var(--muted)" data-go="room">Volver a la sala</div>
+      </div>
+    </section>
+
+    <!-- PAYWALL -->
+    <section class="screen" id="s-paywall" data-title="Pro 2027 (suscripción)">
+      <div class="status"><span>12:00</span><span>▾ ▮</span></div>
+      <div class="top"><span class="hl" style="font-size:18px;color:var(--muted)" data-back>✕</span><h2></h2></div>
+      <div class="scroll">
+        <div style="display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:0 0 8px">
+          <img src="{{img:mascot_tortuga_adult}}" style="width:56px" alt="">
+          <div class="negg sm fire" style="margin:0 0 6px"></div>
+          <img src="{{img:mascot_lobo_adult}}" style="width:74px" alt="">
+          <div class="negg sm moon" style="margin:0 0 6px"></div>
+          <img src="{{img:mascot_buho_adult}}" style="width:56px" alt="">
+        </div>
+        <div style="font-size:23px;font-weight:900;text-align:center;letter-spacing:-.02em">Basta! Pro</div>
+        <div class="small muted" style="text-align:center;margin:4px 0 12px">Más bestias, más control</div>
+        <div class="perk"><span>✦</span><span><b>6 especies Pro</b>, con Fénix, Kraken y Kitsune</span></div>
+        <div class="perk"><span>✦</span><span>Bloqueo de Facebook Reels y de la app entera</span></div>
+        <div class="perk"><span>✦</span><span>Pausas sin perder la racha</span></div>
+        <div class="perk"><span>✦</span><span>Criar especies Pro en tus salas</span></div>
+        <div class="plan sel" data-plan style="margin-top:12px"><span class="radio"></span><div class="grow"><b>Anual</b> <span class="pill" style="background:var(--ok-bg);color:var(--ok)">−44 %</span><div class="tiny muted">1,67 € al mes</div></div><b>19,99 €</b></div>
+        <div class="plan" data-plan><span class="radio"></span><div class="grow"><b>Mensual</b><div class="tiny muted">Cancela cuando quieras</div></div><b>2,99 €</b></div>
+        <div class="btn btn-lav hl" data-act="buy">Continuar</div>
+        <div class="tiny muted" style="text-align:center;margin-top:8px">¿Eras Founder? Tu Pro sigue activo para siempre.</div>
+      </div>
+    </section>
+
+    <!-- OVERLAYS -->
+    <div class="overlay" id="o-signin">
+      <div class="dim" data-close></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div style="display:flex;justify-content:center;align-items:flex-end;margin-bottom:8px">
+          <img src="{{img:mascot_dragon_hatchling}}" style="width:52px" alt="">
+          <img src="{{img:mascot_clasica_adult}}" style="width:62px" alt="">
+          <img src="{{img:mascot_buho_adult}}" style="width:52px" alt="">
+        </div>
+        <div style="font-size:20px;font-weight:800;text-align:center">Criad una criatura juntos</div>
+        <p class="small muted" style="text-align:center;margin:6px 0 12px;line-height:1.45">Crea una sala con tus amigos. Cada día que la mayoría aguante sin Reels, vuestro nido crece.</p>
+        <div class="check">✓ <span><b>Es opcional.</b> Basta! funciona igual sin cuenta.</span></div>
+        <div class="check">✓ <span><b>Solo se comparte:</b> si estuviste protegido, tu racha y el tiempo recuperado.</span></div>
+        <div class="check">✓ <span><b>Nunca:</b> qué apps usas, cuándo ni qué ves.</span></div>
+        <div class="check">✓ <span>Puedes <b>borrar tu cuenta</b> cuando quieras.</span></div>
+        <div class="btn btn-white hl" style="margin-top:14px" data-act="google"><span style="font-weight:800;color:#4285F4">G</span> Continuar con Google</div>
+        <div class="btn hl" style="color:var(--muted);margin-top:4px" data-close>Ahora no</div>
+      </div>
+    </div>
+    <div class="overlay" id="o-invite">
+      <div class="dim" data-close></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div style="font-size:19px;font-weight:800">Invita a tu sala</div>
+        <p class="small muted" style="margin:6px 0 0;line-height:1.45">4 de 10 plazas. Quien entre se une al nido desde mañana.</p>
+        <div class="code">PISO·7K2</div>
+        <div class="btn btn-lav hl" data-act="share">Compartir enlace</div>
+        <div class="btn btn-ghost hl" style="margin-top:8px" data-act="copy">Copiar código</div>
+        <p class="tiny muted" style="text-align:center;margin:12px 0 0">bastareels.com/g/PISO7K2 · sin la app, lleva a Google Play</p>
+      </div>
+    </div>
+    <div class="overlay" id="o-delete">
+      <div class="dim" data-close></div>
+      <div class="dialog">
+        <div style="font-size:18px;font-weight:800;margin-bottom:6px">¿Borrar tu cuenta?</div>
+        <p class="small muted" style="line-height:1.5;margin:0 0 14px">Se borran tu perfil, tus salas y tus datos del servidor. Tu racha y tu mascota personales siguen en el móvil.</p>
+        <div class="btn btn-red hl" data-act="delete">Borrar cuenta</div>
+        <div class="btn hl" style="color:var(--muted)" data-close>Cancelar</div>
+      </div>
+    </div>
+    <div class="overlay" id="o-join">
+      <div class="dim" data-close></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div style="font-size:19px;font-weight:800">Unirte con un código</div>
+        <div class="code" style="font-size:24px">PISO·7K2</div>
+        <div class="btn btn-lav hl" data-act="createroom">Unirme a la sala</div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="where">Pantalla: <b id="where">—</b></div>
+  <div class="ctrl">
+    <button data-reset>↺ Reiniciar</button>
+    <button data-hints>Mostrar zonas tocables</button>
+  </div>
+</div>
+
+<!-- ================= SIDE ================= -->
+<div class="side">
+  <h1>Basta! 4.0 — prototipo navegable<b>!</b></h1>
+  <p>Toca el móvil como si fuera la app. La navegación es la de siempre: <b>4 pestañas abajo</b> (Inicio, Diario, Bestiario, Ajustes), sin pestaña nueva.
+  Las salas se abren desde una tarjeta en Inicio o desde Ajustes, y todo lo social es opcional. Las bestias nuevas aún no tienen arte (huevos con "?").</p>
+
+  <h3 class="s">Mapa de navegación</h3>
+  <div class="map">
+    <svg viewBox="0 0 760 420" id="map" aria-label="Mapa de navegación">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f6a7a" stroke="none"/></marker></defs>
+      <rect x="140" y="10" width="616" height="60" rx="14" style="fill:none;stroke:#3a3644;stroke-dasharray:3 3"/>
+      <text class="sub" x="150" y="84">barra inferior · las 4 pestañas de siempre</text>
+      <path d="M110 40 H150"/>
+      <path d="M215 60 V110"/>
+      <path d="M215 152 V200"/>
+      <path d="M215 242 V290"/>
+      <path d="M150 48 Q112 48 112 180 Q112 311 150 311"/>
+      <path d="M290 311 H330"/>
+      <path d="M215 332 V381 H330"/>
+      <path d="M500 60 V110"/>
+      <path d="M500 152 V200"/>
+      <path d="M680 60 V110"/>
+      <g class="n new" data-node="whatsnew"><rect x="5" y="20" width="105" height="42"/><text x="16" y="38">Novedades</text><text class="sub" x="16" y="53">1.ª apertura</text></g>
+      <g class="n tab" data-node="home"><rect x="150" y="20" width="130" height="40"/><text x="162" y="38">Inicio</text><text class="sub" x="162" y="52">+ tarjeta nido</text></g>
+      <g class="n tab" data-node="diario"><rect x="295" y="20" width="120" height="40"/><text x="307" y="38">Diario</text><text class="sub" x="307" y="52">sin cambios</text></g>
+      <g class="n tab" data-node="bestiario"><rect x="430" y="20" width="140" height="40"/><text x="442" y="38">Bestiario</text><text class="sub" x="442" y="52">5 → 8 especies</text></g>
+      <g class="n tab" data-node="ajustes"><rect x="590" y="20" width="160" height="40"/><text x="602" y="38">Ajustes</text><text class="sub" x="602" y="52">+ Amigos y salas</text></g>
+      <g class="n new" data-node="signin"><rect x="150" y="110" width="140" height="42"/><text x="162" y="128">Entrar con Google</text><text class="sub" x="162" y="143">sheet · opcional</text></g>
+      <g class="n new" data-node="create"><rect x="150" y="200" width="140" height="42"/><text x="162" y="218">Nueva sala</text><text class="sub" x="162" y="233">nombre + huevo (8)</text></g>
+      <g class="n new" data-node="room"><rect x="150" y="290" width="140" height="42"/><text x="162" y="308">Sala</text><text class="sub" x="162" y="323">Nido · Semana</text></g>
+      <g class="n new" data-node="invite"><rect x="330" y="290" width="130" height="42"/><text x="342" y="308">Invitar</text><text class="sub" x="342" y="323">código + enlace</text></g>
+      <g class="n new" data-node="grad"><rect x="330" y="360" width="200" height="42"/><text x="342" y="378">Graduación juntos</text><text class="sub" x="342" y="393">día 21 → sello → huevo nuevo</text></g>
+      <g class="n new" data-node="beast"><rect x="430" y="110" width="140" height="42"/><text x="442" y="128">Ficha bestia nueva</text><text class="sub" x="442" y="143">Fénix · Kraken · Kitsune</text></g>
+      <g class="n" data-node="paywall"><rect x="430" y="200" width="140" height="42"/><text x="442" y="218">Pro 2027</text><text class="sub" x="442" y="233">anual · mensual</text></g>
+      <g class="n new" data-node="delete"><rect x="590" y="110" width="160" height="42"/><text x="602" y="128">Cerrar sesión / borrar</text><text class="sub" x="602" y="143">diálogo de confirmación</text></g>
+      <text class="sub" x="40" y="250" transform="rotate(-90 40 250)" style="opacity:0">.</text>
+      <text class="sub" x="118" y="270">ya tienes sala</text>
+    </svg>
+    <div class="legend"><span><i style="background:#2b2540;border:1px solid #8b7cf6"></i>Pestaña (ya existe)</span><span><i style="border:1px dashed #dc2626"></i>Pantalla nueva en 4.0</span><span><i style="background:#26242d;border:1px solid #3a3644"></i>Cambia en 4.0</span><span>Toca un recuadro para ir a esa pantalla</span></div>
+  </div>
+
+  <h3 class="s">Recorridos para probar</h3>
+  <div class="flows">
+    <button class="flow-b" data-flow="a"><b>A · Primera apertura tras actualizar</b><br><span>Novedades → Empezar → Inicio (sin cuenta: tarjeta "Criad una criatura con amigos")</span></button>
+    <button class="flow-b" data-flow="b"><b>B · Crear una sala</b><br><span>Inicio → tarjeta → Entrar con Google → Nueva sala → elegir huevo → Crear → Sala</span></button>
+    <button class="flow-b" data-flow="c"><b>C · El día a día en la sala</b><br><span>Sala: Nido (estado de cada uno, ánimo) → pestaña Semana → Invitar</span></button>
+    <button class="flow-b" data-flow="d"><b>D · Graduación juntos</b><br><span>Sala → "Demo: saltar al día 21" → Compartir / siguiente huevo</span></button>
+    <button class="flow-b" data-flow="e"><b>E · Descubrir una bestia nueva</b><br><span>Bestiario → tocar Fénix / Kraken / Kitsune → Desbloquear con Pro → Paywall</span></button>
+    <button class="flow-b" data-flow="f"><b>F · Cuenta y privacidad</b><br><span>Ajustes → Amigos y salas → Cerrar sesión o Borrar cuenta (vuelve a la app sin cuenta)</span></button>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  const S = {signedIn:false, stack:[], cur:null, nest:9};
+  const titles = {};
+  document.querySelectorAll('.screen').forEach(s=>titles[s.id.slice(2)] = s.dataset.title);
+  const tabs = [['home','⌂','Inicio'],['diario','↗','Diario'],['bestiario','🐾','Bestiario'],['ajustes','☰','Ajustes']];
+  document.querySelectorAll('.screen[data-tab]').forEach(s=>{
+    s.querySelector('.nav').innerHTML = tabs.map(t=>`<span data-tabgo="${t[0]}" class="${s.dataset.tab===t[0]?'on':''}"><i>${t[1]}</i>${t[2]}</span>`).join('');
+  });
+  const beasts = {
+    fenix:{n:'Fénix',k:'Especie Pro · Fuego',c:'fire',s:'Renace de sus cenizas. Si has perdido la racha, esta es tu bestia: cada caída es el principio de algo.'},
+    kraken:{n:'Kraken',k:'Especie Pro · Mar',c:'sea',s:'Tentáculos que ya no te atrapan. El scroll infinito, domado.'},
+    kitsune:{n:'Kitsune',k:'Especie Pro · Luna',c:'moon',s:'Zorro lunar que gana una cola con cada logro. Paciencia y astucia.'}
+  };
+  function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1800)}
+  function applyState(){
+    document.querySelectorAll('.only-in').forEach(e=>e.style.display=S.signedIn?'':'none');
+    document.querySelectorAll('.only-out').forEach(e=>e.style.display=S.signedIn?'none':'');
+    document.querySelectorAll('.nestday').forEach(e=>e.textContent=(e.closest('.label')?'día ':'Día ')+S.nest);
+    const r=document.getElementById('nestring'); if(r) r.style.setProperty('--deg',(S.nest/21*360)+'deg');
+  }
+  function closeOverlays(){document.querySelectorAll('.overlay').forEach(o=>o.classList.remove('on'))}
+  function go(id, push=true){
+    if(!document.getElementById('s-'+id)) return;
+    closeOverlays();
+    if(push && S.cur && S.cur!==id) S.stack.push(S.cur);
+    S.cur=id;
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id==='s-'+id));
+    document.getElementById('where').textContent = titles[id];
+    document.querySelectorAll('#map .n').forEach(n=>n.classList.toggle('on', n.dataset.node===id));
+    const sc=document.querySelector('#s-'+id+' .scroll'); if(sc) sc.scrollTop=0;
+    applyState();
+  }
+  function back(){ go(S.stack.pop()||'home', false) }
+  function overlay(id){ document.getElementById('o-'+id).classList.add('on'); }
+  function roomTab(t){
+    document.querySelectorAll('[data-rtab]').forEach(x=>x.classList.toggle('on',x.dataset.rtab===t));
+    document.getElementById('r-nest').style.display=t==='nest'?'':'none';
+    document.getElementById('r-week').style.display=t==='week'?'':'none';
+  }
+  function beast(k){
+    const b=beasts[k];
+    document.getElementById('b-name').textContent=b.n;
+    document.getElementById('b-kind').textContent=b.k;
+    document.getElementById('b-egg').className='negg lg '+b.c;
+    document.getElementById('b-story').textContent=b.s;
+    document.getElementById('b-stages').innerHTML=['Huevo','Día 3','Día 8','Día 21'].map((l,i)=>`<div class="tiny muted" style="${i?'opacity:.5':''}"><div class="negg sm ${i?'':b.c}" style="${i?'background:#3a3644;':''}margin-bottom:4px"></div>${l}</div>`).join('');
+    go('beast');
+  }
+  const acts = {
+    signin:()=>overlay('signin'),
+    google:()=>{ S.signedIn=true; closeOverlays(); toast('Conectado con Google'); go('create'); },
+    createroom:()=>{ S.nest=9; roomTab('nest'); go('room'); toast('Sala lista'); },
+    joinroom:()=>overlay('join'),
+    invite:()=>overlay('invite'),
+    share:()=>toast('Se abre el menú de compartir de Android'),
+    copy:()=>toast('Código copiado'),
+    cheer:(el)=>{ el.textContent='Enviado ✓'; el.classList.add('done'); toast('Ana recibirá tus ánimos'); },
+    skip21:()=>{ S.nest=21; go('grad'); },
+    signout:()=>{ S.signedIn=false; toast('Sesión cerrada'); go('ajustes',false); },
+    askdelete:()=>overlay('delete'),
+    delete:()=>{ S.signedIn=false; closeOverlays(); toast('Cuenta borrada'); go('ajustes',false); },
+    buy:()=>toast('Se abre la compra de Google Play')
+  };
+  document.getElementById('phone').addEventListener('click', e=>{
+    const t=e.target.closest('[data-go],[data-act],[data-back],[data-close],[data-tabgo],[data-rtab],[data-beast],[data-egg],[data-plan]');
+    if(!t) return;
+    if(t.dataset.tabgo){ S.stack=[]; go(t.dataset.tabgo,false); return; }
+    if(t.dataset.rtab){ roomTab(t.dataset.rtab); return; }
+    if(t.dataset.beast){ beast(t.dataset.beast); return; }
+    if(t.dataset.egg){ t.parentNode.querySelectorAll('div[data-egg]').forEach(d=>d.classList.toggle('sel',d===t)); return; }
+    if(t.hasAttribute('data-plan')){ t.parentNode.querySelectorAll('[data-plan]').forEach(d=>d.classList.toggle('sel',d===t)); return; }
+    if(t.hasAttribute('data-close')){ closeOverlays(); return; }
+    if(t.hasAttribute('data-back')){ back(); return; }
+    if(t.dataset.go){
+      if(t.dataset.go==='room' && !S.signedIn){ overlay('signin'); return; }
+      if(t.dataset.go==='create') S.nest=0;
+      go(t.dataset.go); return;
+    }
+    if(t.dataset.act && acts[t.dataset.act]) acts[t.dataset.act](t);
+  });
+  document.querySelectorAll('#map .n').forEach(n=>n.addEventListener('click',()=>{
+    const id=n.dataset.node;
+    if(id==='signin'){ go('home'); overlay('signin'); return; }
+    if(id==='invite'){ S.signedIn=true; go('room'); overlay('invite'); return; }
+    if(['room','create','grad'].includes(id)) S.signedIn=true;
+    if(id==='beast'){ beast('fenix'); return; }
+    if(id==='delete'){ S.signedIn=true; go('ajustes'); overlay('delete'); return; }
+    if(id==='room') roomTab('nest');
+    go(id);
+  }));
+  const flows = {
+    a:()=>{S.signedIn=false;S.stack=[];go('whatsnew',false)},
+    b:()=>{S.signedIn=false;S.stack=[];go('home',false)},
+    c:()=>{S.signedIn=true;S.nest=9;roomTab('nest');S.stack=['home'];go('room',false)},
+    d:()=>{S.signedIn=true;S.nest=9;roomTab('nest');S.stack=['home'];go('room',false);toast('Toca "Demo: saltar al día 21"')},
+    e:()=>{S.stack=[];go('bestiario',false)},
+    f:()=>{S.signedIn=true;S.stack=[];go('ajustes',false)}
+  };
+  document.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',()=>flows[b.dataset.flow]()));
+  document.querySelector('[data-reset]').addEventListener('click',()=>{S.signedIn=false;S.nest=9;S.stack=[];go('whatsnew',false)});
+  document.querySelector('[data-hints]').addEventListener('click',()=>document.body.classList.toggle('hints'));
+  go('whatsnew',false);
+})();
+</script>
+</body>
+</html>

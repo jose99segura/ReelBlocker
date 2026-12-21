@@ -1,6 +1,9 @@
 # Social update 2027 (friends and rankings)
 
-Status: **idea, not started.** Written 2026-12-13 from a strategy discussion. Nothing here is built.
+Status: **planned for 4.0 (2027-01-15), not started.** Written 2026-12-13 from a strategy
+discussion. The concrete design and schedule (optional "Continue with Google", private groups of up
+to 10, weekly ranking by days protected, `basta-api` on Coolify) are in
+`docs/PLAN-4.0-2027-01-15.md`; it supersedes the "Minimal first version" below.
 
 Goal: make Basta! social so people compete with friends, as the major change of the first 2027
 update. It gives the subscription a recurring reason to stay (see `MONETIZATION-2027.md`) and is a

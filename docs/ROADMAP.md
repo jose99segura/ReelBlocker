@@ -13,7 +13,13 @@ Ships with the Founder campaign. The price change moved to 2026-12-15 (decided 2
 - Share cards: graduation shows stars on re-graduation; Founder badge card.
 - Rate card from day 1 of the streak (was day 3).
 
-## 3.1 — January 2027
+## 4.0 — 15 January 2027
+
+Scope and schedule: `docs/PLAN-4.0-2027-01-15.md` (decided 2026-12-21): three new Pro beasts,
+optional Google sign-in with friends groups and a weekly ranking, the subscription. Shop, coins,
+accessories, companions and Wrapped are hidden in 4.0. The items below moved to 4.1.
+
+## 4.1 — after 4.0
 
 5. **Referral with reward.** A friend installs from your link and activates Basta! → both get a cosmetic (mascot aura/colour). No backend: Play Install Referrer carries the inviter's code; reward only after the friend's protection is active, to avoid abuse (BackToLife's two-sided referral pays only after the friend enables a filter).
 6. **Commit mode (Pro).** Turning protection off (or loosening breaks) only takes effect after a 24 h wait. Equivalent of BackToLife's "Hardcore" mode.

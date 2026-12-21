@@ -74,6 +74,13 @@ class RetentionLogicTest {
         assertTrue(YearWrapped.shouldShow(LocalDate.of(2027, 12, 2), 10, 2026))
     }
 
+    @Test
+    fun wrapped_is_hidden_when_3_1_ships() {
+        // 4.0 goes live on 15 Jan 2027; Wrapped must already be out of season
+        // without a flag (docs/BUILD-4.0.md, M0).
+        assertFalse(YearWrapped.shouldShow(LocalDate.of(2027, 1, 15), 10, 0))
+    }
+
     // ---- Weekly summary timing ----
 
     @Test

@@ -65,7 +65,7 @@ object Premium {
     fun isFounderWindow(nowMs: Long): Boolean = nowMs < FOUNDER_CUTOFF_MS
 
     /** Headline price fallback: the Founder price before the cutoff, the yearly one after. */
-    fun fallbackPrice(nowMs: Long = System.currentTimeMillis()): String =
+    fun fallbackPrice(nowMs: Long = AppClock.nowMs()): String =
         if (isFounderWindow(nowMs)) FOUNDER_PRICE else ANNUAL_PRICE
 
     /** Plans offered at [nowMs]: the Founder one-time before the cutoff, subscriptions after. */

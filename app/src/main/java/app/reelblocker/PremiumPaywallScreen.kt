@@ -79,7 +79,7 @@ internal fun PremiumPaywallScreen(
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // Fallback: si no se pasó la especie, leer la actual desde Collection.
     val freeSpecies = nextFreeSpecies ?: Collection.currentSpecies(ctx)
-    val inFounderWindow = Premium.isFounderWindow(System.currentTimeMillis())
+    val inFounderWindow = Premium.isFounderWindow(AppClock.nowMs())
     val founderPrice = Premium.priceLabel ?: Premium.FOUNDER_PRICE
     val annualPrice = Premium.annualPriceLabel ?: Premium.ANNUAL_PRICE
     val monthlyPrice = Premium.monthlyPriceLabel ?: Premium.MONTHLY_PRICE

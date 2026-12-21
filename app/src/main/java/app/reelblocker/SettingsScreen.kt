@@ -463,6 +463,19 @@ fun SettingsScreen(
                         Collection.devClear(ctx)
                         refreshKey++
                     }
+                    // Fake clock (AppClock): shifts the app's date, not the streak count.
+                    DevButton("Fecha: ${AppClock.today()} · +1 día") {
+                        AppClock.devSetOffset(ctx, AppClock.offsetDays + 1)
+                        refreshKey++
+                    }
+                    DevButton("Fecha: saltar al 15 ene 2027 (fin Founder)") {
+                        AppClock.devSetToday(ctx, java.time.LocalDate.of(2027, 1, 15))
+                        refreshKey++
+                    }
+                    DevButton("Fecha: volver a la real") {
+                        AppClock.devSetOffset(ctx, 0)
+                        refreshKey++
+                    }
                 }
                 Spacer(Modifier.height(8.dp))
             }
@@ -640,7 +653,7 @@ private fun ProUpsellCard(onClick: () -> Unit) {
                 )
                 Text(
                     text = stringResource(
-                        if (Premium.isFounderWindow(System.currentTimeMillis())) R.string.settings_row_pro_off_subtitle
+                        if (Premium.isFounderWindow(AppClock.nowMs())) R.string.settings_row_pro_off_subtitle
                         else R.string.settings_row_pro_off_subtitle_plans
                     ),
                     style = MaterialTheme.typography.bodySmall,

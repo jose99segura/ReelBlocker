@@ -200,7 +200,7 @@ object Stats {
     }
 
     private fun purgeOld(history: JSONObject): JSONObject {
-        val cutoff = LocalDate.now().minusDays(MAX_HISTORY_DAYS)
+        val cutoff = AppClock.today().minusDays(MAX_HISTORY_DAYS)
         val keysToRemove = mutableListOf<String>()
         val iter = history.keys()
         while (iter.hasNext()) {
@@ -226,7 +226,7 @@ object Stats {
     fun increment(ctx: Context, pkg: String) {
         val p = prefs(ctx)
         val history = purgeOld(loadHistory(p))
-        val today = LocalDate.now().toString()
+        val today = AppClock.today().toString()
         val entry = history.optJSONObject(today) ?: JSONObject()
 
         entry.put("t", entry.optInt("t") + 1)
@@ -258,7 +258,7 @@ object Stats {
     /** Contadores del dia de hoy. */
     fun read(ctx: Context): Counts {
         val history = loadHistory(prefs(ctx))
-        val today = LocalDate.now().toString()
+        val today = AppClock.today().toString()
         val entry = history.optJSONObject(today) ?: return Counts.ZERO
         return entry.toCounts()
     }
@@ -316,7 +316,7 @@ object Stats {
      */
     fun readLastDays(ctx: Context, days: Int): List<DayCounts> {
         val history = loadHistory(prefs(ctx))
-        val today = LocalDate.now()
+        val today = AppClock.today()
         return (days - 1 downTo 0).map { offset ->
             val date = today.minusDays(offset.toLong())
             val counts = history.optJSONObject(date.toString())?.toCounts() ?: Counts.ZERO

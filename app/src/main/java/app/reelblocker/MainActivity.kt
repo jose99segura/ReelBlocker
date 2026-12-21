@@ -115,6 +115,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Status bar transparente para que el gradiente del hero "fluya" desde arriba.
         WindowCompat.setDecorFitsSystemWindows(window, true)
+        AppClock.load(applicationContext)
         Premium.init(applicationContext)
         Streak.migrateToV21IfNeeded(applicationContext)
         // Avance de racha en segundo plano (independiente de abrir la app).
@@ -290,7 +291,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     }
 
     LaunchedEffect(welcomeCoinsTick) {
-        if (welcomeCoinsTick == 0) return@LaunchedEffect
+        if (welcomeCoinsTick == 0 || !ShopNav.ENABLED) return@LaunchedEffect
         snackbarHostState.showSnackbar(ctx.getString(R.string.shop_welcome_snackbar, Accessories.WELCOME_COINS))
     }
 
@@ -305,10 +306,10 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         if (lu.isRankUp) return@LaunchedEffect
         Profile.markLevelSeen(ctx, lu.toLevel)
         snackbarHostState.showSnackbar(
-            ctx.getString(
+            if (ShopNav.ENABLED) ctx.getString(
                 R.string.profile_level_up_snackbar_coins,
                 lu.toLevel, (lu.toLevel - lu.fromLevel) * Accessories.COINS_PER_LEVEL
-            )
+            ) else ctx.getString(R.string.profile_level_up_snackbar, lu.toLevel)
         )
         levelUp = null
     }
@@ -373,7 +374,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         }
 
         if (ShopNav.open) {
-            ShopScreen(onClose = { ShopNav.open = false })
+            if (ShopNav.ENABLED) ShopScreen(onClose = { ShopNav.open = false })
         }
         WrappedNav.data?.let { data ->
             WrappedStories(data = data, onClose = { WrappedNav.data = null })
@@ -505,7 +506,7 @@ private fun HomeScreen(
     var showHowItWorks by remember { mutableStateOf(false) }
     var showRateCard by remember(refreshKey) { mutableStateOf(RateCard.isVisible(ctx)) }
     var showFounderCard by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isVisible(ctx)) }
-    val founderDaysLeft = remember(refreshKey) { FounderCountdown.daysLeft(System.currentTimeMillis()) }
+    val founderDaysLeft = remember(refreshKey) { FounderCountdown.daysLeft(AppClock.nowMs()) }
     var showFounderNotice by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isFounderNoticeVisible(ctx)) }
     var showWrapped by remember(refreshKey) { mutableStateOf(YearWrapped.isVisible(ctx)) }
     // Opened from the "your year is ready" notification: go straight to the stories.

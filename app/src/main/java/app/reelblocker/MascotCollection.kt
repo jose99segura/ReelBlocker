@@ -43,7 +43,7 @@ object Collection {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun today(): String =
-        LocalDate.now(ZoneId.systemDefault()).toString()
+        AppClock.today().toString()
 
     /** Especie activa (la del huevo actualmente en juego). */
     fun currentSpecies(ctx: Context): MascotSpecies {

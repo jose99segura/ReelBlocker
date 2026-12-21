@@ -74,7 +74,7 @@ object FounderCountdown {
 
     fun isVisible(ctx: Context): Boolean = shouldShow(
         isPro = Premium.isPro(ctx),
-        nowMs = System.currentTimeMillis(),
+        nowMs = AppClock.nowMs(),
         dismissedMs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(KEY_DISMISSED_MS, 0L)
     )
 
@@ -96,7 +96,7 @@ object FounderCountdown {
 
     fun isFounderNoticeVisible(ctx: Context): Boolean = shouldShowFounderNotice(
         isFounder = Premium.isPro(ctx) && Premium.isFounder(ctx),
-        nowMs = System.currentTimeMillis(),
+        nowMs = AppClock.nowMs(),
         dismissed = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_FOUNDER_NOTICE_DISMISSED, false)
     )
 

@@ -123,7 +123,7 @@ object Reminders {
 
     private fun checkFounder(ctx: Context) {
         val p = prefs(ctx)
-        val daysLeft = FounderCountdown.daysLeft(System.currentTimeMillis())
+        val daysLeft = FounderCountdown.daysLeft(AppClock.nowMs())
         val due = founderReminderDue(
             Premium.isPro(ctx), daysLeft,
             p.getBoolean(KEY_FOUNDER_7_SENT, false), p.getBoolean(KEY_FOUNDER_LAST_SENT, false)

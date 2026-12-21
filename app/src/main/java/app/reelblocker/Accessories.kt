@@ -157,8 +157,13 @@ object Accessories {
 
     // ---- Wearing -------------------------------------------------------------
 
-    /** Worn items, only if owned (a restored or edited pref can't fake one). */
+    /**
+     * Worn items, only if owned (a restored or edited pref can't fake one).
+     * Nothing is worn while the shop is switched off ([Features.SHOP]); the
+     * choice stays saved and comes back with the shop.
+     */
     fun worn(ctx: Context): Worn {
+        if (!Features.SHOP) return Worn(aura = null, hat = null, companion = null)
         val p = prefs(ctx)
         val have = owned(ctx)
         fun acc(key: String, slot: Accessory.Slot) = Accessory.byId(p.getString(key, null))

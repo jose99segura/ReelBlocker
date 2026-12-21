@@ -61,6 +61,8 @@ import androidx.compose.ui.unit.dp
 
 /** Opens the shop from anywhere (Bestiary, level sheet) without threading callbacks. */
 object ShopNav {
+    /** See [Features.SHOP]. */
+    const val ENABLED = Features.SHOP
     var open by mutableStateOf(false)
 }
 

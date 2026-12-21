@@ -54,7 +54,7 @@ object YearWrapped {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private fun today(): LocalDate = LocalDate.now(ZoneId.systemDefault())
+    private fun today(): LocalDate = AppClock.today()
 
     fun currentYear(): Int? = seasonYear(today())
 

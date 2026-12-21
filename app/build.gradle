@@ -66,6 +66,10 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+        // java.time (streak days, stats, Founder dates) only exists from
+        // API 26; desugaring backports it to minSdk 24 (Android 7.0/7.1),
+        // where the app would otherwise crash with NoClassDefFoundError.
+        coreLibraryDesugaringEnabled true
     }
 
     buildFeatures {
@@ -81,6 +85,8 @@ kotlin {
 }
 
 dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+
     implementation 'androidx.core:core-ktx:1.13.1'
     implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.activity:activity-compose:1.9.0'

@@ -97,6 +97,20 @@ object Premium {
     // 2027-01-15T00:00:00Z: moved from 1 January 2027 to 15 December 2026 (2026-12-02) and then to 15 January 2027 (2026-12-13).
     const val FOUNDER_CUTOFF_MS = 1_799_971_200_000L
 
+    /** The cutoff day, localized ("15 January"); the copy never hard-codes it. */
+    fun cutoffDayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
+        dayLabel(FOUNDER_CUTOFF_MS, locale)
+
+    /** The last day the Founder price is on sale ("14 January"). */
+    fun lastFounderDayLabel(locale: java.util.Locale = java.util.Locale.getDefault()): String =
+        dayLabel(FOUNDER_CUTOFF_MS - 24L * 60 * 60 * 1000, locale)
+
+    private fun dayLabel(ms: Long, locale: java.util.Locale): String {
+        val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMM")
+        return java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneOffset.UTC).toLocalDate()
+            .format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale))
+    }
+
     /** Estado vivo para Compose. */
     var isProLive by mutableStateOf(false)
         private set

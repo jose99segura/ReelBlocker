@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Home card for the last weeks of the Founder window: honest countdown to the
- * public 2026-12-15 price change, CTA opens the paywall. See [FounderCountdown].
+ * public price change on [Premium.cutoffDayLabel], CTA opens the paywall. See [FounderCountdown].
  */
 @Composable
 internal fun FounderCountdownCard(
@@ -130,7 +130,7 @@ internal fun FounderNoticeCard(onDismiss: () -> Unit) {
                 }
             }
             Text(
-                text = stringResource(R.string.founder_notice_body, Premium.ANNUAL_PRICE, Premium.MONTHLY_PRICE),
+                text = stringResource(R.string.founder_notice_body, Premium.ANNUAL_PRICE, Premium.MONTHLY_PRICE, Premium.cutoffDayLabel()),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
                 modifier = Modifier.padding(top = 6.dp, end = 12.dp)

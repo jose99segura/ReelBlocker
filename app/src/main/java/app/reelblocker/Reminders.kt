@@ -130,7 +130,10 @@ object Reminders {
         ) ?: return
         val (title, body) = when (due) {
             FounderReminder.SEVEN_DAYS -> ctx.getString(R.string.reminder_founder_7_title) to
-                ctx.getString(R.string.reminder_founder_7_body, Premium.FOUNDER_PRICE, Premium.ANNUAL_PRICE)
+                ctx.getString(
+                    R.string.reminder_founder_7_body, Premium.FOUNDER_PRICE, Premium.ANNUAL_PRICE,
+                    Premium.lastFounderDayLabel(), Premium.cutoffDayLabel()
+                )
             FounderReminder.LAST_DAY -> ctx.getString(R.string.reminder_founder_last_title) to
                 ctx.getString(R.string.reminder_founder_last_body, Premium.FOUNDER_PRICE, Premium.ANNUAL_PRICE)
         }

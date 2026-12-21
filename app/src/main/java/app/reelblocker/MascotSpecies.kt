@@ -45,9 +45,33 @@ enum class MascotSpecies(
         displayNameRes = R.string.mascot_species_owl,
         accentTint = Color(0xFFA16207),
         tier = Tier.PRO
+    ),
+
+    // ---- New in 4.0 (Features.NEW_SPECIES). Working names; sprites are
+    // placeholders (recolored copies) until the final art lands. ----
+    FENIX(
+        id = "fenix",
+        displayNameRes = R.string.mascot_species_phoenix,
+        accentTint = Color(0xFFE11D48),
+        tier = Tier.PRO
+    ),
+    KRAKEN(
+        id = "kraken",
+        displayNameRes = R.string.mascot_species_kraken,
+        accentTint = Color(0xFF0891B2),
+        tier = Tier.PRO
+    ),
+    KITSUNE(
+        id = "kitsune",
+        displayNameRes = R.string.mascot_species_kitsune,
+        accentTint = Color(0xFFC026D3),
+        tier = Tier.PRO
     );
 
     val isPro: Boolean get() = tier == Tier.PRO
+
+    /** Added in 4.0; shown with a "New" badge until collected. */
+    val isNew: Boolean get() = this in NEW_IN_40
 
     /**
      * Sprite webp (render 3D) para esta especie en una fase de evolución.
@@ -86,6 +110,24 @@ enum class MascotSpecies(
             MascotLevel.HATCHLING -> R.drawable.mascot_buho_hatchling
             MascotLevel.ADULT -> R.drawable.mascot_buho_adult
         }
+        FENIX -> when (level) {
+            MascotLevel.EGG -> R.drawable.mascot_fenix_egg
+            MascotLevel.CRACKING -> R.drawable.mascot_fenix_cracking
+            MascotLevel.HATCHLING -> R.drawable.mascot_fenix_hatchling
+            MascotLevel.ADULT -> R.drawable.mascot_fenix_adult
+        }
+        KRAKEN -> when (level) {
+            MascotLevel.EGG -> R.drawable.mascot_kraken_egg
+            MascotLevel.CRACKING -> R.drawable.mascot_kraken_cracking
+            MascotLevel.HATCHLING -> R.drawable.mascot_kraken_hatchling
+            MascotLevel.ADULT -> R.drawable.mascot_kraken_adult
+        }
+        KITSUNE -> when (level) {
+            MascotLevel.EGG -> R.drawable.mascot_kitsune_egg
+            MascotLevel.CRACKING -> R.drawable.mascot_kitsune_cracking
+            MascotLevel.HATCHLING -> R.drawable.mascot_kitsune_hatchling
+            MascotLevel.ADULT -> R.drawable.mascot_kitsune_adult
+        }
     }
 
     /** Huevo (nivel EGG) de la especie. Atajo de [spriteRes]. */
@@ -98,7 +140,18 @@ enum class MascotSpecies(
 
         val DEFAULT: MascotSpecies = CLASICA
 
-        fun freeSpecies(): List<MascotSpecies> = entries.filter { it.tier == Tier.FREE }
-        fun proSpecies(): List<MascotSpecies> = entries.filter { it.tier == Tier.PRO }
+        /** The species added in 4.0. */
+        val NEW_IN_40: Set<MascotSpecies> get() = setOf(FENIX, KRAKEN, KITSUNE)
+
+        /**
+         * Species that exist for the user: every entry, minus the 4.0 ones while
+         * [Features.NEW_SPECIES] is off. Use this, not `entries`, for pools,
+         * counts and grids; `fromIdOrNull` still parses every id.
+         */
+        fun available(newSpecies: Boolean = Features.NEW_SPECIES): List<MascotSpecies> =
+            entries.filter { newSpecies || it !in NEW_IN_40 }
+
+        fun freeSpecies(): List<MascotSpecies> = available().filter { it.tier == Tier.FREE }
+        fun proSpecies(): List<MascotSpecies> = available().filter { it.tier == Tier.PRO }
     }
 }

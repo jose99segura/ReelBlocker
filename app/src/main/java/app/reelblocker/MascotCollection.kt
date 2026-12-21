@@ -184,7 +184,7 @@ object Collection {
         isPro: Boolean,
         random: kotlin.random.Random = kotlin.random.Random.Default
     ): SelectResult {
-        val pool = if (isPro) MascotSpecies.entries.toList() else MascotSpecies.freeSpecies()
+        val pool = if (isPro) MascotSpecies.available() else MascotSpecies.freeSpecies()
         val uncollected = pool.filter { it !in collected && it != justArchived }
         if (uncollected.isNotEmpty()) {
             return SelectResult(uncollected.random(random), markPendingProUnlock = false)
@@ -222,7 +222,7 @@ object Collection {
         justArchived: MascotSpecies,
         isPro: Boolean
     ): List<MascotSpecies>? {
-        val pool = if (isPro) MascotSpecies.entries.toList() else MascotSpecies.freeSpecies()
+        val pool = if (isPro) MascotSpecies.available() else MascotSpecies.freeSpecies()
         val afterArchive = collected + justArchived
         return if (pool.all { it in afterArchive }) pool else null
     }

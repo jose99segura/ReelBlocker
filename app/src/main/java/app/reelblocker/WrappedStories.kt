@@ -316,14 +316,14 @@ private fun StoryContent(page: StoryPage, data: WrappedData, onShare: () -> Unit
         )
         StoryPage.BESTIARY -> StoryLayout(
             eyebrow = stringResource(R.string.wrapped_story_bestiary_eyebrow),
-            headline = "${data.collected.size} / ${MascotSpecies.entries.size}",
+            headline = "${data.collected.size} / ${MascotSpecies.available().size}",
             body = stringResource(
                 if (data.collected.isEmpty()) R.string.wrapped_story_bestiary_body_empty
                 else R.string.wrapped_story_bestiary_body
             ),
             art = {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MascotSpecies.entries.forEach { sp ->
+                    MascotSpecies.available().forEach { sp ->
                         val have = sp in data.collected
                         MascotCanvas(
                             level = if (have) MascotLevel.ADULT else MascotLevel.EGG,

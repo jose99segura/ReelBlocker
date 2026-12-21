@@ -136,7 +136,7 @@ fun OnboardingScreen(
         ),
         OnboardingPage(
             title = stringResource(R.string.onboarding_p2_title),
-            body = stringResource(R.string.onboarding_p2_body),
+            body = stringResource(R.string.onboarding_p2_body, MascotSpecies.available().size),
             customContent = { MascotIntroVisual() }
         ),
         OnboardingPage(

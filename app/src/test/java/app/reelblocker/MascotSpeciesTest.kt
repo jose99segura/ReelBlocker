@@ -21,12 +21,30 @@ class MascotSpeciesTest {
     }
 
     @Test
-    fun proSpecies_contiene_exactamente_tortuga_lobo_buho() {
+    fun proSpecies_son_tortuga_lobo_buho_y_las_tres_de_4_0() {
         val pro = MascotSpecies.proSpecies()
-        assertEquals(3, pro.size)
-        assertTrue(MascotSpecies.TORTUGA in pro)
-        assertTrue(MascotSpecies.LOBO in pro)
-        assertTrue(MascotSpecies.BUHO in pro)
+        assertEquals(6, pro.size)
+        listOf(
+            MascotSpecies.TORTUGA, MascotSpecies.LOBO, MascotSpecies.BUHO,
+            MascotSpecies.FENIX, MascotSpecies.KRAKEN, MascotSpecies.KITSUNE
+        ).forEach { assertTrue(it in pro) }
+    }
+
+    @Test
+    fun new_species_are_pro_and_marked_new() {
+        MascotSpecies.NEW_IN_40.forEach {
+            assertTrue(it.isPro)
+            assertTrue(it.isNew)
+        }
+        assertFalse(MascotSpecies.BUHO.isNew)
+    }
+
+    @Test
+    fun switching_new_species_off_restores_the_five() {
+        assertEquals(5, MascotSpecies.available(newSpecies = false).size)
+        assertEquals(8, MascotSpecies.available(newSpecies = true).size)
+        // Stored ids still parse when the switch is off.
+        assertEquals(MascotSpecies.KITSUNE, MascotSpecies.fromIdOrNull("kitsune"))
     }
 
     @Test
@@ -39,9 +57,9 @@ class MascotSpeciesTest {
     }
 
     @Test
-    fun cubrimos_las_5_especies() {
+    fun cubrimos_las_8_especies() {
         val total = MascotSpecies.freeSpecies().size + MascotSpecies.proSpecies().size
-        assertEquals(MascotSpecies.entries.size, total)
-        assertEquals(5, MascotSpecies.entries.size)
+        assertEquals(MascotSpecies.available().size, total)
+        assertEquals(8, MascotSpecies.entries.size)
     }
 }

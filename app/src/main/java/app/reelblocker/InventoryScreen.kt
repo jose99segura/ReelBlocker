@@ -100,7 +100,7 @@ fun InventoryScreen(
     }
     val uniqueCount = firstByMember.size
     val stars = remember(refreshKey) { Collection.starsFrom(entries) }
-    val totalSpecies = MascotSpecies.entries.size
+    val totalSpecies = MascotSpecies.available().size
     val currentSpecies = remember(refreshKey) { Collection.currentSpecies(ctx) }
     val streakState = remember(refreshKey) { Streak.current(ctx) }
     val isPro = Premium.isProLive
@@ -203,7 +203,7 @@ private fun HeroCount(unique: Int, total: Int) {
         )
         Text(
             text = if (unique == total)
-                stringResource(R.string.inventory_hero_subtitle_complete)
+                stringResource(R.string.inventory_hero_subtitle_complete, MascotSpecies.available().size)
             else
                 stringResource(R.string.inventory_hero_subtitle_progress),
             style = MaterialTheme.typography.bodyMedium,
@@ -237,14 +237,19 @@ private fun Constellation(
     // diseño original (no metemos un slot "?" redundante junto al centro).
     val activeIsRepeat = activeSpecies in firstByMember
     val satellitesSpecies = if (activeIsRepeat) {
-        MascotSpecies.entries.toList()
+        MascotSpecies.available()
     } else {
-        MascotSpecies.entries.filter { it != activeSpecies }
+        MascotSpecies.available().filter { it != activeSpecies }
     }
 
+    // From 4.0 there can be 7–8 satellites: they go on an ellipse around the
+    // centre with smaller tiles. Up to 5 keeps the hand-placed layouts below.
+    val compact = satellitesSpecies.size > 5
     // Anclas: 4 (quincuncio asimétrico) para ciclo virgen, 5 (pentagonal)
     // cuando la activa es repetición.
-    val anchors = if (activeIsRepeat) {
+    val anchors = if (compact) {
+        ellipseAnchors(satellitesSpecies.size)
+    } else if (activeIsRepeat) {
         listOf(
             DpPoint(x = 0.dp, y = (-135).dp),
             DpPoint(x = 130.dp, y = (-45).dp),
@@ -265,10 +270,11 @@ private fun Constellation(
         val r = Random(System.nanoTime())
         satellitesSpecies.shuffled(r).mapIndexed { i, sp ->
             val base = anchors[i]
+            val jitter = if (compact) 12f else 24f
             TilePlacement(
                 species = sp,
-                x = base.x + (r.nextFloat() * 24f - 12f).dp,
-                y = base.y + (r.nextFloat() * 24f - 12f).dp,
+                x = base.x + (r.nextFloat() * jitter - jitter / 2).dp,
+                y = base.y + (r.nextFloat() * jitter - jitter / 2).dp,
                 rotation = r.nextFloat() * 10f - 5f
             )
         }
@@ -277,7 +283,7 @@ private fun Constellation(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(420.dp)
+            .height(if (compact) 520.dp else 420.dp)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -288,6 +294,7 @@ private fun Constellation(
             species = activeSpecies,
             level = activeLevel,
             days = activeDays,
+            compact = compact,
             // En una repetición, la graduación en curso dará la siguiente estrella.
             nextStar = stars[activeSpecies]
                 ?.takeIf { it < Collection.MAX_STARS }
@@ -304,6 +311,7 @@ private fun Constellation(
                 isPro = isPro,
                 onProTap = onProTap,
                 onCollectedTap = onCollectedTap,
+                compact = compact,
                 modifier = Modifier
                     .offset(x = p.x, y = p.y)
                     .graphicsLayer { rotationZ = p.rotation }
@@ -313,6 +321,17 @@ private fun Constellation(
 }
 
 private data class DpPoint(val x: Dp, val y: Dp)
+
+/**
+ * [n] anchors evenly spaced on an ellipse around the centre tile, starting at
+ * the top. Sized for compact tiles (72 dp) on a 328 dp-wide box: the ellipse
+ * clears the 120 dp centre tile at every angle for n = 7 and 8.
+ */
+private fun ellipseAnchors(n: Int, rx: Float = 126f, ry: Float = 185f): List<DpPoint> =
+    List(n) { i ->
+        val a = -Math.PI / 2 + 2 * Math.PI * i / n
+        DpPoint(x = (rx * kotlin.math.cos(a)).toFloat().dp, y = (ry * kotlin.math.sin(a)).toFloat().dp)
+    }
 
 private data class TilePlacement(
     val species: MascotSpecies,
@@ -326,12 +345,13 @@ private fun ActiveFeaturedTile(
     species: MascotSpecies,
     level: MascotLevel,
     days: Int,
-    nextStar: Int?
+    nextStar: Int?,
+    compact: Boolean = false
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
-                .size(150.dp)
+                .size(if (compact) 120.dp else 150.dp)
                 .clip(RoundedCornerShape(28.dp))
                 .background(
                     Brush.radialGradient(
@@ -352,7 +372,7 @@ private fun ActiveFeaturedTile(
                 level = level,
                 species = species,
                 animate = true,
-                modifier = Modifier.size(126.dp)
+                modifier = Modifier.size(if (compact) 100.dp else 126.dp)
             )
         }
         Spacer(Modifier.height(10.dp))
@@ -376,9 +396,13 @@ private fun SatelliteTile(
     isPro: Boolean,
     onProTap: () -> Unit,
     onCollectedTap: (Collection.CollectedMascot) -> Unit,
+    compact: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val unlocked = collected != null
+    val tileSize = if (compact) 72.dp else 96.dp
+    val spriteSize = if (compact) 60.dp else 82.dp
+    val corner = if (compact) 16.dp else 20.dp
     // Pro-locked: especie Pro y el usuario es free. El usuario VE el slot con
     // candado (sin revelar especie concreta) — comunica "esto existe,
     // está disponible, paga para coleccionarla".
@@ -400,8 +424,8 @@ private fun SatelliteTile(
     ) {
         Box(
             modifier = Modifier
-                .size(96.dp)
-                .clip(RoundedCornerShape(20.dp))
+                .size(tileSize)
+                .clip(RoundedCornerShape(corner))
                 .background(
                     when {
                         unlocked -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
@@ -413,7 +437,7 @@ private fun SatelliteTile(
                     if (proLocked) Modifier.border(
                         width = 1.dp,
                         color = species.accentTint.copy(alpha = 0.45f),
-                        shape = RoundedCornerShape(20.dp)
+                        shape = RoundedCornerShape(corner)
                     ) else Modifier
                 ),
             contentAlignment = Alignment.Center
@@ -424,7 +448,7 @@ private fun SatelliteTile(
                     species = species,
                     animate = false,
                     modifier = Modifier
-                        .size(82.dp)
+                        .size(spriteSize)
                         .starAura(stars, species.accentTint)
                 )
                 proLocked -> {
@@ -433,7 +457,7 @@ private fun SatelliteTile(
                         species = species,
                         animate = false,
                         silhouetteColor = species.accentTint.copy(alpha = 0.55f),
-                        modifier = Modifier.size(82.dp)
+                        modifier = Modifier.size(spriteSize)
                     )
                     Box(
                         modifier = Modifier
@@ -462,8 +486,28 @@ private fun SatelliteTile(
                     species = species,
                     animate = false,
                     silhouetteColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
-                    modifier = Modifier.size(82.dp)
+                    modifier = Modifier.size(spriteSize)
                 )
+            }
+            // 4.0 species not collected yet: a small "New" badge.
+            if (species.isNew && !unlocked) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(4.dp),
+                    contentAlignment = Alignment.TopStart
+                ) {
+                    Text(
+                        text = stringResource(R.string.inventory_slot_new_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Black,
+                        color = Color.White,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(Color(0xFFDC2626))
+                            .padding(horizontal = 5.dp, vertical = 1.dp)
+                    )
+                }
             }
         }
         if (collected != null) {

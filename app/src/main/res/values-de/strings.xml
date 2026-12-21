@@ -102,7 +102,7 @@
     <string name="howitworks_section_grows_title">Dein Maskottchen wächst</string>
     <string name="howitworks_section_grows_body">Das Maskottchen entwickelt sich mit dir:\n  · Tag 0  →  Ei\n  · Tag 3  →  Angeknackst\n  · Tag 8  →  Jungtier\n  · Tag 21 →  Erwachsen</string>
     <string name="howitworks_section_graduation_title">Abschluss an Tag 21</string>
-    <string name="howitworks_section_graduation_body">Wenn du Tag 21 erreichst, macht dein Maskottchen seinen Abschluss: Es wird in deinem Inventar gesichert und ein neues Ei einer anderen Art erscheint. Es gibt insgesamt 5 Arten (Klassik, Drache, Schildkröte, Wolf, Eule). Neu gestartet wird nur beim Abschluss — reißt deine Serie vorher, behältst du dieselbe Art. Ist die Sammlung komplett, wählst du, welche Art du als Nächstes aufwertest: Jeder neue Abschluss bringt ihr einen Stern, bis ★5.</string>
+    <string name="howitworks_section_graduation_body">Wenn du Tag 21 erreichst, macht dein Maskottchen seinen Abschluss: Es wird in deinem Inventar gesichert und ein neues Ei einer anderen Art erscheint. Es gibt insgesamt %1$d Arten. Neu gestartet wird nur beim Abschluss — reißt deine Serie vorher, behältst du dieselbe Art. Ist die Sammlung komplett, wählst du, welche Art du als Nächstes aufwertest: Jeder neue Abschluss bringt ihr einen Stern, bis ★5.</string>
     <string name="howitworks_section_inventory_title">Das Bestiarium</string>
     <string name="howitworks_section_inventory_body">Das Pfoten-Symbol 🐾 in der unteren Leiste öffnet deine Sammlung. Dort siehst du die Maskottchen mit Abschluss, die, die dir noch fehlen, und wie viele Tage das aktuelle schon bei dir ist.</string>
     <string name="howitworks_section_important_title">Wichtig</string>
@@ -251,7 +251,7 @@
     <string name="inventory_hero_label">Arten</string>
     <string name="inventory_hero_value">%1$d / %2$d</string>
     <string name="inventory_hero_subtitle_progress">Erreiche Tag 21 mit aktiver Serie, damit ein Maskottchen seinen Abschluss macht.</string>
-    <string name="inventory_hero_subtitle_complete">Du hast alle 5 Arten gesammelt. Schließe sie erneut ab, um Sterne zu verdienen – bis ★5.</string>
+    <string name="inventory_hero_subtitle_complete">Du hast alle %1$d Arten gesammelt. Schließe sie erneut ab, um Sterne zu verdienen – bis ★5.</string>
     <string name="inventory_empty_title">Noch kein Maskottchen hat seinen Abschluss gemacht</string>
     <string name="inventory_empty_body">Dein erster Abschluss kommt an Tag 21 einer aktiven Serie.</string>
     <string name="inventory_active_now">Gerade aktiv</string>
@@ -271,7 +271,7 @@
     <string name="onboarding_p1_title">Basta!</string>
     <string name="onboarding_p1_body">95 Min./Tag. So viel verlieren wir im Schnitt an Reels und Shorts. Fast anderthalb Stunden. Jeden Tag.\n\nWenn du reingehst, holt dich diese App wieder raus. Keine Motivationscoaches, keine Predigten.</string>
     <string name="onboarding_p2_title">Lerne deinen Begleiter kennen</string>
-    <string name="onboarding_p2_body">Mit jedem Tag, an dem Basta! aktiv ist, wächst dein Maskottchen. An Tag 21 macht es seinen Abschluss und landet in deinem Inventar, und ein Ei einer anderen Art erscheint. Es gibt 5 zu sammeln.</string>
+    <string name="onboarding_p2_body">Mit jedem Tag, an dem Basta! aktiv ist, wächst dein Maskottchen. An Tag 21 macht es seinen Abschluss und landet in deinem Inventar, und ein Ei einer anderen Art erscheint. Es gibt %1$d zu sammeln.</string>
     <string name="onboarding_p3_title">Aktiviere den Dienst</string>
     <string name="onboarding_p3_body">Android braucht ihn, um zu erkennen, wann du Reels oder Shorts öffnest.</string>
     <string name="onboarding_p3_trust_title">Was Basta! tut und was nicht</string>
@@ -569,6 +569,10 @@
     <string name="mascot_species_turtle">Schildkröte</string>
     <string name="mascot_species_wolf">Wolf</string>
     <string name="mascot_species_owl">Eule</string>
+    <string name="mascot_species_phoenix">Phönix</string>
+    <string name="mascot_species_kraken">Kraken</string>
+    <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="inventory_slot_new_badge">NEU</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">

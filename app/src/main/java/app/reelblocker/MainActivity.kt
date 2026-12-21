@@ -1164,7 +1164,7 @@ private fun HowItWorksDialog(onDismiss: () -> Unit) {
 
             HowSection(
                 title = stringResource(R.string.howitworks_section_graduation_title),
-                body = stringResource(R.string.howitworks_section_graduation_body)
+                body = stringResource(R.string.howitworks_section_graduation_body, MascotSpecies.available().size)
             )
             HowSection(
                 title = stringResource(R.string.howitworks_section_inventory_title),

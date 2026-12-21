@@ -105,7 +105,7 @@
     <string name="howitworks_section_grows_title">Ta mascotte grandit</string>
     <string name="howitworks_section_grows_body">La mascotte évolue avec toi :\n  · Jour 0  →  Œuf\n  · Jour 3  →  Fêlé\n  · Jour 8  →  Petit\n  · Jour 21 →  Adulte</string>
     <string name="howitworks_section_graduation_title">Diplôme au jour 21</string>
-    <string name="howitworks_section_graduation_body">Quand tu atteins le jour 21, ta mascotte obtient son diplôme : elle est rangée dans ton inventaire et un nouvel œuf d’une autre espèce apparaît. Il y a 5 espèces au total (Classique, Dragon, Tortue, Loup, Hibou). La remise à zéro n’a lieu qu’au diplôme — si tu romps la série avant, tu gardes la même espèce. Une fois la collection complète, tu choisis quelle espèce faire monter : chaque nouveau diplôme lui donne une étoile, jusqu’à ★5.</string>
+    <string name="howitworks_section_graduation_body">Quand tu atteins le jour 21, ta mascotte obtient son diplôme : elle est rangée dans ton inventaire et un nouvel œuf d’une autre espèce apparaît. Il y a %1$d espèces au total. La remise à zéro n’a lieu qu’au diplôme — si tu romps la série avant, tu gardes la même espèce. Une fois la collection complète, tu choisis quelle espèce faire monter : chaque nouveau diplôme lui donne une étoile, jusqu’à ★5.</string>
     <string name="howitworks_section_inventory_title">Le Bestiaire</string>
     <string name="howitworks_section_inventory_body">L’icône de patte 🐾 dans la barre du bas ouvre ta collection. Tu y verras les mascottes diplômées, celles qu’il te manque et depuis combien de jours l’actuelle est avec toi.</string>
     <string name="howitworks_section_important_title">Important</string>
@@ -254,7 +254,7 @@
     <string name="inventory_hero_label">Espèces</string>
     <string name="inventory_hero_value">%1$d / %2$d</string>
     <string name="inventory_hero_subtitle_progress">Atteins le jour 21 avec une série active pour qu’une mascotte obtienne son diplôme.</string>
-    <string name="inventory_hero_subtitle_complete">Tu as collectionné les 5 espèces. Fais-les diplômer à nouveau pour gagner des étoiles, jusqu’à ★5.</string>
+    <string name="inventory_hero_subtitle_complete">Tu as collectionné les %1$d espèces. Fais-les diplômer à nouveau pour gagner des étoiles, jusqu’à ★5.</string>
     <string name="inventory_empty_title">Aucune mascotte diplômée pour l’instant</string>
     <string name="inventory_empty_body">Ton premier diplôme arrive au jour 21 d’une série active.</string>
     <string name="inventory_active_now">Actuellement</string>
@@ -274,7 +274,7 @@
     <string name="onboarding_p1_title">Basta!</string>
     <string name="onboarding_p1_body">95 min/jour. C’est ce qu’on perd en moyenne sur les Reels et les Shorts. Presque une heure et demie. Chaque jour.\n\nQuand tu y entres, cette app t’en sort. Pas de coach motivationnel, pas de sermon.</string>
     <string name="onboarding_p2_title">Voici ton Compagnon</string>
-    <string name="onboarding_p2_body">Chaque jour avec Basta! actif, ta mascotte grandit. Au jour 21, elle obtient son diplôme et rejoint ton inventaire, puis un œuf d’une autre espèce apparaît. Il y en a 5 à collectionner.</string>
+    <string name="onboarding_p2_body">Chaque jour avec Basta! actif, ta mascotte grandit. Au jour 21, elle obtient son diplôme et rejoint ton inventaire, puis un œuf d’une autre espèce apparaît. Il y en a %1$d à collectionner.</string>
     <string name="onboarding_p3_title">Active le service</string>
     <string name="onboarding_p3_body">Android en a besoin pour détecter quand tu ouvres les Reels ou les Shorts.</string>
     <string name="onboarding_p3_trust_title">Ce que Basta! fait et ne fait pas</string>
@@ -583,6 +583,10 @@
     <string name="mascot_species_turtle">Tortue</string>
     <string name="mascot_species_wolf">Loup</string>
     <string name="mascot_species_owl">Hibou</string>
+    <string name="mascot_species_phoenix">Phénix</string>
+    <string name="mascot_species_kraken">Kraken</string>
+    <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="inventory_slot_new_badge">NOUVEAU</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">

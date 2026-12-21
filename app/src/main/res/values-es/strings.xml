@@ -109,7 +109,7 @@
     <string name="howitworks_section_grows_title">Tu mascota crece</string>
     <string name="howitworks_section_grows_body">La mascota evoluciona contigo:\n  · Día 0  →  Huevo\n  · Día 3  →  Se agrieta\n  · Día 8  →  Cría\n  · Día 21 →  Adulta</string>
     <string name="howitworks_section_graduation_title">Graduación a los 21 días</string>
-    <string name="howitworks_section_graduation_body">Cuando llegas al día 21, tu mascota se gradúa: se guarda en tu inventario y aparece un huevo nuevo de otra especie. Hay 5 especies en total (Clásica, Dragón, Tortuga, Lobo, Búho). El reset solo pasa al graduar — si rompes la racha antes, mantienes la misma especie. Cuando completas la colección, eliges qué especie subir: cada nueva graduación le da una estrella, hasta ★5.</string>
+    <string name="howitworks_section_graduation_body">Cuando llegas al día 21, tu mascota se gradúa: se guarda en tu inventario y aparece un huevo nuevo de otra especie. Hay %1$d especies en total. El reset solo pasa al graduar — si rompes la racha antes, mantienes la misma especie. Cuando completas la colección, eliges qué especie subir: cada nueva graduación le da una estrella, hasta ★5.</string>
     <string name="howitworks_section_inventory_title">El Bestiario</string>
     <string name="howitworks_section_inventory_body">El icono de pata 🐾 en la barra inferior abre tu colección. Verás las mascotas que has graduado, las que aún te faltan, y cuántos días lleva la que tienes activa.</string>
     <string name="howitworks_section_important_title">Importante</string>
@@ -259,7 +259,7 @@
     <string name="inventory_hero_label">Especies</string>
     <string name="inventory_hero_value">%1$d / %2$d</string>
     <string name="inventory_hero_subtitle_progress">Llega al día 21 con la racha activa para graduar una mascota.</string>
-    <string name="inventory_hero_subtitle_complete">Has coleccionado las 5 especies. Gradúalas otra vez para ganar estrellas, hasta ★5.</string>
+    <string name="inventory_hero_subtitle_complete">Has coleccionado las %1$d especies. Gradúalas otra vez para ganar estrellas, hasta ★5.</string>
     <string name="inventory_empty_title">Aún no has graduado ninguna mascota</string>
     <string name="inventory_empty_body">Tu primera graduación llega al día 21 de racha activa.</string>
     <string name="inventory_active_now">Activa ahora</string>
@@ -279,7 +279,7 @@
     <string name="onboarding_p1_title">Basta!</string>
     <string name="onboarding_p1_body">95 min/día. Es lo que perdemos de media en Reels y Shorts. Casi hora y media. Cada día.\n\nCuando entras, esta app te saca. Sin coaches motivacionales, sin sermones.</string>
     <string name="onboarding_p2_title">Conoce a tu Compañero</string>
-    <string name="onboarding_p2_body">Cada día con Basta! activo, tu mascota crece. A los 21 días se gradúa y se guarda en tu inventario, y emerge un huevo de otra especie. Hay 5 que coleccionar.</string>
+    <string name="onboarding_p2_body">Cada día con Basta! activo, tu mascota crece. A los 21 días se gradúa y se guarda en tu inventario, y emerge un huevo de otra especie. Hay %1$d que coleccionar.</string>
     <string name="onboarding_p3_title">Activa el servicio</string>
     <string name="onboarding_p3_body">Android lo necesita para detectar cuándo abres Reels o Shorts.</string>
     <string name="onboarding_p3_trust_title">Qué hace Basta! y qué no</string>
@@ -579,6 +579,10 @@
     <string name="mascot_species_turtle">Tortuga</string>
     <string name="mascot_species_wolf">Lobo</string>
     <string name="mascot_species_owl">Búho</string>
+    <string name="mascot_species_phoenix">Fénix</string>
+    <string name="mascot_species_kraken">Kraken</string>
+    <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="inventory_slot_new_badge">NUEVA</string>
 
     <!-- ==================== Tip quotes (rotating) ==================== -->
     <string-array name="tips_quotes">

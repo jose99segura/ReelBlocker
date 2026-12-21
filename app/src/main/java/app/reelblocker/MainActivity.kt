@@ -21,6 +21,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -95,7 +96,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
@@ -515,40 +520,11 @@ private fun HomeScreen(
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.home_title),
-                        fontSize = 26.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = (-0.5).sp
-                    )
-                },
-                navigationIcon = {
-                    // Nivel de perfil arriba a la izquierda, junto al wordmark
-                    // — libera la fila que antes ocupaba sobre el hero.
-                    ProfileLevelChip(
-                        refreshKey = refreshKey,
-                        modifier = Modifier.padding(start = 12.dp)
-                    )
-                },
-                actions = {
-                    // Cómo funciona — único atajo a info contextual.
-                    IconButton(onClick = { showHowItWorks = true }) {
-                        Icon(
-                            Icons.AutoMirrored.Outlined.HelpOutline,
-                            contentDescription = stringResource(R.string.cd_how_it_works)
-                        )
-                    }
-                    if (isPro) {
-                        ProBadge()
-                    } else {
-                        UpgradeChip(onClick = onOpenPaywall)
-                    }
-                },
-                // Sin inset extra — el Scaffold padre (con bottomBar) ya
-                // reserva el inset de la status bar arriba.
-                windowInsets = androidx.compose.foundation.layout.WindowInsets(0)
+            HomeTopBar(
+                refreshKey = refreshKey,
+                isPro = isPro,
+                onHowItWorks = { showHowItWorks = true },
+                onOpenPaywall = onOpenPaywall
             )
         }
     ) { padding ->
@@ -680,6 +656,117 @@ internal data class ExternalDisableInfo(
 )
 
 // ===== Top bar components =====
+
+/**
+ * Home top bar. [CenterAlignedTopAppBar] gives the title only the width left after reserving
+ * the WIDER side slot on both sides, so on narrow screens or with a large system font/display
+ * size (common on OPPO/Realme/Xiaomi defaults) "Basta!" was squeezed and wrapped onto two lines.
+ *
+ * The real widths are measured with the user's font scale and locale, then the bar degrades
+ * step by step until the wordmark fits on one line:
+ *  1. full layout;
+ *  2. the Upgrade chip collapses to its icon;
+ *  3. the level chip drops its XP micro-bar;
+ *  4. as a last resort the wordmark shrinks (never below [MIN_TITLE_SP]).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HomeTopBar(
+    refreshKey: Int,
+    isPro: Boolean,
+    onHowItWorks: () -> Unit,
+    onOpenPaywall: () -> Unit
+) {
+    val ctx = LocalContext.current
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val title = stringResource(R.string.home_title)
+    val upgradeLabel = stringResource(R.string.chip_upgrade)
+    val proLabel = stringResource(R.string.badge_pro)
+    val levelLabel = remember(refreshKey) {
+        ctx.getString(R.string.profile_level_chip, Profile.current(ctx).level)
+    }
+    val labelStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+    val titleStyle = TextStyle(
+        fontSize = TITLE_SP.sp,
+        fontWeight = FontWeight.Black,
+        letterSpacing = (-0.5).sp
+    )
+
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        fun textDp(text: String, style: TextStyle) =
+            with(density) { measurer.measure(text, style, maxLines = 1).size.width.toDp() }
+
+        val titleW = textDp(title, titleStyle)
+        val levelTextW = textDp(levelLabel, labelStyle.copy(letterSpacing = 0.5.sp))
+        // Mirrors the paddings/sizes of ProfileLevelChip, UpgradeChip and ProBadge.
+        val levelFullW = 12.dp + 10.dp + 13.dp + 5.dp + levelTextW + 7.dp + 36.dp + 10.dp
+        val levelCompactW = levelFullW - 7.dp - 36.dp
+        val trailingW = if (isPro) {
+            10.dp + 14.dp + 4.dp + textDp(proLabel, labelStyle) + 10.dp + 12.dp
+        } else {
+            12.dp + 14.dp + 4.dp + textDp(upgradeLabel, labelStyle) + 12.dp + 4.dp
+        }
+        val actionsFullW = 48.dp + trailingW
+        val actionsCompactW = 48.dp + if (isPro) trailingW else 48.dp
+        // 4dp TopAppBar edge padding per side + a little breathing room around the title.
+        fun titleRoom(left: Dp, right: Dp) = maxWidth - 8.dp - 16.dp - maxOf(left, right) * 2
+
+        val compactUpgrade = titleRoom(levelFullW, actionsFullW) < titleW
+        val actionsW = if (compactUpgrade) actionsCompactW else actionsFullW
+        val compactLevel = titleRoom(levelFullW, actionsW) < titleW
+        val levelW = if (compactLevel) levelCompactW else levelFullW
+        val room = titleRoom(levelW, actionsW)
+        val titleSp = if (room >= titleW) TITLE_SP
+                      else (TITLE_SP * (room / titleW)).coerceAtLeast(MIN_TITLE_SP)
+
+        CenterAlignedTopAppBar(
+            title = {
+                Text(
+                    text = title,
+                    style = titleStyle.copy(fontSize = titleSp.sp),
+                    maxLines = 1,
+                    softWrap = false
+                )
+            },
+            navigationIcon = {
+                // Nivel de perfil arriba a la izquierda, junto al wordmark
+                // — libera la fila que antes ocupaba sobre el hero.
+                ProfileLevelChip(
+                    refreshKey = refreshKey,
+                    showProgressBar = !compactLevel,
+                    modifier = Modifier.padding(start = 12.dp)
+                )
+            },
+            actions = {
+                // Cómo funciona — único atajo a info contextual.
+                IconButton(onClick = onHowItWorks) {
+                    Icon(
+                        Icons.AutoMirrored.Outlined.HelpOutline,
+                        contentDescription = stringResource(R.string.cd_how_it_works)
+                    )
+                }
+                when {
+                    isPro -> ProBadge()
+                    compactUpgrade -> IconButton(onClick = onOpenPaywall) {
+                        Icon(
+                            imageVector = Icons.Filled.AutoAwesome,
+                            contentDescription = upgradeLabel,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    else -> UpgradeChip(onClick = onOpenPaywall)
+                }
+            },
+            // Sin inset extra — el Scaffold padre (con bottomBar) ya
+            // reserva el inset de la status bar arriba.
+            windowInsets = androidx.compose.foundation.layout.WindowInsets(0)
+        )
+    }
+}
+
+private const val TITLE_SP = 26f
+private const val MIN_TITLE_SP = 18f
 
 @Composable
 private fun ProBadge() {

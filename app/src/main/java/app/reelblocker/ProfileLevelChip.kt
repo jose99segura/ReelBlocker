@@ -55,7 +55,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun ProfileLevelChip(
     refreshKey: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showProgressBar: Boolean = true
 ) {
     val ctx = LocalContext.current
     val state = remember(refreshKey) { Profile.current(ctx) }
@@ -83,15 +84,17 @@ fun ProfileLevelChip(
             color = MaterialTheme.colorScheme.onSurface,
             letterSpacing = 0.5.sp
         )
-        Spacer(Modifier.width(7.dp))
-        LinearProgressIndicator(
-            progress = { state.progress },
-            modifier = Modifier
-                .width(36.dp)
-                .clip(RoundedCornerShape(3.dp)),
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
-        )
+        if (showProgressBar) {
+            Spacer(Modifier.width(7.dp))
+            LinearProgressIndicator(
+                progress = { state.progress },
+                modifier = Modifier
+                    .width(36.dp)
+                    .clip(RoundedCornerShape(3.dp)),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+            )
+        }
     }
 
     if (showSheet) {

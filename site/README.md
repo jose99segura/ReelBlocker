@@ -47,7 +47,7 @@ so Play Console's store-listing reports split visits by page and button.
 
 - **Rating** in `config.mjs` is published in JSON-LD. Update it when Play's
   number moves; never round it up.
-- **Prices / Founder date**: Founder €5.99 one-time until 2027-01-14 inclusive, then a subscription only, €19.99/year or €2.99/month — no
+- **Prices / Founder date**: Founder €5.99 one-time until 2027-01-14 inclusive, then a subscription only, €19.99/year or €3.99/month — no
   lifetime (`Premium.FOUNDER_CUTOFF_MS` = 2027-01-15T00:00Z).
   `FOUNDER_WINDOW` in `build.mjs` uses the same instant: the hero Founder line
   and the JSON-LD offers switch on any build from then, so **redeploy on 15 January**. The pricing/FAQ/About copy in `src/content/*.mjs` still

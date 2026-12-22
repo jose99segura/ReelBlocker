@@ -152,7 +152,7 @@ export default {
         ],
       },
       founder:
-        '<strong>Una scadenza onesta.</strong> Fino al 14 gennaio 2027 Pro costa 5,99 € una tantum e lo tieni per sempre come Founder. Dal 15 gennaio 2027 il prezzo diventa 19,99 €/anno o 2,99 €/mese (solo abbonamento, niente acquisto a vita). I Founder non pagano mai più. Quel giorno arriva una nuova versione completa con nuove creature e funzioni social per combattere la dopamina.',
+        '<strong>Una scadenza onesta.</strong> Fino al 14 gennaio 2027 Pro costa 5,99 € una tantum e lo tieni per sempre come Founder. Dal 15 gennaio 2027 il prezzo diventa 19,99 €/anno o 3,99 €/mese (solo abbonamento, niente acquisto a vita). I Founder non pagano mai più. Quel giorno arriva una nuova versione completa con nuove creature e funzioni social per combattere la dopamina.',
     },
     compare: {
       h2: 'Perché funziona dentro le app vere',
@@ -174,7 +174,7 @@ export default {
         { q: 'Perché serve il permesso di accessibilità?', a: '<p>È l’unica funzione di Android che permette a un’app di sapere quale schermata di un’altra app è aperta. Senza, Basta! non saprebbe distinguere il visualizzatore dei reel dal tuo feed normale. Usa il permesso solo per questo: riconoscere la schermata dei video brevi e premere Indietro.</p>' },
         { q: 'Basta! può leggere i miei messaggi?', a: '<p>No. Cerca il nome tecnico del visualizzatore di video brevi (per esempio <code>clips_viewer_view_pager</code> su Instagram), lo confronta in memoria e lo scarta. Non salva né invia il contenuto di messaggi, post, foto o nomi. L’app non ha statistiche di utilizzo.</p>' },
         { q: 'È davvero gratis?', a: '<p>Sì. Il blocco di reel, Shorts e TikTok, la serie, la mascotte e due specie sono gratis, senza limiti di tempo e senza pubblicità. Pro è facoltativo e aggiunge i reel di Facebook, più specie, le pause, i reel nei Direct e altro.</p>' },
-        { q: 'Cosa succede il 15 gennaio 2027?', a: '<p>Pro non sarà più venduto come Edizione Founder a 5,99 € una tantum e passerà a 19,99 €/anno o 2,99 €/mese (solo abbonamento, niente acquisto a vita). Chi l’ha comprato prima tiene Pro per sempre. Le funzioni gratuite non cambiano.</p>' },
+        { q: 'Cosa succede il 15 gennaio 2027?', a: '<p>Pro non sarà più venduto come Edizione Founder a 5,99 € una tantum e passerà a 19,99 €/anno o 3,99 €/mese (solo abbonamento, niente acquisto a vita). Chi l’ha comprato prima tiene Pro per sempre. Le funzioni gratuite non cambiano.</p>' },
         { q: 'Funziona su Samsung, Xiaomi, Huawei o OnePlus?', a: '<p>Sì, su qualsiasi telefono con Android 7.0 o versioni successive. Alcune marche chiudono i servizi in background in modo aggressivo, quindi lascia che Basta! funzioni senza restrizioni della batteria e, su Xiaomi, Huawei o Oppo, attiva l’<em>Avvio automatico</em>. L’app ti guida passo passo.</p>' },
         { q: 'Funziona con YouTube ReVanced o Vanced?', a: '<p>Sì. ReVanced, ReVanced Extended e Vanced vengono riconosciute come YouTube, quindi anche lì gli Shorts vengono bloccati.</p>' },
         { q: 'Posso ancora guardare un reel che mi manda un amico?', a: '<p>Con Pro puoi consentire i reel aperti dai messaggi diretti: il reel del tuo amico parte, mentre il feed infinito resta chiuso.</p>' },
@@ -639,7 +639,7 @@ export default {
 <li><strong>Onesto sui limiti.</strong> Android non permette a nessuna app di nascondere il pulsante Reel, quindi c’è un breve lampo prima che Basta! lo chiuda. Quando Instagram cambia, il rilevamento può smettere di funzionare finché non esce un aggiornamento.</li>
 </ul>
 <h2>Come si finanzia</h2>
-<p>Con Pro. Fino al 14 gennaio 2027 Pro è un’Edizione Founder a 5,99 € una tantum; dal 15 gennaio 2027 costa 19,99 €/anno o 2,99 €/mese (solo abbonamento, niente acquisto a vita). Quei soldi pagano il lavoro per tenere il rilevamento al passo con i cambiamenti di Instagram, YouTube e TikTok, e le nuove specie di mascotte.</p>
+<p>Con Pro. Fino al 14 gennaio 2027 Pro è un’Edizione Founder a 5,99 € una tantum; dal 15 gennaio 2027 costa 19,99 €/anno o 3,99 €/mese (solo abbonamento, niente acquisto a vita). Quei soldi pagano il lavoro per tenere il rilevamento al passo con i cambiamenti di Instagram, YouTube e TikTok, e le nuove specie di mascotte.</p>
 <h2>Contatti</h2>
 <p>Bug, idee, stampa: <a href="mailto:senaprojectai@gmail.com">senaprojectai@gmail.com</a>. Il codice sorgente è pubblico su <a href="https://github.com/jose99segura/ReelBlocker" rel="noopener">GitHub</a>.</p>`,
     factsTitle: 'Basta! in numeri',

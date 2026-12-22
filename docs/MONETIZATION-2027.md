@@ -1,5 +1,9 @@
 # Monetization plan 2027
 
+> **Update 2026-12-22 — monthly price 2,99 € → 3,99 €; the year stays at 19,99 €.** Decided before
+> either subscription exists in Play Console, so nobody pays the old price. Any
+> 2,99 €/month below is superseded.
+>
 > **Update 2026-12-13 — cutoff moved again, to 2027-01-15.** Reason: the subscription should launch together with a big update (new creatures + social features to beat the dopamine loop, see `SOCIAL-2027.md`), so the 19,99 €/year has something new behind it. The paywall banner, countdown, reminders and bastareels.com now announce that. Every date below that says 2026-12-15 now means 2027-01-15. **Needs an app release live before 2026-12-15 00:00 UTC**: installed 3.0 builds still flip to subscription on the old date.
 >
 > **Update 2026-12-02 — cutoff moved to 2026-12-15** (the day the subscription version ships); every "2027-01-01" below now means 2026-12-15.
@@ -36,9 +40,8 @@ Manual steps in Play Console (the user's, not automated):
 
 ## RevenueCat (decided 2026-11-30, same January release)
 
-Why: TrustMRR verifies revenue only through Stripe, Lemon Squeezy, Polar, Dodo, Paddle, RevenueCat,
-Superwall, App Store and Creem — not Google Play. Routing Play purchases through RevenueCat makes
-Basta!'s subscription + lifetime revenue verifiable, so it can be listed around February.
+Why: one place for purchases, subscriptions and their status, readable by the server too, and
+revenue figures that third parties can verify (Google Play has no such connector).
 
 What changed in the app:
 
@@ -60,7 +63,7 @@ What changed in the app:
 Jose's manual steps (in this order, before the mid-December release):
 
 1. Play Console: create the subscriptions `basta_pro_annual` (auto-renewing yearly base plan,
-   19,99 €, no trial) and `basta_pro_monthly` (auto-renewing monthly base plan, 2,99 €, no trial) and
+   19,99 €, no trial) and `basta_pro_monthly` (auto-renewing monthly base plan, 3,99 €, no trial) and
    activate them. Keep `basta_pro` as is (never raise it).
 2. RevenueCat: create an account and a project "Basta!", add a **Google Play** app with package
    `app.reelblocker`.
@@ -75,11 +78,12 @@ Jose's manual steps (in this order, before the mid-December release):
    → `basta_pro`, `$rc_annual` → `basta_pro_annual` and `$rc_monthly` → `basta_pro_monthly`.
 7. RevenueCat → API keys: copy the **public Google** key (`goog_...`) into `local.properties` as
    `revenuecat.apiKey=goog_...`. Never the secret key.
-8. Optional: RevenueCat → Google Real-Time Developer Notifications (Pub/Sub topic) so renewals and
-   cancellations update in real time.
+8. **Required:** RevenueCat → Google Real-Time Developer Notifications (Pub/Sub topic) so renewals and
+   cancellations update in real time. Also in Play Console enable the subscriptions' **grace period**
+   and **account hold** to cut involuntary churn. Keep the RevenueCat and Google Cloud projects
+   dedicated to Basta! only.
 9. Test with a licence tester before release: Founder purchase, yearly and monthly purchase, restore, and an
    existing buyer's phone updating from 2.1.0 (Pro must survive).
-10. TrustMRR (around February): connect RevenueCat with a read-only key.
 
 Proposed text for `CLAUDE.md` (not applied — another session asked for it, and CLAUDE.md edits
 should come from Jose or the main session): in "Monetization model", add "Purchases go through

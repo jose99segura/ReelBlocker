@@ -54,11 +54,11 @@ object Premium {
      * From [FOUNDER_CUTOFF_MS] Pro is subscription-only: yearly or monthly, no
      * lifetime. These are display fallbacks and the anchor in the Founder
      * banner; the real prices come from Play via RevenueCat. Play Console must
-     * match them: basta_pro_annual 19,99 €/year, basta_pro_monthly 2,99 €/month.
+     * match them: basta_pro_annual 19,99 €/year, basta_pro_monthly 3,99 €/month.
      * basta_pro (one-time) stops being offered at the cutoff; Founders keep it.
      */
     const val ANNUAL_PRICE = "19,99 €"
-    const val MONTHLY_PRICE = "2,99 €"
+    const val MONTHLY_PRICE = "3,99 €"
 
     /** FOUNDER = one-time, only before the cutoff; ANNUAL/MONTHLY after it. */
     enum class Plan { FOUNDER, ANNUAL, MONTHLY }

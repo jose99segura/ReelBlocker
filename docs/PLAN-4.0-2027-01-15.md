@@ -13,7 +13,7 @@ The app and bastareels.com promise "a major new version with new creatures and s
 1. **Three new beasts** (Pro), decided 2026-12-21. Art quality over count: each one must be as good as the existing five.
 2. **Rooms where friends raise a creature together** (the Nest), with a weekly ranking as a second
    tab — optional, behind "Continue with Google". Mockups: `docs/mockups/salas.html`.
-3. **The subscription** (19,99 €/year, 2,99 €/month) replacing the Founder one-time purchase.
+3. **The subscription** (19,99 €/year, 3,99 €/month) replacing the Founder one-time purchase.
 
 Everything else that does not serve that story is hidden, not deleted.
 
@@ -132,6 +132,9 @@ Standard personal stack (personal `CLAUDE.md` Part 2; reference implementation `
   (name + species), `POST /rooms/join`, `POST /rooms/:id/leave`, `GET /rooms/:id` (nest, members'
   state today, feed), `GET /rooms/:id/week?week=`, `POST /rooms/:id/next-egg`,
   `POST /stats` (batch upsert of last 7 days), `POST /cheers`.
+- **Portable:** `basta-api` must not depend on anything
+  else on the VPS — own compose, own database dumpable with `pg_dump`, every secret via env, a
+  "move to another host" section in its README. Google Cloud OAuth client in a Basta!-only project.
 - **Abuse limits:** rate limit per user; server clamps `streak` to plausible values (can't jump by
   more than the days since last sync). Friends-only, so light anti-cheat is enough.
 

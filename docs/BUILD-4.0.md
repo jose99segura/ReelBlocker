@@ -76,7 +76,9 @@ without them, drop it from `forRooms()` and `ROOM_SPECIES`, and from the "What's
 ## M2 — Server `basta-api` (22–27 Dec)
 
 **Status 2026-12-22:** every endpoint, the nest job and a private panel (`/admin`) are built and
-tested locally (75 tests). Missing: the delete-account web page (needs the Google client) and the deploy.
+tested locally (79 tests). The code is in the private GitHub repo `basta-api`. Missing: the
+delete-account web page (needs the Google client) and the deploy. On a busy PC some integration
+tests can hit the 5 s limit; rerun them alone, or with `--testTimeout=30000`, before suspecting a lock.
 
 New private repo `C:\Personal Dev\basta-api` (account `jose99segura`), shaped like `senadoc`
 (copy its `Dockerfile`, compose files, Drizzle and BetterAuth setup; no template).
@@ -98,7 +100,11 @@ New private repo `C:\Personal Dev\basta-api` (account `jose99segura`), shaped li
 
 Built against a fake `SocialApi` first, so it does not wait for the deploy.
 
-**Status 22 Dec: written, not yet seen on a device.** Differences from the table below:
+**Status 22 Dec: written and seen on the Pixel, light and dark, against the fake server.** The rooms
+screens were then redesigned with the app's own pieces (`RoomPage`, `Segments`, `creatureGlow`, a
+podium where ties share a step). Not seen yet: the cheer button, a room with many friends, the third
+podium step, small screens and large text (use an emulator: never resize the owner's phone), and
+the app against the real server. Differences from the table below:
 
 - Rooms have their own bottom tab (`Screen.Rooms`), replacing the dismissible Home invite card;
   Home only summarises existing nests. Rooms are Pro, creating and joining (`pro_required`).
@@ -160,6 +166,7 @@ release notes ×6 · licence-tester purchases · signed bundle from `release/4.0
 | 24 Dec | Google Cloud OAuth client (Android, `app.reelblocker`, release + upload SHA-1) | M3 sign-in on a real build |
 | 24 Dec | The three species (names + concept) | M1 final names/strings |
 | 28 Dec | Final art for the three | M1 done |
+| 1 Jan | The Hydra: name and 4 final webps | keeping it in 4.0 (see M1) |
 
 ## First session of work (what starts now)
 

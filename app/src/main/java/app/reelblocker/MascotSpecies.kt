@@ -19,31 +19,31 @@ enum class MascotSpecies(
     CLASICA(
         id = "clasica",
         displayNameRes = R.string.mascot_species_classic,
-        accentTint = Color(0xFFFB923C),
+        accentTint = Color(0xFFD9A021),
         tier = Tier.FREE
     ),
     DRAGON(
         id = "dragon",
         displayNameRes = R.string.mascot_species_dragon,
-        accentTint = Color(0xFF7C3AED),
+        accentTint = Color(0xFF7C4DFF),
         tier = Tier.FREE
     ),
     TORTUGA(
         id = "tortuga",
         displayNameRes = R.string.mascot_species_turtle,
-        accentTint = Color(0xFF059669),
+        accentTint = Color(0xFF6B9A2F),
         tier = Tier.PRO
     ),
     LOBO(
         id = "lobo",
         displayNameRes = R.string.mascot_species_wolf,
-        accentTint = Color(0xFF475569),
+        accentTint = Color(0xFFE2622B),
         tier = Tier.PRO
     ),
     BUHO(
         id = "buho",
         displayNameRes = R.string.mascot_species_owl,
-        accentTint = Color(0xFFA16207),
+        accentTint = Color(0xFFA48D3A),
         tier = Tier.PRO
     ),
 
@@ -52,21 +52,35 @@ enum class MascotSpecies(
     FENIX(
         id = "fenix",
         displayNameRes = R.string.mascot_species_phoenix,
-        accentTint = Color(0xFFE11D48),
+        accentTint = Color(0xFFD0391F),
         tier = Tier.PRO
     ),
     KRAKEN(
         id = "kraken",
         displayNameRes = R.string.mascot_species_kraken,
-        accentTint = Color(0xFF0891B2),
+        accentTint = Color(0xFF1F8A7A),
         tier = Tier.PRO
     ),
     KITSUNE(
         id = "kitsune",
         displayNameRes = R.string.mascot_species_kitsune,
-        accentTint = Color(0xFFC026D3),
+        accentTint = Color(0xFFB14CF0),
         tier = Tier.PRO
     );
+
+    /** One line of story, shown on the creature's page once discovered. */
+    @get:androidx.annotation.StringRes
+    val loreRes: Int
+        get() = when (this) {
+            CLASICA -> R.string.mascot_lore_classic
+            DRAGON -> R.string.mascot_lore_dragon
+            TORTUGA -> R.string.mascot_lore_turtle
+            LOBO -> R.string.mascot_lore_wolf
+            BUHO -> R.string.mascot_lore_owl
+            FENIX -> R.string.mascot_lore_phoenix
+            KRAKEN -> R.string.mascot_lore_kraken
+            KITSUNE -> R.string.mascot_lore_kitsune
+        }
 
     val isPro: Boolean get() = tier == Tier.PRO
 

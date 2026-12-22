@@ -2,7 +2,6 @@
 <resources>
     <!-- ==================== App / system ==================== -->
     <string name="app_name">Basta!</string>
-    <string name="app_tagline">Scrolling steals your life.</string>
     <string name="service_label">Basta! — Reel Blocker</string>
     <string name="service_description">Assistive tool for people with ADHD, anxiety, or self-control difficulties around addictive short-form video. Detects when you enter Instagram Reels, YouTube Shorts, the TikTok feed or Facebook Reels and assists you out of that section. Reads only screen identifiers and labels, never message content. Everything stays on your device.</string>
     <string name="toast_blocked">Enough!</string>
@@ -12,12 +11,11 @@
     <!-- ==================== Bottom navigation ==================== -->
     <string name="nav_home">Home</string>
     <string name="nav_stats">Journal</string>
+    <string name="nav_rooms">Rooms</string>
     <string name="nav_inventory">Bestiary</string>
     <string name="nav_settings">Settings</string>
 
     <!-- ==================== Home top bar / actions ==================== -->
-    <string name="home_title">Basta!</string>
-    <string name="cd_how_it_works">How it works</string>
     <string name="cd_inventory">Inventory</string>
     <string name="cd_settings">Settings</string>
     <string name="cd_stats">Stats</string>
@@ -26,7 +24,6 @@
     <string name="cd_mascot_tap">Tap your mascot to say hi</string>
 
     <string name="badge_pro">Pro</string>
-    <string name="chip_upgrade">Upgrade</string>
 
     <!-- Profile level (lifetime XP) -->
     <string name="profile_level_chip">Lv. %1$d</string>
@@ -62,9 +59,6 @@
     </plurals>
     <string name="action_dismiss">Got it</string>
 
-    <string name="metric_today">Today</string>
-    <string name="metric_recovered">Recovered</string>
-    <string name="metric_record">Record</string>
     <string name="metric_dash">—</string>
     <string name="metric_record_days">%1$dd</string>
     <string name="status_active_in">Active in</string>
@@ -80,33 +74,14 @@
     <string name="streak_state_tomorrow_graduates">Tomorrow you can save your %1$s in the inventory</string>
     <string name="streak_state_days_until_graduation">%1$d days left to save your %2$s</string>
     <!-- Discreet, mysterious variants shown on home before graduation. -->
-    <string name="streak_state_mystery_one">···  something stirs tomorrow  ···</string>
-    <string name="streak_state_mystery_many">···  something stirs in %1$d days  ···</string>
 
-    <plurals name="plural_days">
-        <item quantity="one">day</item>
-        <item quantity="other">days</item>
-    </plurals>
     <plurals name="plural_days_count">
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
 
     <!-- ==================== How it works dialog ==================== -->
-    <string name="howitworks_label">HOW IT WORKS</string>
-    <string name="howitworks_title">Basta!</string>
-    <string name="howitworks_section_what_title">What it does</string>
-    <string name="howitworks_section_what_body">When you open Reels (Instagram) or Shorts (YouTube), Basta! detects the screen and presses Back for you. You leave before the scroll starts. The rest of the app is untouched.</string>
-    <string name="howitworks_section_streak_title">The Thread</string>
-    <string name="howitworks_section_streak_body">Each day with the service active adds a day to your streak. If you disable it, it goes back to 0. If a single day is missed (say, the system closed the service), the streak freeze covers it once a month. Your all-time record is kept even if you break the streak.</string>
-    <string name="howitworks_section_grows_title">Your mascot grows</string>
-    <string name="howitworks_section_grows_body">The mascot evolves with you:\n  · Day 0  →  Egg\n  · Day 3  →  Cracking\n  · Day 8  →  Hatchling\n  · Day 21 →  Adult</string>
-    <string name="howitworks_section_graduation_title">Graduation at day 21</string>
-    <string name="howitworks_section_graduation_body">When you reach day 21, your mascot graduates: it\'s saved in your inventory and a new egg of a different species appears. There are %1$d species in total. The reset only happens at graduation — if you break the streak before, you keep the same species. Once your collection is complete, you choose which species to raise next: each new graduation earns it a star, up to ★5.</string>
-    <string name="howitworks_section_inventory_title">The Bestiary</string>
-    <string name="howitworks_section_inventory_body">The paw icon 🐾 in the bottom bar opens your collection. You\'ll see the mascots you\'ve graduated, the ones you still need, and how many days the active one has been with you.</string>
-    <string name="howitworks_section_important_title">Important</string>
-    <string name="howitworks_section_important_body">For it to work: the accessibility service must be on and the app must be excluded from battery optimization. If Android kills the service, we\'ll let you know when you come back.</string>
+    <string name="howitworks_title">How it works</string>
 
     <!-- ==================== Graduation dialog ==================== -->
     <string name="graduation_label">GRADUATION</string>
@@ -158,32 +133,22 @@
     <string name="feedback_no_mail_app">No email app found. Address copied: %1$s</string>
     <string name="share_card_preparing">Preparing…</string>
     <string name="inventory_share_button">Share</string>
-    <string name="inventory_detail_acquired">Graduated %1$s</string>
 
     <!-- ==================== Confirm disable dialog ==================== -->
     <string name="confirm_disable_title">Disable protection?</string>
-    <string name="confirm_disable_warning">You\'ll lose the streak and your mascot will go back to an egg.</string>
     <string name="confirm_disable_keep">Keep active</string>
     <string name="confirm_disable_action">Disable</string>
-    <string name="confirm_disable_body_part1">You\'ll lose your streak of </string>
+    <string name="confirm_disable_body_part1">"You\'ll lose your streak of "</string>
     <string name="confirm_disable_body_part2">" and your mascot ("</string>
     <string name="confirm_disable_body_part3">") will go back to an egg."</string>
 
     <!-- ==================== Stats screen ==================== -->
-    <string name="stats_title">The Journal</string>
-    <string name="stats_hero_today">Today</string>
-    <string name="stats_hero_zero_subtitle">No Reels relapses yet. Good.</string>
-    <string name="stats_hero_subtitle">Reels and Shorts dodged</string>
     <string name="stats_distribution_instagram">Instagram</string>
     <string name="stats_distribution_youtube">YouTube</string>
     <string name="stats_distribution_tiktok">TikTok</string>
     <string name="stats_distribution_facebook">Facebook</string>
-    <string name="stats_section_weekly">Last 7 days</string>
     <string name="stats_no_history">No history yet. Come back tomorrow — data builds up.</string>
     <string name="stats_chart_today">Today</string>
-    <string name="stats_metric_time_recovered">Time recovered</string>
-    <string name="stats_metric_time_recovered_caption">%1$d blocks × estimated 30 s</string>
-    <string name="stats_metric_time_recovered_empty">It\'ll start counting after your first block</string>
     <string name="stats_metric_record">All-time record</string>
     <string name="stats_metric_record_value_singular">%1$d day</string>
     <string name="stats_metric_record_value_plural">%1$d days</string>
@@ -194,64 +159,35 @@
     <!-- ===== Advanced stats (Pro) ===== -->
     <string name="stats_section_advanced">Advanced stats</string>
     <string name="stats_section_monthly">Last 30 days</string>
-    <string name="stats_section_by_app_30">By app · 30 days</string>
-    <string name="stats_metric_lifetime_blocks">Total blocks</string>
-    <string name="stats_metric_lifetime_time">Time reclaimed (all-time)</string>
-    <string name="stats_metric_daily_avg">Daily average</string>
-    <string name="stats_metric_best_day">Best day</string>
-    <string name="stats_trend_up">▲ %1$d%% vs last week</string>
-    <string name="stats_trend_down">▼ %1$d%% vs last week</string>
     <string name="stats_trend_flat">Same as last week</string>
-    <string name="stats_chart_30d_start">30 d</string>
     <string name="stats_advanced_locked_title">Advanced stats with Pro</string>
     <string name="stats_advanced_locked_body">30-day history, all-time totals, per-app trends and more.</string>
-    <string name="stats_tab_week">Week</string>
-    <string name="stats_tab_month">Month</string>
     <string name="stats_day_blocks">%1$d blocks</string>
     <string name="stats_export_button">Export as image</string>
     <string name="stats_tab_overview">Overview</string>
     <string name="stats_tab_trends">Trends</string>
     <string name="stats_tab_apps">Apps</string>
     <string name="stats_tab_habits">Habits</string>
-    <string name="stats_vs_yesterday_up">+%1$d vs yesterday</string>
-    <string name="stats_vs_yesterday_down">−%1$d vs yesterday</string>
-    <string name="stats_vs_yesterday_same">Same as yesterday</string>
     <string name="stats_chart_avg_legend">Daily average · %1$s</string>
-    <string name="stats_apps_share">%1$d%% of blocks</string>
     <string name="stats_apps_empty">No blocks in the last 30 days yet.</string>
-    <string name="stats_habits_toughest_day">Toughest day</string>
-    <string name="stats_habits_toughest_day_caption">%1$s blocks on average</string>
     <string name="stats_habits_peak_hour">Peak hour</string>
-    <string name="stats_habits_peak_hour_caption">%1$d%% of your blocks</string>
     <string name="stats_habits_by_weekday">By day of week</string>
     <string name="stats_habits_by_weekday_caption">Average blocks per day · last 30 days</string>
     <string name="stats_habits_by_hour">By time of day</string>
     <string name="stats_habits_by_hour_caption">All blocks since hourly tracking began</string>
-    <string name="stats_habits_night_share">%1$d%% of your blocks happen at night (22:00–06:00).</string>
     <string name="stats_habits_hour_empty">Collecting data. Your next blocks will show up here.</string>
-    <string name="stats_locked_badge">PRO</string>
     <string name="stats_locked_trends_title">See where you\'re heading</string>
     <string name="stats_locked_trends_body">Compare weeks, spot your peak days and follow your progress over 30 days.</string>
     <string name="stats_locked_apps_title">Know which app pulls you in</string>
     <string name="stats_locked_apps_body">Share, trend and 30-day activity for Instagram, YouTube, TikTok and Facebook.</string>
     <string name="stats_locked_habits_title">Find your weak moments</string>
     <string name="stats_locked_habits_body">Discover the hour and the day when the urge hits hardest — and get ahead of it.</string>
-    <string name="stats_locked_point_history">30-day history with trends</string>
-    <string name="stats_locked_point_apps">Breakdown by app</string>
-    <string name="stats_locked_point_habits">Hour and weekday patterns</string>
-    <string name="stats_locked_point_export">Export your stats as an image</string>
-    <string name="stats_locked_cta">Unlock Pro · %1$s</string>
-    <string name="stats_teaser_cta">See Pro stats</string>
 
     <string name="time_recovered_hours_minutes">%1$dh %2$dm</string>
     <string name="time_recovered_minutes">%1$dm</string>
 
     <!-- ==================== Inventory screen ==================== -->
     <string name="inventory_title">The Bestiary</string>
-    <string name="inventory_hero_label">Species</string>
-    <string name="inventory_hero_value">%1$d / %2$d</string>
-    <string name="inventory_hero_subtitle_progress">Reach day 21 with the streak active to graduate a mascot.</string>
-    <string name="inventory_hero_subtitle_complete">You\'ve collected all %1$d species. Graduate them again to earn stars, up to ★5.</string>
     <string name="inventory_empty_title">You haven\'t graduated any mascot yet</string>
     <string name="inventory_empty_body">Your first graduation arrives at day 21 of an active streak.</string>
     <string name="inventory_active_now">Active now</string>
@@ -261,19 +197,9 @@
     <string name="inventory_slot_locked_name">—</string>
     <string name="inventory_slot_locked_caption">To discover</string>
     <string name="inventory_slot_pro_caption">Unlock with Pro</string>
-    <string name="inventory_coming_title">New species arrive in 2027</string>
-    <string name="inventory_coming_subtitle_pro">Already included in your Pro, at no extra cost</string>
-    <string name="inventory_coming_subtitle_free">Every new species is included in Pro. Tap to see Pro</string>
     <string name="cd_inventory_slot_locked_pro">%1$s locked. Tap to unlock with Pro.</string>
-    <string name="cd_inventory_slot_locked_pro_generic">Locked mascot. Tap to unlock with Pro.</string>
 
     <!-- ==================== Onboarding ==================== -->
-    <string name="onboarding_p1_title">Basta!</string>
-    <string name="onboarding_p1_body">95 min/day. That\'s the average we lose on Reels and Shorts. Almost an hour and a half. Every day.\n\nWhen you go in, this app pulls you out. No motivational coaches, no lectures.</string>
-    <string name="onboarding_p2_title">Meet your Companion</string>
-    <string name="onboarding_p2_body">Every day with Basta! active, your mascot grows. At day 21 it graduates and gets saved in your inventory, and an egg of a different species appears. There are %1$d to collect.</string>
-    <string name="onboarding_p3_title">Turn on the service</string>
-    <string name="onboarding_p3_body">Android needs it to detect when you open Reels or Shorts.</string>
     <string name="onboarding_p3_trust_title">What Basta! does and doesn\'t do</string>
     <string name="onboarding_p3_trust_1">It only acts in Instagram, YouTube, TikTok and Facebook and ignores every other app.</string>
     <string name="onboarding_p3_trust_2">It doesn\'t read your messages, your passwords or what you type.</string>
@@ -286,17 +212,9 @@
     <string name="onboarding_p3_retry_title">Couldn\'t find it?</string>
     <string name="onboarding_p3_retry_body">No worries, it happens a lot. On many phones Basta! is tucked away under «Downloaded apps», «Installed apps» or «Installed services». Come back here once it\'s on.</string>
     <string name="onboarding_p3_retry_cta">Try again</string>
-    <string name="onboarding_p3_granted">Service enabled</string>
-    <string name="onboarding_p3_cta">Open accessibility settings</string>
-    <string name="onboarding_p4_title">And tell the battery not to kill us</string>
-    <string name="onboarding_p4_body">Without this, the system kills the service in hours and Basta! is gone.</string>
-    <string name="onboarding_p4_granted">Battery: excluded</string>
-    <string name="onboarding_p4_cta">Exclude from battery</string>
     <string name="onboarding_skip">Skip</string>
-    <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Start</string>
     <string name="onboarding_day_label">Day %1$d</string>
-    <string name="onboarding_source_prefix">Source: %1$s</string>
 
     <!-- ==================== Settings ==================== -->
     <string name="settings_title">Settings</string>
@@ -342,18 +260,12 @@
 
     <string name="settings_app_status_not_installed">Not installed</string>
     <string name="app_disable_confirm_title">Stop blocking %1$s?</string>
-    <plurals name="app_disable_confirm_body">
-        <item quantity="one">If you turn it off, your streak of %2$d day will break and your mascot will go back to an egg.</item>
-        <item quantity="other">If you turn it off, your streak of %2$d days will break and your mascot will go back to an egg.</item>
-    </plurals>
     <string name="app_disable_confirm_keep">Keep blocking</string>
     <string name="app_disable_confirm_disable">Stop blocking</string>
     <string name="app_disable_confirm_alternative">I\'ll take a break instead</string>
 
-    <string name="app_disable_detail_line1">Your %1$s (%2$s, level %3$d of 4) has grown over %4$d days.</string>
     <string name="app_disable_detail_line2">If you stop blocking %1$s, the streak breaks and your mascot goes back to an egg.</string>
     <string name="app_disable_detail_line3">Your record of %1$d days will be preserved.</string>
-    <string name="app_disable_countdown">Wait %1$ds…</string>
     <string name="app_disable_no_streak">You don\'t have an active streak right now. Disabling won\'t break anything.</string>
 
     <!-- ==================== Break (Pro) ==================== -->
@@ -405,13 +317,8 @@
     <string name="share_founder_caption">Basta! Pro since %1$s</string>
     <string name="share_founder_text">I\'m a Founder member of Basta!, the app that kicks me out of Reels and Shorts. Join before the price goes up:</string>
     <string name="share_founder_chooser">Share your Founder badge</string>
-    <string name="onboarding_life_title">How long do you spend on Reels, Shorts or TikTok a day?</string>
     <string name="onboarding_life_body">Be honest: the answer never leaves your phone.</string>
     <string name="onboarding_life_option_min">%1$d min</string>
-    <string name="onboarding_life_option_hours">%1$d h</string>
-    <string name="onboarding_life_option_max">%1$d h+</string>
-    <string name="onboarding_life_result_caption">of your life on short videos at this pace, over the next %1$d years</string>
-    <string name="onboarding_life_promise">Basta! helps you take them back.</string>
     <string name="onboarding_life_share">Share my result</string>
     <string name="founder_countdown_body">Pro becomes %2$s/year or %3$s/month. Get it now for %1$s and it\'s yours forever, no subscription.</string>
     <string name="founder_countdown_cta">Become a Founder · %1$s</string>
@@ -447,10 +354,6 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
-    <plurals name="onboarding_life_result">
-        <item quantity="one">%d year</item>
-        <item quantity="other">%d years</item>
-    </plurals>
     <plurals name="share_life_text">
         <item quantity="one">At this pace I\'d spend %d year of my life on Reels and Shorts. I\'m taking it back with Basta!</item>
         <item quantity="other">At this pace I\'d spend %d years of my life on Reels and Shorts. I\'m taking them back with Basta!</item>
@@ -480,8 +383,6 @@
     <string name="privacy_promise_compact">Local-only · No tracking, no data selling · Encrypted backup via Google Drive.</string>
 
     <!-- ==================== Premium paywall (full-screen) ==================== -->
-    <string name="ppw_headline">Reclaim what scrolling stole from you.</string>
-    <string name="ppw_sub">All current and future species. Real breaks. The whole bestiary.</string>
     <string name="ppw_compare_title">What changes with Pro</string>
     <string name="ppw_compare_free">Free</string>
     <string name="ppw_compare_pro">Pro</string>
@@ -504,12 +405,9 @@
     <string name="settings_row_widget_title">Home-screen widget</string>
     <string name="settings_row_widget_subtitle">See your streak and mascot on your home screen</string>
     <string name="settings_row_widget_subtitle_off">Unlock with Pro — streak &amp; mascot at a glance</string>
-    <string name="widget_info_label">WIDGET</string>
     <string name="widget_info_title">Home-screen widget</string>
-    <string name="widget_info_body">Add the Basta! widget to your home screen to see your current streak and mascot without opening the app. It updates automatically as you grow.</string>
-    <string name="widget_info_how_to_add_title">How to add it</string>
+    <string name="widget_info_body">Your streak and your creature, without opening the app.</string>
     <string name="widget_info_how_to_add_body">Long-press on your home screen → Widgets → Basta! → Drag the widget where you want it.</string>
-    <string name="widget_info_action_dismiss">Got it</string>
 
     <string name="ppw_compare_no">—</string>
     <string name="ppw_compare_yes">✓</string>
@@ -520,7 +418,7 @@
     <string name="cd_paywall_close">Close</string>
 
     <string name="paywall_founder_banner_title">Founder Edition</string>
-    <string name="paywall_founder_banner_body">From %1$s: %2$s/year or %3$s/month. Become a Founder today for %4$s, forever. On that day a major new version arrives with new creatures and social features to beat the dopamine loop, and Founders get everything.</string>
+    <string name="paywall_founder_banner_body">From %1$s: %2$s/year or %3$s/month. Become a Founder today for %4$s, forever.</string>
 
     <!-- Plans from the Founder cutoff (annual + monthly) -->
     <string name="price_per_year">%1$s/year</string>
@@ -572,7 +470,6 @@
     <string name="mascot_species_phoenix">Phoenix</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
-    <string name="inventory_slot_new_badge">NEW</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">
@@ -636,10 +533,6 @@
     <string name="graduation_choose_prompt">Collection complete! Who do you want to level up next?</string>
     <string name="graduation_choose_continue">Hatch %1$s →</string>
     <string name="cd_mascot_stars">%1$d of %2$d stars</string>
-    <plurals name="inventory_detail_graduations">
-        <item quantity="one">Graduated %d time</item>
-        <item quantity="other">Graduated %d times</item>
-    </plurals>
 
     <!-- 3.0 growth: accessories by level, year in review, weekly summary, streak freeze -->
     <string name="accessory_coffee">Coffee</string>
@@ -739,4 +632,247 @@
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
+
+    <!-- 4.0: friends, rooms and the shared nest -->
+    <string name="social_back">Back</string>
+    <string name="social_cancel">Cancel</string>
+    <string name="social_continue">Continue</string>
+    <string name="social_retry">Try again</string>
+    <string name="social_not_now">Not now</string>
+    <string name="social_you">You</string>
+    <string name="social_card_title">Raise a creature together</string>
+    <string name="social_home_day">Day %1$d of %2$d together</string>
+    <string name="social_home_today">%1$d of %2$d protected today</string>
+    <string name="social_home_waiting">waiting for %1$s</string>
+    <string name="social_home_pick_egg">Raised! Choose the next egg</string>
+    <string name="social_signin_title">Raise a creature together</string>
+    <string name="social_signin_body">A room, an egg and your friends. On days when most of you stay protected, it grows.</string>
+    <string name="social_signin_optional">Optional: the app works the same without an account.</string>
+    <string name="social_signin_shared">Your room sees your name, your mascot, your streak and whether you were protected each day. The server also stores your email and the time you recovered.</string>
+    <string name="social_signin_never">Never shared: which apps you use, when, or what you watch.</string>
+    <string name="social_signin_delete">You can delete your account from Settings at any time.</string>
+    <string name="social_google_button">Continue with Google</string>
+    <string name="social_profile_title">Your name</string>
+    <string name="social_profile_body">This is what your rooms see. A nickname is fine.</string>
+    <string name="social_profile_label">Visible name</string>
+    <string name="social_create_title">New room</string>
+    <string name="social_create_name_label">Room name</string>
+    <string name="social_create_name_hint">The flatmates</string>
+    <string name="social_create_egg">Choose the egg</string>
+    <string name="social_create_button">Create room</string>
+    <string name="social_pro_room_note">Rooms are part of Pro, for whoever creates one and for whoever joins.</string>
+    <string name="social_error_pro">Rooms are part of Pro.</string>
+    <string name="ppw_compare_rooms">Rooms with friends</string>
+    <string name="social_have_code">I have a code</string>
+    <string name="social_join_title">Join a room</string>
+    <string name="social_join_body">Enter the 6-character code you were given. You count for the nest from tomorrow.</string>
+    <string name="social_join_label">Code</string>
+    <string name="social_join_button">Join</string>
+    <string name="social_invite_title">Invite to your room</string>
+    <string name="social_invite_body">%1$d of %2$d places taken. Your friends need Pro, and join the nest from tomorrow.</string>
+    <string name="social_invite_share">Share link</string>
+    <string name="social_invite_copy">Copy code</string>
+    <string name="social_invite_copied">Copied</string>
+    <string name="social_invite_text">Join my room \"%1$s\" on Basta! and let\'s raise a creature together. Code: %2$s</string>
+    <string name="social_leave_title">Leave %1$s?</string>
+    <string name="social_leave_body">The nest goes on without you. Creatures you already raised together stay in your Bestiary.</string>
+    <string name="social_leave_button">Leave room</string>
+    <string name="social_tab_nest">Nest</string>
+    <string name="social_tab_week">Week</string>
+    <string name="social_nest_day">Day %1$d of %2$d</string>
+    <string name="social_nest_sad">Yesterday didn\'t count, so it\'s a bit down. It doesn\'t lose any days.</string>
+    <string name="social_today">Today: %1$d of %2$d</string>
+    <string name="social_today_needed">%1$d needed for the day to count</string>
+    <string name="social_today_enough">Enough for today to count. Keep it up until midnight.</string>
+    <string name="social_state_protected">protected today</string>
+    <string name="social_state_pending">no news yet today</string>
+    <string name="social_state_fell">not protected today</string>
+    <string name="social_feed_counted">The day counted: %1$d now</string>
+    <string name="social_feed_missed">The day didn\'t count</string>
+    <string name="social_feed_cheer">%1$s cheered %2$s on</string>
+    <string name="social_feed_cheer_me">%1$s cheered you on</string>
+    <string name="social_feed_cheer_mine">You cheered %1$s on</string>
+    <string name="social_feed_joined">%1$s joined the room</string>
+    <string name="social_feed_left">%1$s left the room</string>
+    <string name="social_feed_graduated">You raised %1$s together</string>
+    <string name="social_cheer_button">Cheer 💪</string>
+    <string name="social_cheered">Sent</string>
+    <string name="social_week_subtitle">Days protected</string>
+    <string name="social_week_days">%1$d/7</string>
+    <string name="social_week_last">Last week</string>
+    <string name="social_week_note">Ranked by days protected; ties share a place. Never by Reels blocked.</string>
+    <string name="social_grad_title">You raised it together!</string>
+    <string name="social_grad_body">%1$s is now a stamp in everyone\'s Bestiary.</string>
+    <string name="social_grad_back">Back to the room</string>
+    <string name="social_next_egg_title">Choose the next egg</string>
+    <string name="social_next_egg_button">Start this egg</string>
+    <string name="social_stamps_title">Raised together</string>
+    <string name="social_stamp">with %1$s</string>
+    <string name="social_share_eyebrow">Raised together</string>
+    <string name="social_share_caption">together in %1$s</string>
+    <string name="social_share_text">We raised %1$s together: %2$d days off short videos with Basta!</string>
+    <string name="social_settings_section">Friends and rooms</string>
+    <string name="social_settings_signin_subtitle">Optional. To raise a creature with friends</string>
+    <string name="social_settings_connected">Connected with Google · Tap to change your name</string>
+    <string name="social_settings_signout">Sign out</string>
+    <string name="social_settings_delete_subtitle">Deletes your profile and data from the server</string>
+    <string name="social_delete_title">Delete your account?</string>
+    <string name="social_delete_body">Your profile, your rooms and your data on the server are deleted. Your own streak and mascot stay on this phone.</string>
+    <string name="social_delete_button">Delete account</string>
+    <string name="social_privacy_compact">No tracking, no data selling. Your account only shares what your rooms show.</string>
+    <string name="social_error_offline">No connection. Try again in a moment.</string>
+    <string name="social_error_session">Your session has ended. Sign in again.</string>
+    <string name="social_error_google">Couldn\'t sign in with Google. Check that this phone has a Google account.</string>
+    <string name="social_error_room_not_found">There is no room with that code.</string>
+    <string name="social_error_not_member">You\'re no longer in this room.</string>
+    <string name="social_error_room_full">That room is full.</string>
+    <string name="social_error_room_limit">You can be in 3 rooms at most. Leave one first.</string>
+    <string name="social_error_species">That egg needs someone with Pro in the room.</string>
+    <string name="social_error_rate">Too many attempts. Wait a bit.</string>
+    <string name="social_error_generic">Something went wrong. Try again later.</string>
+    <plurals name="social_feed_lost">
+        <item quantity="one">%1$s lost a %2$d-day streak</item>
+        <item quantity="other">%1$s lost a %2$d-day streak</item>
+    </plurals>
+    <plurals name="social_feed_lost_me">
+        <item quantity="one">You lost a %1$d-day streak. Tomorrow you start again.</item>
+        <item quantity="other">You lost a %1$d-day streak. Tomorrow you start again.</item>
+    </plurals>
+    <plurals name="social_week_reset">
+        <item quantity="one">resets in %1$d day</item>
+        <item quantity="other">resets in %1$d days</item>
+    </plurals>
+
+    <!-- ==================== 4.0 redesign ==================== -->
+    <string name="bestiary_active">Active</string>
+    <string name="bestiary_best_streak">Best streak</string>
+    <string name="bestiary_complete">You have raised them all</string>
+    <string name="bestiary_free">Free</string>
+    <string name="bestiary_hint_next">It may hatch when your current creature graduates.</string>
+    <string name="bestiary_new">New</string>
+    <string name="bestiary_next">Next creature</string>
+    <string name="bestiary_number">No. %1$03d</string>
+    <string name="bestiary_previous">Previous creature</string>
+    <string name="bestiary_pro_species">Pro species</string>
+    <string name="bestiary_raised_on">Raised on</string>
+    <string name="bestiary_story_locked">Raise it for 21 days to discover its story.</string>
+    <string name="bestiary_time">Time won back</string>
+    <string name="bestiary_to_raise">Yet to raise</string>
+    <string name="bestiary_unknown">\?\?\?</string>
+    <string name="bestiary_view_cards">Cards</string>
+    <string name="bestiary_view_map">Path</string>
+    <string name="bestiary_with">With</string>
+    <string name="cd_bestiary_undiscovered">Creature number %1$d, undiscovered</string>
+    <string name="cd_onboarding_step">Step %1$d of %2$d</string>
+    <string name="cd_rooms_news">Something new in a room</string>
+    <string name="home_chip_protected">Protected</string>
+    <string name="home_day_empty">not protected</string>
+    <string name="home_day_protected">protected</string>
+    <string name="home_metric_month">this month</string>
+    <string name="home_metric_record">best streak</string>
+    <string name="home_metric_today">blocked today</string>
+    <string name="mascot_lore_classic">Nobody knows where it came from. It was the first to stay and wait with you.</string>
+    <string name="mascot_lore_dragon">It saves its fire for what matters. It will not waste it on fifteen-second videos.</string>
+    <string name="mascot_lore_kitsune">It grows one more tail for every habit it looks after.</string>
+    <string name="mascot_lore_kraken">It lives so deep that notifications never reach it.</string>
+    <string name="mascot_lore_owl">At night, while others scroll, it watches.</string>
+    <string name="mascot_lore_phoenix">Every broken streak is another chance to burn.</string>
+    <string name="mascot_lore_turtle">It goes slowly on purpose. It always gets there.</string>
+    <string name="mascot_lore_wolf">It runs better in a pack.</string>
+    <string name="onboarding_battery_body">Let Basta! stay awake in the background. It barely uses any battery.</string>
+    <string name="onboarding_battery_cta">Allow</string>
+    <string name="onboarding_battery_title">Let nothing switch it off</string>
+    <string name="onboarding_dream_body">Every day you protect your attention, it grows a little. In %1$d days it comes of age and stays with you forever.</string>
+    <string name="onboarding_dream_cta">I will take care of it</string>
+    <string name="onboarding_dream_title">This is what it dreams of being</string>
+    <string name="onboarding_later">Later</string>
+    <string name="onboarding_meet_body">It likes you like this: head up and hands free.</string>
+    <string name="onboarding_meet_cta">I like you too</string>
+    <string name="onboarding_meet_title">It had been waiting for you</string>
+    <string name="onboarding_shield_body">Basta! uses the accessibility permission to detect Reels, Shorts and TikTok and leave them for you. It does not read your messages.</string>
+    <string name="onboarding_shield_cta">Turn on in Accessibility</string>
+    <string name="onboarding_shield_done_cta">Protected</string>
+    <string name="onboarding_shield_done_title">Shield on</string>
+    <string name="onboarding_shield_help">How to turn it on, and what Basta! sees</string>
+    <string name="onboarding_shield_title">Give it a shield</string>
+    <string name="onboarding_time_cta">I want them back</string>
+    <string name="onboarding_time_horizon">Worked out over %1$d years.</string>
+    <string name="onboarding_time_per_day">%1$s a day</string>
+    <string name="onboarding_time_title">How much do videos take from you\?</string>
+    <string name="onboarding_wake_hint_0">Tap the egg</string>
+    <string name="onboarding_wake_hint_1">Tap it again</string>
+    <string name="onboarding_wake_hint_2">One more</string>
+    <string name="onboarding_wake_hint_3">Hello</string>
+    <string name="onboarding_wake_title_0">There is someone in there</string>
+    <string name="onboarding_wake_title_1">It moved</string>
+    <string name="onboarding_wake_title_2">Again, almost there</string>
+    <string name="onboarding_wake_title_3">It heard you!</string>
+    <string name="onboarding_zero_body">Today it is just an egg. Tomorrow something will already have changed.</string>
+    <string name="onboarding_zero_title">Day 0. You start together</string>
+    <string name="ppw_point_block">Also block Stories and Facebook Reels</string>
+    <string name="ppw_point_breaks">Daily breaks without losing your streak</string>
+    <string name="ppw_point_rooms">Create rooms and raise creatures with friends</string>
+    <string name="ppw_point_species">All %1$d species and every one to come</string>
+    <string name="ppw_point_stats">Full stats and widget</string>
+    <string name="ppw_title">Basta! Pro</string>
+    <string name="see_basta_pro">See Basta! Pro</string>
+    <string name="settings_row_help_title">How it works</string>
+    <string name="settings_row_whats_new_title">What\'s new</string>
+    <string name="stats_app_trend_less">%1$s less than last week</string>
+    <string name="stats_app_trend_more">%1$s more than last week</string>
+    <string name="stats_apps_scale_note">Last 30 days. Every chart uses the same scale.</string>
+    <string name="stats_apps_top">is the one that hooks you most: %1$s of your blocks.</string>
+    <string name="stats_blocks_per_day">Blocks per day</string>
+    <string name="stats_habits_headline">is your hardest hour.</string>
+    <string name="stats_habits_headline_day">And your hardest day, %1$s.</string>
+    <string name="stats_kpi_blocks_30">blocks in 30 days</string>
+    <string name="stats_kpi_blocks_total">blocks in total</string>
+    <string name="stats_kpi_time_30">won back in 30 days</string>
+    <string name="stats_kpi_time_total">won back in total</string>
+    <string name="stats_locked_free_note">The weekly overview is still free.</string>
+    <string name="stats_night_hours">From 22:00 to 06:00</string>
+    <string name="stats_night_share">%1$s of your blocks happen at night</string>
+    <string name="stats_overview_caption">won back in 7 days</string>
+    <string name="stats_share_title">Share your progress</string>
+    <string name="stats_total_time">Time won back in total</string>
+    <string name="stats_trend_chart_caption">Blocks per day. The last 7 are highlighted.</string>
+    <string name="stats_trend_less">blocks compared with last week. Your phone is pulling at you less.</string>
+    <string name="stats_trend_more">blocks compared with last week. A harder week, and Basta! was there.</string>
+    <string name="stats_trend_no_base">blocks in the last 7 days. Next week you will be able to compare.</string>
+    <string name="stats_trend_same">change. The same blocks as last week.</string>
+    <string name="stats_where_title">Where it stopped you</string>
+    <string name="whats_new_bestiary_body">Your creatures on a path, numbered cards and the story of every species.</string>
+    <string name="whats_new_bestiary_title">A better Bestiary</string>
+    <string name="whats_new_rooms_body">Raise a creature together. Part of Pro.</string>
+    <string name="whats_new_rooms_title">Rooms with friends</string>
+    <string name="whats_new_species_body">Phoenix, Kraken and Kitsune join the Bestiary.</string>
+    <string name="whats_new_species_title">Three new creatures</string>
+    <string name="whats_new_title">Don\'t do it alone</string>
+    <string name="whats_new_title_solo">What\'s new</string>
+    <string name="whats_new_version">Basta! 4.0</string>
+    <plurals name="bestiary_left">
+        <item quantity="one">%d left to raise</item>
+        <item quantity="other">%d left to raise</item>
+    </plurals>
+    <plurals name="home_days_in_a_row">
+        <item quantity="one">day in a row</item>
+        <item quantity="other">days in a row</item>
+    </plurals>
+    <plurals name="home_days_to_graduate">
+        <item quantity="one">%1$d day until %2$s graduates</item>
+        <item quantity="other">%1$d days until %2$s graduates</item>
+    </plurals>
+    <plurals name="onboarding_time_years">
+        <item quantity="one">year of your life</item>
+        <item quantity="other">years of your life</item>
+    </plurals>
+    <string name="how_grow_title">Your creature grows with you</string>
+    <string name="how_grow_body">At 21 days it graduates and a new egg arrives.</string>
+    <string name="how_out_title">It gets you out of Reels</string>
+    <string name="how_out_body">You open one and Basta! presses Back. The rest of the app stays the same.</string>
+    <string name="how_day_title">Every protected day counts</string>
+    <string name="how_day_body">Turning protection off takes your streak back to 0. Your record stays.</string>
+    <string name="how_collect_title">Collect them all</string>
+    <string name="how_collect_body">They live in the Bestiary. Raise one again and it earns a star.</string>
+    <string name="widget_add_button">Add to home screen</string>
 </resources>

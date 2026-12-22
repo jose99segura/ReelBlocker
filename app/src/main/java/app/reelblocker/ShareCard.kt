@@ -562,6 +562,57 @@ suspend fun shareGraduationImage(
     }
 }
 
+/** "Raised together" card: the room's creature and everyone who raised it. */
+fun buildNestShareBitmap(
+    ctx: Context,
+    species: MascotSpecies,
+    roomName: String,
+    days: Int,
+    avatars: List<MascotSpecies>
+): Bitmap {
+    val bmp = Bitmap.createBitmap(CARD_W, CARD_H, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    drawCardBase(ctx, canvas, species.accentTint, species, MascotLevel.ADULT, ctx.getString(R.string.social_share_eyebrow))
+    drawHeadlineCaption(
+        canvas,
+        ctx.getString(R.string.share_card_days, days),
+        ctx.getString(R.string.social_share_caption, if (roomName.length > 24) roomName.take(23).trimEnd() + "…" else roomName)
+    )
+    // Up to ten members side by side, slightly overlapping when there are many.
+    val shown = avatars.take(RoomDetail.MAX_MEMBERS)
+    val size = 132f
+    val step = minOf(size + 20f, (CARD_W - 200f - size) / (shown.size - 1).coerceAtLeast(1))
+    val left = CARD_CX - (step * (shown.size - 1) + size) / 2f
+    val cy = 1430f
+    val plate = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF1C1B22.toInt() }
+    shown.forEachIndexed { i, avatar ->
+        val cx = left + step * i + size / 2f
+        canvas.drawCircle(cx, cy, size / 2f, plate)
+        canvas.drawCircle(cx, cy, size / 2f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 4f; color = avatar.accentTint.toArgb()
+        })
+        val face = renderMascotBitmap(ctx, avatar, MascotLevel.ADULT, 104)
+        canvas.drawBitmap(face, cx - 52f, cy - 52f, null)
+        face.recycle()
+    }
+    drawBrandFooter(ctx, canvas, Invite.CAMPAIGN_NEST)
+    return bmp
+}
+
+suspend fun shareNestImage(
+    ctx: Context,
+    species: MascotSpecies,
+    roomName: String,
+    days: Int,
+    avatars: List<MascotSpecies>
+) {
+    val caption = ctx.getString(R.string.social_share_text, ctx.getString(species.displayNameRes), days) +
+        "\n" + Invite.storeLink(Invite.CAMPAIGN_NEST)
+    shareCardImage(ctx, "basta_nest.png", caption, ctx.getString(R.string.graduation_share_chooser)) {
+        buildNestShareBitmap(ctx, species, roomName, days, avatars)
+    }
+}
+
 /** Stats card (Stats screen). */
 suspend fun shareStatsImage(
     ctx: Context,

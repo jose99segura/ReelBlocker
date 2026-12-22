@@ -16,15 +16,17 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,47 +34,23 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.WorkspacePremium
-import androidx.compose.material.icons.automirrored.outlined.HelpOutline
-import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Pets
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.core.graphics.drawable.toBitmap
-import androidx.compose.material3.Button
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -81,28 +59,20 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
@@ -113,10 +83,17 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Status bar transparente para que el gradiente del hero "fluya" desde arriba.
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        // Android 15 forces edge to edge; doing it everywhere makes older
+        // versions look the same instead of showing a coloured status bar.
+        enableEdgeToEdge()
         AppClock.load(applicationContext)
         Premium.init(applicationContext)
+        Social.init(applicationContext)
+        // Invite link (https://bastareels.com/g/<code>). Not on a recreation,
+        // which would reopen a sheet the user already dealt with.
+        if (savedInstanceState == null) {
+            InviteCode.fromUrl(intent?.dataString)?.let { Social.setPendingCode(it) }
+        }
         Streak.migrateToV21IfNeeded(applicationContext)
         // Avance de racha en segundo plano (independiente de abrir la app).
         StreakWorker.schedule(applicationContext)
@@ -141,6 +118,8 @@ class MainActivity : ComponentActivity() {
 
     private fun maybeRequestNotificationPermission() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        // Not over the tutorial: it would cover its very first screen.
+        if (!Stats.isOnboardingDone(this)) return
         val granted = ContextCompat.checkSelfPermission(
             this, Manifest.permission.POST_NOTIFICATIONS
         ) == PackageManager.PERMISSION_GRANTED
@@ -188,6 +167,8 @@ private fun Root() {
             actions = actions,
             onFinish = {
                 Stats.setOnboardingDone(ctx)
+                // A new install has nothing to catch up on.
+                WhatsNew.markSeen(ctx)
                 onboardingDone = true
             }
         )
@@ -202,7 +183,7 @@ private fun Root() {
 @Composable
 private fun ReelBlockerTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
-    val colors = if (dark) darkColorScheme() else lightColorScheme()
+    val colors = if (dark) BastaDarkColors else BastaLightColors
     // On Android 15+ the app draws behind the status bar; keep its icons
     // readable (dark icons on the light theme, light icons on the dark one).
     val view = androidx.compose.ui.platform.LocalView.current
@@ -226,13 +207,16 @@ private fun ReelBlockerTheme(content: @Composable () -> Unit) {
 private fun AppRoot(onResetOnboarding: () -> Unit) {
     val ctx = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    var currentScreen: Screen by remember { mutableStateOf<Screen>(Screen.Home) }
-    var showPaywall by remember { mutableStateOf(false) }
+    // Saved, so rotating, folding or a theme change keeps the user where they were.
+    var currentScreen: Screen by rememberSaveable(stateSaver = Screen.Saver) { mutableStateOf<Screen>(Screen.Home) }
+    var showPaywall by rememberSaveable { mutableStateOf(false) }
     var pendingGraduation by remember { mutableStateOf<MascotSpecies?>(Collection.pendingGraduation(ctx)) }
     val pendingGraduationVisible = pendingGraduation != null
     // Señal de refresco AppRoot → HomeScreen para forzar relectura en sitio
     // (sin esperar a ON_RESUME) tras consumir una graduación.
     var homeRefresh by remember { mutableIntStateOf(0) }
+    // Bumped after the daily tick so the creature in the bottom bar is current.
+    var navRefresh by remember { mutableIntStateOf(0) }
     // Estado de "desactivación externa" para el diálogo post-facto.
     var externalDisableInfo by remember { mutableStateOf<ExternalDisableInfo?>(null) }
     // The system killed the accessibility service (streak kept, explain the fix).
@@ -243,6 +227,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
     var freezeNoticeTick by remember { mutableIntStateOf(0) }
     var welcomeCoinsTick by remember { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val socialScope = rememberCoroutineScope()
 
     // ── Lógica de racha / protección (UNIVERSAL, no depende del tab activo) ──
     DisposableEffect(lifecycleOwner) {
@@ -270,15 +255,23 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
                 // The worker may have spent the freeze while the app was closed.
                 if (Streak.consumeFreezeNotice(ctx)) freezeNoticeTick++
                 Streak.setProtectingSeen(ctx, nowProtecting)
+                navRefresh++
                 pendingGraduation = Collection.pendingGraduation(ctx)
                 if (pendingGraduation == null) levelUp = Profile.pendingLevelUp(ctx)
                 // Pays coins for new levels; the very first call is the welcome grant.
                 if (Accessories.syncLevelCoins(ctx) == Accessories.WELCOME_COINS && levelUp == null) welcomeCoinsTick++
                 StreakWidget.refresh(ctx)
+                // After the tick above, so friends see today's real state.
+                socialScope.launch { Social.sync(ctx) }
             }
         }
         lifecycleOwner.lifecycle.addObserver(obs)
         onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
+    }
+
+    // Opened from an invite link, now or before signing in.
+    LaunchedEffect(Unit) {
+        Social.pendingCode()?.let { SocialNav.open(SocialNav.Route.Join(it)) }
     }
 
     // Apertura desde el widget bloqueado (no-Pro): abrir directamente el paywall.
@@ -314,6 +307,15 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         levelUp = null
     }
 
+    LaunchedEffect(Unit) {
+        val level = Streak.current(ctx).level
+        Sprites.prime(
+            ctx,
+            listOf(Collection.currentSpecies(ctx).spriteRes(level)) +
+                MascotSpecies.available().map { it.spriteRes(MascotLevel.ADULT) }
+        )
+    }
+
     BackHandler(enabled = currentScreen != Screen.Home && !showPaywall) {
         currentScreen = Screen.Home
     }
@@ -324,6 +326,9 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
             bottomBar = {
                 BottomNavBar(
                     current = currentScreen,
+                    species = remember(navRefresh, homeRefresh, currentScreen) { Collection.currentSpecies(ctx) },
+                    streak = remember(navRefresh, homeRefresh, currentScreen) { Streak.current(ctx) },
+                    roomsBadge = Social.rooms.values.any { it.needsNextEgg || Social.pendingGraduation(ctx, it) != null },
                     inventoryBadge = pendingGraduationVisible,
                     onSelect = { tab -> currentScreen = tab }
                 )
@@ -334,6 +339,8 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(outerPadding)
+                    // Inner Scaffolds would add the system bars a second time.
+                    .consumeWindowInsets(outerPadding)
             ) { screen ->
                 when (screen) {
                     is Screen.Home -> HomeScreen(
@@ -346,18 +353,31 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
                     is Screen.Stats -> StatsScreen(
                         onOpenPaywall = { showPaywall = true }
                     )
+                    is Screen.Rooms -> RoomsScreen(onOpenPaywall = { showPaywall = true })
                     is Screen.Settings -> SettingsScreen(
                         onOpenPaywall = { showPaywall = true },
                         onResetOnboarding = onResetOnboarding
                     )
-                    is Screen.Inventory -> InventoryScreen(
-                        onOpenPaywall = { showPaywall = true }
-                    )
+                    is Screen.Inventory -> InventoryScreen()
                 }
             }
         }
 
-        if (showPaywall) {
+        Overlay(BestiaryNav.open, onBack = { BestiaryNav.open = null }) {
+            BeastScreen(it, onOpenPaywall = { showPaywall = true })
+        }
+
+        var newsPending by remember { mutableStateOf(WhatsNew.shouldShow(ctx)) }
+        val closeNews = {
+            WhatsNew.markSeen(ctx)
+            newsPending = false
+            WhatsNew.open = false
+        }
+        Overlay(Unit.takeIf { newsPending || WhatsNew.open }, onBack = closeNews) { WhatsNewScreen(onClose = closeNews) }
+
+        SocialHost(onOpenPaywall = { showPaywall = true })
+
+        Overlay(Unit.takeIf { showPaywall }, onBack = { showPaywall = false }) {
             PremiumPaywallScreen(
                 onClose = { showPaywall = false },
                 onContinueFree = { showPaywall = false },
@@ -502,8 +522,9 @@ private fun HomeScreen(
     val isPro = Premium.isProLive
     val streakState = remember(refreshKey) { Streak.current(ctx) }
     val today = remember(refreshKey) { Stats.read(ctx) }
-    val totalBlocks = remember(refreshKey) { Stats.totalBlocks(ctx) }
-    var showHowItWorks by remember { mutableStateOf(false) }
+    val monthBlocks = remember(refreshKey) {
+        Stats.readLastDays(ctx, AppClock.today().dayOfMonth).sumOf { it.counts.total }
+    }
     var showRateCard by remember(refreshKey) { mutableStateOf(RateCard.isVisible(ctx)) }
     var showFounderCard by remember(refreshKey, isPro) { mutableStateOf(FounderCountdown.isVisible(ctx)) }
     val founderDaysLeft = remember(refreshKey) { FounderCountdown.daysLeft(AppClock.nowMs()) }
@@ -524,7 +545,7 @@ private fun HomeScreen(
             HomeTopBar(
                 refreshKey = refreshKey,
                 isPro = isPro,
-                onHowItWorks = { showHowItWorks = true },
+                protected = protecting,
                 onOpenPaywall = onOpenPaywall
             )
         }
@@ -534,9 +555,8 @@ private fun HomeScreen(
                 .padding(padding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Spacer(Modifier.height(4.dp))
 
             // ===== ESTADO — tarjeta tonal solo cuando NO está del todo protegido.
             // Sustituye a las dos cards rojas apiladas; comparte el lenguaje de
@@ -564,11 +584,15 @@ private fun HomeScreen(
                 breakRemainingMs = breakRemainingMs
             )
 
-            // ===== MÉTRICAS — tarjeta premium: Récord · Hoy · Recuperado =====
+            WeekCard(refreshKey)
+
+            // ===== NEST — summary of the rooms with friends, if any =====
+            SocialHomeCard()
+
             MetricsCard(
                 record = streakState.record,
                 today = today.total,
-                totalBlocks = totalBlocks
+                monthBlocks = monthBlocks
             )
 
             // ===== FOUNDER COUNTDOWN — last weeks before the 2027 price change =====
@@ -625,7 +649,7 @@ private fun HomeScreen(
                     .padding(horizontal = 24.dp, vertical = 4.dp)
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(NavBump))
         }
     }
 
@@ -641,9 +665,6 @@ private fun HomeScreen(
         )
     }
 
-    if (showHowItWorks) {
-        HowItWorksDialog(onDismiss = { showHowItWorks = false })
-    }
 }
 
 /**
@@ -658,214 +679,82 @@ internal data class ExternalDisableInfo(
 
 // ===== Top bar components =====
 
-/**
- * Home top bar. [CenterAlignedTopAppBar] gives the title only the width left after reserving
- * the WIDER side slot on both sides, so on narrow screens or with a large system font/display
- * size (common on OPPO/Realme/Xiaomi defaults) "Basta!" was squeezed and wrapped onto two lines.
- *
- * The real widths are measured with the user's font scale and locale, then the bar degrades
- * step by step until the wordmark fits on one line:
- *  1. full layout;
- *  2. the Upgrade chip collapses to its icon;
- *  3. the level chip drops its XP micro-bar;
- *  4. as a last resort the wordmark shrinks (never below [MIN_TITLE_SP]).
- */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Level on the left, protection state on the right. No title: the creature is the title. */
 @Composable
 private fun HomeTopBar(
     refreshKey: Int,
     isPro: Boolean,
-    onHowItWorks: () -> Unit,
+    protected: Boolean,
     onOpenPaywall: () -> Unit
 ) {
-    val ctx = LocalContext.current
-    val density = LocalDensity.current
-    val measurer = rememberTextMeasurer()
-    val title = stringResource(R.string.home_title)
-    val upgradeLabel = stringResource(R.string.chip_upgrade)
-    val proLabel = stringResource(R.string.badge_pro)
-    val levelLabel = remember(refreshKey) {
-        ctx.getString(R.string.profile_level_chip, Profile.current(ctx).level)
-    }
-    val labelStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
-    val titleStyle = TextStyle(
-        fontSize = TITLE_SP.sp,
-        fontWeight = FontWeight.Black,
-        letterSpacing = (-0.5).sp
-    )
-
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        fun textDp(text: String, style: TextStyle) =
-            with(density) { measurer.measure(text, style, maxLines = 1).size.width.toDp() }
-
-        val titleW = textDp(title, titleStyle)
-        val levelTextW = textDp(levelLabel, labelStyle.copy(letterSpacing = 0.5.sp))
-        // Mirrors the paddings/sizes of ProfileLevelChip, UpgradeChip and ProBadge.
-        val levelFullW = 12.dp + 10.dp + 13.dp + 5.dp + levelTextW + 7.dp + 36.dp + 10.dp
-        val levelCompactW = levelFullW - 7.dp - 36.dp
-        val trailingW = if (isPro) {
-            10.dp + 14.dp + 4.dp + textDp(proLabel, labelStyle) + 10.dp + 12.dp
-        } else {
-            12.dp + 14.dp + 4.dp + textDp(upgradeLabel, labelStyle) + 12.dp + 4.dp
-        }
-        val actionsFullW = 48.dp + trailingW
-        val actionsCompactW = 48.dp + if (isPro) trailingW else 48.dp
-        // 4dp TopAppBar edge padding per side + a little breathing room around the title.
-        fun titleRoom(left: Dp, right: Dp) = maxWidth - 8.dp - 16.dp - maxOf(left, right) * 2
-
-        val compactUpgrade = titleRoom(levelFullW, actionsFullW) < titleW
-        val actionsW = if (compactUpgrade) actionsCompactW else actionsFullW
-        val compactLevel = titleRoom(levelFullW, actionsW) < titleW
-        val levelW = if (compactLevel) levelCompactW else levelFullW
-        val room = titleRoom(levelW, actionsW)
-        val titleSp = if (room >= titleW) TITLE_SP
-                      else (TITLE_SP * (room / titleW)).coerceAtLeast(MIN_TITLE_SP)
-
-        CenterAlignedTopAppBar(
-            title = {
-                Text(
-                    text = title,
-                    style = titleStyle.copy(fontSize = titleSp.sp),
-                    maxLines = 1,
-                    softWrap = false
-                )
-            },
-            navigationIcon = {
-                // Nivel de perfil arriba a la izquierda, junto al wordmark
-                // — libera la fila que antes ocupaba sobre el hero.
-                ProfileLevelChip(
-                    refreshKey = refreshKey,
-                    showProgressBar = !compactLevel,
-                    modifier = Modifier.padding(start = 12.dp)
-                )
-            },
-            actions = {
-                // Cómo funciona — único atajo a info contextual.
-                IconButton(onClick = onHowItWorks) {
-                    Icon(
-                        Icons.AutoMirrored.Outlined.HelpOutline,
-                        contentDescription = stringResource(R.string.cd_how_it_works)
-                    )
-                }
-                when {
-                    isPro -> ProBadge()
-                    compactUpgrade -> IconButton(onClick = onOpenPaywall) {
-                        Icon(
-                            imageVector = Icons.Filled.AutoAwesome,
-                            contentDescription = upgradeLabel,
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    else -> UpgradeChip(onClick = onOpenPaywall)
-                }
-            },
-            // Sin inset extra — el Scaffold padre (con bottomBar) ya
-            // reserva el inset de la status bar arriba.
-            windowInsets = androidx.compose.foundation.layout.WindowInsets(0)
-        )
-    }
-}
-
-private const val TITLE_SP = 26f
-private const val MIN_TITLE_SP = 18f
-
-@Composable
-private fun ProBadge() {
     Row(
         modifier = Modifier
-            .padding(end = 12.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .padding(horizontal = CardMargin),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = Icons.Filled.WorkspacePremium,
-            contentDescription = null,
-            modifier = Modifier.size(14.dp),
-            tint = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-        Spacer(Modifier.width(4.dp))
-        Text(
+        ProfileLevelChip(refreshKey = refreshKey, showProgressBar = false)
+        Spacer(Modifier.weight(1f))
+        if (!isPro) BastaChip(
             text = stringResource(R.string.badge_pro),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
+            icon = Icons.Filled.AutoAwesome,
+            container = MaterialTheme.colorScheme.primaryContainer,
+            content = MaterialTheme.colorScheme.primary,
+            onClick = onOpenPaywall
         )
-    }
-}
-
-@Composable
-private fun UpgradeChip(onClick: () -> Unit) {
-    TextButton(
-        onClick = onClick,
-        modifier = Modifier.padding(end = 4.dp)
-    ) {
-        Icon(
-            imageVector = Icons.Filled.AutoAwesome,
-            contentDescription = null,
-            modifier = Modifier.size(14.dp),
-            tint = MaterialTheme.colorScheme.primary
-        )
-        Spacer(Modifier.width(4.dp))
-        Text(
-            text = stringResource(R.string.chip_upgrade),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold
+        if (protected) BastaChip(
+            text = stringResource(R.string.home_chip_protected),
+            icon = Icons.Outlined.VerifiedUser,
+            container = palette.okContainer,
+            content = palette.ok
         )
     }
 }
 
 // ===== Metrics card =====
 
-/**
- * Tarjeta premium de métricas: Récord · Hoy · Recuperado. Números en tamaño
- * héroe (headlineSmall) con separadores verticales finos. Sin navegación.
- */
+/** Three figures under the hero: today, this month, best streak. */
 @Composable
-private fun MetricsCard(record: Int, today: Int, totalBlocks: Int) {
+private fun MetricsCard(record: Int, today: Int, monthBlocks: Int) {
     SettingsCard {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 18.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+                .padding(vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            MetricColumn(today.toString(), stringResource(R.string.home_metric_today))
+            MetricVerticalDivider()
+            MetricColumn(formatRecovered(monthBlocks.toLong()), stringResource(R.string.home_metric_month))
+            MetricVerticalDivider()
             MetricColumn(
                 value = if (record == 0) stringResource(R.string.metric_dash)
                         else stringResource(R.string.metric_record_days, record),
-                label = stringResource(R.string.metric_record)
-            )
-            MetricVerticalDivider()
-            MetricColumn(
-                value = today.toString(),
-                label = stringResource(R.string.metric_today)
-            )
-            MetricVerticalDivider()
-            MetricColumn(
-                value = formatRecoveredShort(totalBlocks),
-                label = stringResource(R.string.metric_recovered)
+                label = stringResource(R.string.home_metric_record)
             )
         }
     }
 }
 
 @Composable
-private fun MetricColumn(value: String, label: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun RowScope.MetricColumn(value: String, label: String) {
+    Column(
+        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Text(
             text = value,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.ExtraBold,
+            maxLines = 1
         )
-        Spacer(Modifier.height(2.dp))
         Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            letterSpacing = 0.5.sp
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
     }
 }
@@ -874,20 +763,74 @@ private fun MetricColumn(value: String, label: String) {
 private fun MetricVerticalDivider() {
     Box(
         modifier = Modifier
-            .height(32.dp)
+            .height(38.dp)
             .width(1.dp)
-            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+            .background(MaterialTheme.colorScheme.outlineVariant)
     )
 }
 
-private fun formatRecoveredShort(blocks: Int): String {
-    val totalSeconds = blocks * Stats.SECONDS_PER_BLOCK
-    val hours = totalSeconds / 3600
-    val minutes = (totalSeconds % 3600) / 60
-    return when {
-        hours > 0 -> "${hours}h ${minutes}m"
-        minutes > 0 -> "${minutes}m"
-        else -> "—"
+/** Monday to Sunday of this week: a tick on each protected day, a ring on today. */
+@Composable
+private fun WeekCard(refreshKey: Int) {
+    val ctx = LocalContext.current
+    val today = AppClock.today()
+    val days = remember(refreshKey, today) {
+        streakWeek(today, Streak.lastValidDate(ctx), Streak.current(ctx).count)
+    }
+    val locale = java.util.Locale.getDefault()
+    val scheme = MaterialTheme.colorScheme
+    SettingsCard {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            days.forEach { (date, done) ->
+                val state = stringResource(if (done) R.string.home_day_protected else R.string.home_day_empty)
+                val name = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, locale)
+                Column(
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = "$name: $state" },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.NARROW, locale).uppercase(locale),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = scheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(if (done) palette.okContainer else scheme.surfaceVariant)
+                            .then(if (date == today) Modifier.border(2.dp, scheme.primary, CircleShape) else Modifier),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (done) Icon(
+                            Icons.Outlined.Check, contentDescription = null,
+                            tint = palette.ok, modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The week of [today] with whether each day belongs to the current streak: the
+ * [count] days that end on [lastValid].
+ */
+internal fun streakWeek(
+    today: java.time.LocalDate,
+    lastValid: java.time.LocalDate?,
+    count: Int
+): List<Pair<java.time.LocalDate, Boolean>> {
+    val monday = today.minusDays((today.dayOfWeek.value - 1).toLong())
+    return (0L..6L).map { i ->
+        val d = monday.plusDays(i)
+        d to (lastValid != null && !d.isAfter(lastValid) && d.isAfter(lastValid.minusDays(count.toLong())))
     }
 }
 
@@ -898,65 +841,17 @@ private fun formatRecoveredShort(blocks: Int): String {
  * desde fuera (ajustes del sistema). Más fuerte que el banner antiguo:
  * mascota triste, copy emocional con el coste real de la acción.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ExternalDisableDialog(info: ExternalDisableInfo, onDismiss: () -> Unit) {
-    val speciesName = stringResource(info.priorSpecies.displayNameRes)
-    val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 48.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(modifier = Modifier.size(96.dp), contentAlignment = Alignment.Center) {
-                MascotCanvas(
-                    level = info.priorLevel,
-                    species = info.priorSpecies,
-                    animate = true,
-                    sad = true,
-                    modifier = Modifier.size(96.dp)
-                )
-            }
-            Spacer(Modifier.height(16.dp))
-            Text(
-                text = stringResource(R.string.home_external_disable_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Black,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = pluralStringResource(
-                    R.plurals.external_disable_dialog_body,
-                    info.priorCount,
-                    info.priorCount,
-                    speciesName
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-            Spacer(Modifier.height(24.dp))
-            Button(
-                onClick = {
-                    scope.launch { sheetState.hide() }.invokeOnCompletion {
-                        if (!sheetState.isVisible) onDismiss()
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.action_dismiss))
-            }
-        }
-    }
+private fun ExternalDisableDialog(info: ExternalDisableInfo, onDismiss: () -> Unit) = BastaSheet(onDismiss) { close ->
+    SheetCreature(info.priorLevel, info.priorSpecies, sad = true)
+    SheetTitle(
+        stringResource(R.string.home_external_disable_title),
+        pluralStringResource(
+            R.plurals.external_disable_dialog_body, info.priorCount, info.priorCount,
+            stringResource(info.priorSpecies.displayNameRes)
+        )
+    )
+    SheetButton(stringResource(R.string.action_dismiss), onClick = close)
 }
 
 // ===== Helpers de servicio/sistema (internal para que las usen otras pantallas) =====
@@ -1058,194 +953,3 @@ internal fun loadAppIcon(ctx: Context, pkg: String): Drawable? = try {
     null
 }
 
-@Composable
-private fun BottomNavBar(
-    current: Screen,
-    inventoryBadge: Boolean,
-    onSelect: (Screen) -> Unit
-) {
-    val inventoryBadgeDescription = stringResource(R.string.cd_inventory_pending_badge)
-    val labelHome = stringResource(R.string.nav_home)
-    val labelStats = stringResource(R.string.nav_stats)
-    val labelInventory = stringResource(R.string.nav_inventory)
-    val labelSettings = stringResource(R.string.nav_settings)
-    NavigationBar {
-        Screen.bottomTabs.forEach { tab ->
-            val selected = tab == current
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onSelect(tab) },
-                icon = {
-                    val icon = when (tab) {
-                        is Screen.Home -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
-                        is Screen.Stats -> if (selected) Icons.AutoMirrored.Filled.ShowChart
-                                        else Icons.AutoMirrored.Outlined.ShowChart
-                        is Screen.Inventory -> if (selected) Icons.Filled.Pets else Icons.Outlined.Pets
-                        is Screen.Settings -> if (selected) Icons.Filled.Tune else Icons.Outlined.Tune
-                    }
-                    if (tab is Screen.Inventory && inventoryBadge) {
-                        BadgedBox(
-                            badge = {
-                                Badge(
-                                    modifier = Modifier.semantics {
-                                        contentDescription = inventoryBadgeDescription
-                                    }
-                                )
-                            }
-                        ) {
-                            Icon(icon, contentDescription = null)
-                        }
-                    } else {
-                        Icon(icon, contentDescription = null)
-                    }
-                },
-                label = {
-                    Text(
-                        text = when (tab) {
-                            is Screen.Home -> labelHome
-                            is Screen.Stats -> labelStats
-                            is Screen.Inventory -> labelInventory
-                            is Screen.Settings -> labelSettings
-                        }
-                    )
-                },
-                colors = NavigationBarItemDefaults.colors()
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun HowItWorksDialog(onDismiss: () -> Unit) {
-    val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 48.dp),
-            horizontalAlignment = Alignment.Start
-        ) {
-            Text(
-                text = stringResource(R.string.howitworks_label),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-                letterSpacing = 3.sp
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.howitworks_title),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Black
-            )
-
-            HowSection(
-                title = stringResource(R.string.howitworks_section_what_title),
-                body = stringResource(R.string.howitworks_section_what_body)
-            )
-            HowSection(
-                title = stringResource(R.string.howitworks_section_streak_title),
-                body = stringResource(R.string.howitworks_section_streak_body)
-            )
-            HowSection(
-                title = stringResource(R.string.howitworks_section_grows_title),
-                body = stringResource(R.string.howitworks_section_grows_body)
-            )
-            // Mini-timeline visual de la evolución.
-            Spacer(Modifier.height(12.dp))
-            EvolutionTimeline()
-
-            HowSection(
-                title = stringResource(R.string.howitworks_section_graduation_title),
-                body = stringResource(R.string.howitworks_section_graduation_body, MascotSpecies.available().size)
-            )
-            HowSection(
-                title = stringResource(R.string.howitworks_section_inventory_title),
-                body = stringResource(R.string.howitworks_section_inventory_body)
-            )
-            HowSection(
-                title = stringResource(R.string.howitworks_section_important_title),
-                body = stringResource(R.string.howitworks_section_important_body)
-            )
-
-            Spacer(Modifier.height(8.dp))
-            Button(
-                onClick = {
-                    scope.launch { sheetState.hide() }.invokeOnCompletion {
-                        if (!sheetState.isVisible) onDismiss()
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.action_dismiss))
-            }
-        }
-    }
-}
-
-/** Mini-timeline visual de la evolución — se usa dentro del HowItWorksDialog. */
-@Composable
-private fun EvolutionTimeline() {
-    val species = Collection.currentSpecies(LocalContext.current)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Top
-    ) {
-        TimelineStep(level = MascotLevel.EGG, dayLabel = "0", species = species)
-        TimelineStep(level = MascotLevel.CRACKING, dayLabel = "3", species = species)
-        TimelineStep(level = MascotLevel.HATCHLING, dayLabel = "8", species = species)
-        TimelineStep(level = MascotLevel.ADULT, dayLabel = "21", species = species, highlight = true)
-    }
-}
-
-@Composable
-private fun TimelineStep(
-    level: MascotLevel,
-    dayLabel: String,
-    species: MascotSpecies,
-    highlight: Boolean = false
-) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        MascotCanvas(
-            level = level,
-            species = species,
-            animate = false,
-            modifier = Modifier.size(42.dp)
-        )
-        Spacer(Modifier.height(2.dp))
-        Text(
-            text = "Día $dayLabel",
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = if (highlight) FontWeight.Bold else FontWeight.Normal,
-            color = if (highlight) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
-@Composable
-private fun HowSection(title: String, body: String) {
-    Spacer(Modifier.height(16.dp))
-    Text(
-        text = title,
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onSurface
-    )
-    Spacer(Modifier.height(4.dp))
-    Text(
-        text = body,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-}

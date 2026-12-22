@@ -16,8 +16,10 @@ import com.revenuecat.purchases.PurchasesConfiguration
 import com.revenuecat.purchases.getCustomerInfoWith
 import com.revenuecat.purchases.getOfferingsWith
 import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
+import com.revenuecat.purchases.logInWith
 import com.revenuecat.purchases.purchaseWith
 import com.revenuecat.purchases.restorePurchasesWith
+import com.revenuecat.purchases.syncPurchasesWith
 
 /**
  * "Basta! Pro" state + purchases through RevenueCat (on top of Google Play
@@ -296,6 +298,44 @@ object Premium {
         Purchases.sharedInstance.restorePurchasesWith(
             onError = { e -> Log.w(TAG, "restore failed: ${e.message}") },
             onSuccess = { info -> applyCustomerInfo(info) }
+        )
+    }
+
+    /**
+     * Makes RevenueCat use the social account's id, so the server can check Pro
+     * (basta-api/docs/api.md, "Pro verification"). A buyer whose purchase is
+     * still under the previous id gets it moved with syncPurchases; Pro is never
+     * revoked while that is in flight.
+     *
+     * Signing out deliberately keeps this id: Purchases.logOut() would start an
+     * anonymous user without purchases and take Pro away from someone who paid.
+     */
+    fun linkAccount(userId: String) {
+        if (!Purchases.isConfigured || Purchases.sharedInstance.appUserID == userId) return
+        val ctx = appContext ?: return
+        val wasPro = isPro(ctx)
+        val revokeBefore = allowRevoke
+        allowRevoke = false
+        Purchases.sharedInstance.logInWith(
+            userId,
+            onError = { e ->
+                allowRevoke = revokeBefore
+                Log.w(TAG, "logIn failed: ${e.message}")
+            },
+            onSuccess = { info, _ ->
+                if (hasPro(info.entitlements.active.keys) || !wasPro) {
+                    allowRevoke = revokeBefore
+                    applyCustomerInfo(info)
+                } else {
+                    Purchases.sharedInstance.syncPurchasesWith(
+                        onError = { e -> Log.w(TAG, "sync after logIn failed: ${e.message}") },
+                        onSuccess = { synced ->
+                            allowRevoke = revokeBefore
+                            applyCustomerInfo(synced)
+                        }
+                    )
+                }
+            }
         )
     }
 

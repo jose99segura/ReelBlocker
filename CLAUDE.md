@@ -27,7 +27,7 @@ The flag must be defended in Play Console review with matching listing copy. The
 ### Free / Pro split rule (stable across future species additions)
 
 - **Free tier (frozen at 2 base species forever):** core block (Reels + Shorts + TikTok), streak + mascot evolution, **Classic + Dragon** as the only free-collectible species, basic stats (today + 7-day chart + record), tip quotes, Auto Backup.
-- **Pro tier (grows over time):** the remaining 3 v1 species (**Turtle, Wolf, Owl**) plus **every future species added in updates**. Also: **Facebook Reels blocking** (`Stats.PRO_ONLY_APPS` — added after the free core, so it is expansion, not a paywalled core; for Free users it neither blocks nor counts toward the strict streak), 10-min daily break without streak loss, allow Reels from DMs, block Stories, **per-app "block whole app"** (opt-in, fires HOME on any visit — see Project note above), advanced stats, widget. The species list growing over time is the main retention/Pro-value loop — existing Pro buyers get new species free as part of their one-time purchase, which compounds the perceived value of upgrading.
+- **Pro tier (grows over time):** the remaining 3 v1 species (**Turtle, Wolf, Owl**) plus **every future species added in updates**. Also: **Facebook Reels blocking** (`Stats.PRO_ONLY_APPS` — added after the free core, so it is expansion, not a paywalled core; for Free users it neither blocks nor counts toward the strict streak), **rooms with friends, both creating and joining** (4.0, decided 2026-12-22; the server enforces it), 10-min daily break without streak loss, allow Reels from DMs, block Stories, **per-app "block whole app"** (opt-in, fires HOME on any visit — see Project note above), advanced stats, widget. The species list growing over time is the main retention/Pro-value loop — existing Pro buyers get new species free as part of their one-time purchase, which compounds the perceived value of upgrading.
 - Core block is **never** behind the paywall. Pro is expansion, not extortion. Reviews are downstream of this discipline.
 
 ### Founder Edition (launch lever)
@@ -74,6 +74,16 @@ All persistent state lives in one `SharedPreferences` file (`reelblocker_prefs`)
 
 **Backup**: `AndroidManifest.xml` declares `allowBackup="true"` plus explicit rules at `res/xml/backup_rules.xml` (Android ≤ 11) and `res/xml/data_extraction_rules.xml` (Android 12+). Both include only `sharedpref/reelblocker_prefs.xml`. Auto Backup ships the user's progress to Google Drive and restores it on reinstall / device migration. No other stores to back up.
 
+### Social (4.0, optional account)
+
+`Social.kt` (session, cache, sync) talks to `basta-api` through `SocialApi.kt`; shapes and the pure
+7-day log are in `SocialModels.kt`. UI: `SocialScreens.kt` (room, graduation together),
+`SocialSheets.kt` (sign-in, profile, join, invite), `SocialCards.kt` (Home, Settings, Bestiary
+stamps, and the Rooms tab); `SocialNav.route` overlays them on the tabs. State is in `social_prefs`, never backed up.
+`SocialBackend` differs per build type: debug falls back to an in-app fake server
+(`app/src/debug/`), release hides social unless `social.apiUrl` and `google.webClientId` are set.
+Contract: `basta-api/docs/api.md`. Only protected/streak/minutes per day are ever sent.
+
 ### Mascot rendering (webp sprites)
 
 - **`MascotEvolution.kt`** — the `MascotLevel` enum (Egg=day 0, Cracking=3, Hatchling=8, Adult=21 — graduation point) with palette + `@StringRes displayNameRes`, plus the `MascotCanvas` Composable, which (despite the name) renders the species' webp sprite with a subtle breathing animation, and optional `sad` (desaturated + tilted) and `silhouetteColor` (blurred Pokédex placeholder) modes. `renderMascotBitmap` renders the same sprite off-composition for the widget and share cards.
@@ -82,12 +92,15 @@ All persistent state lives in one `SharedPreferences` file (`reelblocker_prefs`)
 
 ### UI (Compose)
 
-- **`MainActivity.kt`** — `AppRoot` wraps everything in a `Scaffold` with a bottom `NavigationBar` (`BottomNavBar` composable inside the file). Four tabs map to `Screen.Home / Stats / Inventory / Settings` (sealed class in `Navigation.kt`). Includes the `HowItWorksDialog` (help icon) and `GraduationDialog` (fires on `ON_RESUME` if `Collection.pendingGraduation` is non-null).
+- **`Theme.kt`** / **`UiKit.kt`** — design tokens (light + dark, `palette`) and shared pieces. Design source: `docs/mockups/redesign.src.html`.
+- **`Sheets.kt`** — `BastaSheet` and its title, picture and buttons. Every bottom sheet is built with them; do not call `ModalBottomSheet` directly.
+- **`NativeFeel.kt`** — `Overlay` (full screens over the tabs, with predictive back), `rememberHaptics()` and the `Sprites` cache.
+- **`MainActivity.kt`** — `AppRoot` with `BottomNavBar` (`BottomBar.kt`): Diary, Rooms (only when `Social.available`), Home in the centre as the user's own creature in its 21-day ring, Bestiary, Settings. Edge to edge; content is capped at `MaxContentWidth` on tablets.
 - **`StreakCard.kt`** — the home hero. Mascot inside a progress ring, huge "X días" counter, single subtext line that counts down to graduation in the species' accent color.
-- **`StatsScreen.kt`** — Hoy hero + IG/YT distribution strip + 7-day chart + time recovered + record + Pro upsell.
-- **`InventoryScreen.kt`** — "Species X / 5" hero, "Active now" row (current species + level + days), 2×3 grid of slots (filled mascot + name + date, or locked `?`), repeat-hint when applicable.
+- **`StatsScreen.kt`** — four tabs: Overview (free) and Trends / Apps / Habits (Pro, blurred sample for Free users).
+- **`InventoryScreen.kt`** — the Bestiary as a path (`BestiaryPath.kt`: first creature raised on top, going down, on the plain app background) or as numbered cards; `BeastScreen.kt` is one creature's page.
 - **`SettingsScreen.kt`** — Apps to block, Protection (accessibility, battery, disable), Pro, About. The "Disable protection" row triggers `ConfirmDisableDialog`.
-- **`OnboardingScreen.kt`** — 4-page pager: wordmark, mascot intro (with timeline 0/3/8/21), enable service, exclude from battery.
+- **`OnboardingScreen.kt`** — seven steps, a night that turns into morning. **`WhatsNewScreen.kt`** shows once after updating; **`HowItWorksSheet.kt`** opens from Settings.
 - **`ConfirmDisableDialog.kt`** — sad mascot + warning before breaking the streak.
 - **`TipQuote.kt`** + **`Tips.kt`** — rotating motivational quote read from `string-array tips_quotes` in resources (so it localizes automatically).
 
@@ -119,7 +132,7 @@ The app supports **English (default fallback), Spanish, French, German, Italian 
 1. New enum entry in `MascotSpecies` with `id`, `displayNameRes`, `accentTint`, `tier` (new species are PRO — see the Free/Pro split rule).
 2. Four webp sprites in `res/drawable-nodpi/` (`mascot_<id>_egg|cracking|hatchling|adult.webp`) + a new branch in `MascotSpecies.spriteRes`.
 3. New `mascot_species_*` key in all six `strings.xml` files.
-4. The inventory constellation (`InventoryScreen.kt`) has hand-placed anchors for 4/5 satellites — add anchors for the new count.
+4. A `mascot_lore_*` string in all six languages and its branch in `loreRes`. The Bestiary path fits any number of species.
 5. Update copy that hard-codes the count ("all 5 species" in `inventory_hero_subtitle_complete`, `howitworks_section_graduation_body`) in every locale.
 
 ### Known limits (architectural — do not "fix")

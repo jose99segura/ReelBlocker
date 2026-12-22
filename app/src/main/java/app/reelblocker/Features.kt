@@ -19,6 +19,12 @@ object Features {
     /** The 6th–8th mascot species (all Pro). */
     const val NEW_SPECIES = true
 
+    /**
+     * "Your year with Basta!" card, notification and stories. Off in 4.0, which
+     * ships in January; turn it back on for December 2027.
+     */
+    const val WRAPPED = false
+
     /** One-time "What's new in 4.0" screen after updating. */
     const val WHATS_NEW_40 = true
 }

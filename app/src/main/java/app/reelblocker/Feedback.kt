@@ -9,31 +9,17 @@ import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -97,53 +83,31 @@ object Feedback {
 }
 
 /** Bottom sheet: pitch the app as built with its users, then idea or problem. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FeedbackSheet(onDismiss: () -> Unit) {
+fun FeedbackSheet(onDismiss: () -> Unit) = BastaSheet(onDismiss) {
     val ctx = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 48.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = stringResource(R.string.feedback_sheet_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Black,
-                textAlign = TextAlign.Center
+    SheetIcon(Icons.Outlined.Forum)
+    SheetTitle(stringResource(R.string.feedback_sheet_title), stringResource(R.string.feedback_sheet_body))
+    SheetCard {
+        Column {
+            SettingsRow(
+                icon = Icons.Outlined.Lightbulb,
+                title = stringResource(R.string.feedback_button_idea),
+                onClick = { Feedback.compose(ctx, Feedback.Kind.IDEA) }
             )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.feedback_sheet_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(24.dp))
-            Button(onClick = { Feedback.compose(ctx, Feedback.Kind.IDEA) }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.feedback_button_idea))
-            }
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { Feedback.compose(ctx, Feedback.Kind.PROBLEM) }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.BugReport, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.feedback_button_problem))
-            }
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = stringResource(R.string.feedback_privacy_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+            RowDivider()
+            SettingsRow(
+                icon = Icons.Outlined.BugReport,
+                title = stringResource(R.string.feedback_button_problem),
+                onClick = { Feedback.compose(ctx, Feedback.Kind.PROBLEM) }
             )
         }
     }
+    Text(
+        text = stringResource(R.string.feedback_privacy_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.padding(top = 14.dp)
+    )
 }

@@ -52,6 +52,8 @@ class StreakWorker(
                 HealthCheck.notifyServiceDeadIfNeeded(ctx)
             }
         }
+        // Rooms: send today's state. No-op without a social account.
+        Social.sync(ctx)
         // Founder-deadline and evolution reminders ride on this 6-hourly run.
         Reminders.check(ctx)
         return Result.success()

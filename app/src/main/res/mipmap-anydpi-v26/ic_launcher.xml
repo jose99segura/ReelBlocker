@@ -2,4 +2,6 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_egg_background" />
     <foreground android:drawable="@drawable/ic_launcher_egg_foreground" />
+    <!-- Themed icons (Android 13+): the "!" takes the wallpaper colour. -->
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
 </adaptive-icon>

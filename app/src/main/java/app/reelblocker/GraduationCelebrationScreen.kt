@@ -4,8 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,10 +13,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -32,19 +35,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.launch
 import nl.dionsegijn.konfetti.compose.KonfettiView
 import nl.dionsegijn.konfetti.core.Angle
@@ -52,7 +58,6 @@ import nl.dionsegijn.konfetti.core.Party
 import nl.dionsegijn.konfetti.core.Position
 import nl.dionsegijn.konfetti.core.Spread
 import nl.dionsegijn.konfetti.core.emitter.Emitter
-import java.util.concurrent.TimeUnit
 
 /**
  * Pantalla ceremonial del día 21 (graduación). Sustituye al [GraduationDialog] modal
@@ -85,7 +90,7 @@ fun GraduationCelebrationScreen(
             levelUpChoices?.let { Collection.defaultLevelUpPick(it, starsAfter, graduatedSpecies) }
         )
     }
-    val mascotSize = if (levelUpChoices != null) 150.dp else 220.dp
+    val mascotSize = if (levelUpChoices != null) 150.dp else 230.dp
 
     // Back físico = mismo efecto que tap "Continuar" — confirma la celebración.
     BackHandler { onContinue(chosen) }
@@ -130,7 +135,10 @@ fun GraduationCelebrationScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 32.dp, vertical = 48.dp),
+                .wrapContentWidth()
+                .widthIn(max = MaxContentWidth)
+                .safeDrawingPadding()
+                .padding(horizontal = 32.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -138,18 +146,26 @@ fun GraduationCelebrationScreen(
             Text(
                 text = stringResource(R.string.graduation_celebration_label).uppercase(),
                 style = MaterialTheme.typography.labelMedium,
-                color = accent,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 3.sp
             )
 
             // Mascota + textos centrales
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
                 Box(
                     modifier = Modifier
-                        .size(mascotSize),
+                        .size(mascotSize + 40.dp)
+                        .drawBehind {
+                            // The ring of the 21 days, closed.
+                            drawCircle(accent, size.minDimension / 2 - 5.dp.toPx(), style = Stroke(9.dp.toPx()))
+                        },
                     contentAlignment = Alignment.Center
                 ) {
                     MascotCanvas(
@@ -175,7 +191,7 @@ fun GraduationCelebrationScreen(
                     },
                     fontSize = 32.sp,
                     lineHeight = 38.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -246,7 +262,7 @@ fun GraduationCelebrationScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
-                    shape = RoundedCornerShape(14.dp)
+                    shape = ButtonShape
                 ) {
                     if (sharing) {
                         CircularProgressIndicator(
@@ -277,8 +293,7 @@ fun GraduationCelebrationScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = accent)
+                    shape = ButtonShape
                 ) {
                     val next = chosen
                     Text(
@@ -287,8 +302,7 @@ fun GraduationCelebrationScreen(
                         else
                             stringResource(R.string.graduation_celebration_continue),
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 16.sp,
-                        color = Color.White
+                        fontSize = 16.sp
                     )
                 }
             }

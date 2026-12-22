@@ -68,6 +68,9 @@ placeholder sprites (tinted copies of existing eggs), swap names and webps when 
 
 ## M2 — Server `basta-api` (22–27 Dec)
 
+**Status 2026-12-22:** every endpoint, the nest job and a private panel (`/admin`) are built and
+tested locally (75 tests). Missing: the delete-account web page (needs the Google client) and the deploy.
+
 New private repo `C:\Personal Dev\basta-api` (account `jose99segura`), shaped like `senadoc`
 (copy its `Dockerfile`, compose files, Drizzle and BetterAuth setup; no template).
 
@@ -87,6 +90,24 @@ New private repo `C:\Personal Dev\basta-api` (account `jose99segura`), shaped li
 ## M3 — App social (24 Dec – 2 Jan)
 
 Built against a fake `SocialApi` first, so it does not wait for the deploy.
+
+**Status 22 Dec: written, not yet seen on a device.** Differences from the table below:
+
+- Rooms have their own bottom tab (`Screen.Rooms`), replacing the dismissible Home invite card;
+  Home only summarises existing nests. Rooms are Pro, creating and joining (`pro_required`).
+- `Features.WRAPPED = false` and no "new species in 2027" teaser: 4.0 ships in January.
+- Visual redesign, applied to the app; design source: `docs/mockups/redesign.src.html`.
+- HTTP uses `HttpURLConnection` like `HintConfig`, no OkHttp.
+- `local.properties` needs `social.apiUrl` and `google.webClientId` (the *web* OAuth client id).
+  Missing either: debug uses `FakeSocialApi`, release hides everything social (`SocialBackend`).
+- Signing out does **not** call `Purchases.logOut()`: it would start an anonymous RevenueCat user
+  and take Pro away on that phone. `Premium.linkAccount` moves the purchase on sign-in.
+- The app keeps a 7-day protected log (`SocialDays`) because `Streak` only stores a counter.
+- `/g/<code>` for people without the app is a redirect to Play in `site/deploy/nginx.conf`
+  (needs a site deploy). Links only open the *release* package; the `.debug` build is not in
+  `assetlinks.json`.
+- Texts that still say everything stays on the phone, to reword before release (M6):
+  `service_description`, the in-app privacy screen, the privacy page and the Play listing.
 
 | Step | Files | Done when |
 |---|---|---|

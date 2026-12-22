@@ -1,7 +1,5 @@
 package app.reelblocker
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -13,12 +11,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
@@ -45,10 +45,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -74,7 +74,6 @@ internal fun PremiumPaywallScreen(
     onRestore: () -> Unit,
     nextFreeSpecies: MascotSpecies? = null
 ) {
-    BackHandler { onClose() }
     val haptic = LocalHapticFeedback.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // Fallback: si no se pasó la especie, leer la actual desde Collection.
@@ -131,31 +130,27 @@ internal fun PremiumPaywallScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
+                .wrapContentWidth()
+                .widthIn(max = MaxContentWidth)
                 .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.ppw_headline),
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.ppw_sub),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-
-            // Hero de huevos como PRUEBA visual de lo que promete el sub
-            // ("Todas las especies actuales y futuras…") — no como teaser
-            // descontextualizado. Por eso va aquí, no arriba del todo.
-            Spacer(Modifier.height(20.dp))
             ProMascotHero()
+            Text(
+                text = stringResource(R.string.ppw_title),
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = (-0.5).sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(top = 8.dp, bottom = 14.dp)
+                    .semantics { heading() }
+            )
+            ProPoint(stringResource(R.string.ppw_point_species, MascotSpecies.available().size))
+            ProPoint(stringResource(R.string.ppw_point_block))
+            ProPoint(stringResource(R.string.ppw_point_breaks))
+            ProPoint(stringResource(R.string.ppw_point_stats))
+            if (Social.available) ProPoint(stringResource(R.string.ppw_point_rooms))
 
             if (inFounderWindow) {
                 Spacer(Modifier.height(20.dp))
@@ -196,53 +191,52 @@ internal fun PremiumPaywallScreen(
 }
 
 @Composable
+private fun ProPoint(text: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            Icons.Outlined.Check, contentDescription = null, tint = palette.ok,
+            modifier = Modifier
+                .size(26.dp)
+                .background(palette.okContainer, ButtonShape)
+                .padding(4.dp)
+        )
+        Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+    }
+}
+
+/** Glow and the three newest Pro creatures, grown up. */
+@Composable
 private fun ProMascotHero() {
-    // Glow radial + 3 mascotas Pro en fila escalonada (centro algo más grande).
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(160.dp)
             .background(
                 Brush.radialGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
-                        Color.Transparent
-                    )
+                    colors = listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), Color.Transparent)
                 )
             ),
         contentAlignment = Alignment.Center
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // Los 3 huevos PNG (assets 3D) de las especies Pro: verde Tortuga,
-            // magma Lobo en el centro (más grande), oscuro Buho. Mismos assets
-            // que la Home — usar MascotCanvas dibujaría los huevos primitivos
-            // antiguos, no los nuevos diferenciados.
-            ProEggImage(species = MascotSpecies.TORTUGA, size = 100.dp)
-            ProEggImage(species = MascotSpecies.LOBO, size = 128.dp)
-            ProEggImage(species = MascotSpecies.BUHO, size = 100.dp)
+        if (Features.NEW_SPECIES) NewSpeciesRow()
+        else Row(verticalAlignment = Alignment.Bottom) {
+            listOf(MascotSpecies.TORTUGA, MascotSpecies.LOBO, MascotSpecies.BUHO).forEach {
+                MascotCanvas(level = MascotLevel.ADULT, species = it, modifier = Modifier.size(110.dp))
+            }
         }
     }
-}
-
-@Composable
-private fun ProEggImage(species: MascotSpecies, size: androidx.compose.ui.unit.Dp) {
-    Image(
-        painter = painterResource(species.eggRes),
-        contentDescription = null,
-        modifier = Modifier.size(size),
-        contentScale = ContentScale.Fit
-    )
 }
 
 @Composable
 private fun ComparisonCard() {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+        shape = CardShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
         Column(modifier = Modifier.padding(vertical = 16.dp, horizontal = 16.dp)) {
             ComparisonHeader()
@@ -262,6 +256,13 @@ private fun ComparisonCard() {
             )
             ComparisonRow(
                 feature = stringResource(R.string.ppw_compare_block_whole),
+                freeText = stringResource(R.string.ppw_compare_no),
+                proText = stringResource(R.string.ppw_compare_yes),
+                freeIsCheck = false,
+                proIsCheck = true
+            )
+            if (Social.available) ComparisonRow(
+                feature = stringResource(R.string.ppw_compare_rooms),
                 freeText = stringResource(R.string.ppw_compare_no),
                 proText = stringResource(R.string.ppw_compare_yes),
                 freeIsCheck = false,
@@ -407,8 +408,11 @@ private fun StickyCta(
     ) {
         Column(
             modifier = Modifier
+                .navigationBarsPadding()
+                .wrapContentWidth()
+                .widthIn(max = MaxContentWidth)
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 20.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Button(
@@ -416,7 +420,7 @@ private fun StickyCta(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = ButtonShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
@@ -460,7 +464,7 @@ private fun FounderAnchorBanner() {
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = CardShape,
         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
     ) {
         Row(
@@ -469,7 +473,7 @@ private fun FounderAnchorBanner() {
                 .border(
                     1.dp,
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                    RoundedCornerShape(14.dp)
+                    CardShape
                 )
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -592,7 +596,7 @@ private fun PlanOption(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = CardShape
     Surface(
         onClick = onClick,
         modifier = Modifier
@@ -604,8 +608,8 @@ private fun PlanOption(
                 shape = shape
             ),
         shape = shape,
-        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
-                else MaterialTheme.colorScheme.surface
+        color = if (selected) MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),

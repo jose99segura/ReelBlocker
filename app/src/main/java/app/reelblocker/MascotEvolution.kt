@@ -17,9 +17,11 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
@@ -121,16 +123,18 @@ fun MascotCanvas(
     hat: Accessory? = null,
     companion: Accessory? = null
 ) {
-    val transition = rememberInfiniteTransition(label = "mascot")
-    val breath by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = if (animate) 1f else 0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 3200, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "breath"
-    )
+    // Only an animated creature asks for frames; a still one costs nothing.
+    val breath: State<Float>? = if (animate) {
+        rememberInfiniteTransition(label = "mascot").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 3200, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "breath"
+        )
+    } else null
     val filter = remember(sad, silhouetteColor) {
         when {
             silhouetteColor != null -> ColorFilter.tint(silhouetteColor, BlendMode.SrcIn)
@@ -139,24 +143,32 @@ fun MascotCanvas(
         }
     }
 
-    BoxWithConstraints(
-        modifier = modifier.graphicsLayer {
-            val s = 1f + 0.028f * sin(breath * PI).toFloat()
-            scaleX = s
-            scaleY = s
-            rotationZ = if (sad) 4f else 0f
-        }
-    ) {
+    val body = modifier.graphicsLayer {
+        val s = 1f + 0.028f * sin((breath?.value ?: 0f) * PI).toFloat()
+        scaleX = s
+        scaleY = s
+        rotationZ = if (sad) 4f else 0f
+    }
+    val sprite = Sprites.get(androidx.compose.ui.platform.LocalContext.current, species.spriteRes(level))
+    val drawSprite = @Composable {
         Image(
-            painter = painterResource(species.spriteRes(level)),
+            bitmap = sprite,
             contentDescription = null,
             contentScale = ContentScale.Fit,
             colorFilter = filter,
             modifier = Modifier
                 .fillMaxSize()
-                .then(if (silhouetteColor != null) Modifier.blur(3.dp) else Modifier)
+                .then(if (silhouetteColor != null) Modifier.blur(3.dp, BlurredEdgeTreatment.Unbounded) else Modifier)
         )
-        if (silhouetteColor == null && hat != null) {
+    }
+    // Without accessories nothing depends on the size: skip the subcomposition.
+    if (silhouetteColor != null || (hat == null && companion == null)) {
+        Box(body) { drawSprite() }
+        return
+    }
+    BoxWithConstraints(body) {
+        drawSprite()
+        if (hat != null) {
             val ctx = androidx.compose.ui.platform.LocalContext.current
             val spriteRes = species.spriteRes(level)
             val anchor = remember(spriteRes) { Accessories.hatAnchor(ctx, spriteRes) }
@@ -194,7 +206,7 @@ fun MascotCanvas(
             )
         }
         // Companion floats at the mascot's side, a little outside its box.
-        if (silhouetteColor == null && companion != null) {
+        if (companion != null) {
             val box = minOf(maxWidth, maxHeight)
             CompanionItem(
                 accessory = companion,

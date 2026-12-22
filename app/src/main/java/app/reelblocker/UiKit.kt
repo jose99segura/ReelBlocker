@@ -1,16 +1,33 @@
 package app.reelblocker
 
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -22,15 +39,24 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 // ============================================================================
 // UiKit — lenguaje visual compartido entre pantallas (Home, Ajustes, …).
@@ -38,8 +64,11 @@ import androidx.compose.ui.unit.dp
 // frente a una lista edge-to-edge. Radio común para coherencia.
 // ============================================================================
 
-internal val CardMargin = 16.dp
-internal val CardShape = RoundedCornerShape(20.dp)
+/** On tablets and unfolded phones the content is a centred column this wide. */
+internal val MaxContentWidth = 620.dp
+
+internal val CardMargin = 20.dp
+internal val CardShape = RoundedCornerShape(22.dp)
 
 /** Contenedor de sección: agrupa filas/contenido en una tarjeta redondeada. */
 @Composable
@@ -61,7 +90,7 @@ internal fun RowDivider(startPadding: Dp = 68.dp) {
     HorizontalDivider(
         modifier = Modifier.padding(start = startPadding, end = 16.dp),
         thickness = 1.dp,
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+        color = MaterialTheme.colorScheme.outlineVariant
     )
 }
 
@@ -144,9 +173,8 @@ internal fun StatusHeroCard(
     }
     // Protegido = verde explícito (no dependemos de tertiary, que con Material
     // You dinámico puede salir morado/azul según el fondo de pantalla).
-    val dark = isSystemInDarkTheme()
-    val protectedBg = if (dark) Color(0xFF1E3A24) else Color(0xFFC8EFCB)
-    val protectedFg = if (dark) Color(0xFFA8E6B0) else Color(0xFF0B5D1E)
+    val protectedBg = palette.okContainer
+    val protectedFg = palette.ok
     val bg = when (state) {
         0 -> protectedBg
         1 -> MaterialTheme.colorScheme.secondaryContainer
@@ -221,6 +249,163 @@ internal fun StatusHeroCard(
     }
 }
 
+/** Title on the left, actions on the right: the header of every tab. */
+@Composable
+internal fun ScreenHeader(title: String, actions: @Composable RowScope.() -> Unit = {}) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .padding(horizontal = CardMargin, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = (-0.5).sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() }
+        )
+        actions()
+    }
+}
+
+/** Round 44 dp button on the card colour, for headers. */
+@Composable
+internal fun RoundIconButton(icon: ImageVector, description: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.size(44.dp)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = description, modifier = Modifier.size(22.dp))
+        }
+    }
+}
+
+/** Small rounded label with an optional icon; tappable when it has [onClick]. */
+@Composable
+internal fun BastaChip(
+    text: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    container: Color = MaterialTheme.colorScheme.surfaceVariant,
+    content: Color = MaterialTheme.colorScheme.onSurface,
+    onClick: (() -> Unit)? = null
+) {
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(container)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(16.dp))
+        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = content, maxLines = 1)
+    }
+}
+
+/** Two or more exclusive options in a pill. */
+@Composable
+internal fun Segmented(
+    options: List<String>,
+    selected: Int,
+    modifier: Modifier = Modifier,
+    trailingIcon: (Int) -> ImageVector? = { null },
+    onSelect: (Int) -> Unit
+) {
+    val scheme = MaterialTheme.colorScheme
+    val haptics = rememberHaptics()
+    // On dark, the card colour is darker than the track and would read as a hole.
+    val pill = if (isSystemInDarkTheme()) scheme.secondaryContainer else scheme.surfaceContainerHigh
+    val style = LocalTextStyle.current.merge(TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold))
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    // What each option needs: its label, the padding and the icon.
+    val needs = options.mapIndexed { i, label ->
+        with(density) { measurer.measure(label, style, maxLines = 1).size.width.toDp() } +
+            10.dp + (if (trailingIcon(i) != null) 15.dp else 0.dp)
+    }
+    BoxWithConstraints(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(CircleShape)
+            .background(scheme.surfaceVariant)
+            .padding(4.dp)
+    ) {
+        val fits = needs.fold(0.dp) { sum, w -> sum + w } <= maxWidth
+        val scroll = rememberScrollState()
+        // Small screen or large text: the options scroll instead of being cut.
+        LaunchedEffect(selected, fits, scroll.maxValue) {
+            if (!fits && scroll.maxValue < Int.MAX_VALUE) {
+                scroll.animateScrollTo(scroll.maxValue * selected / (options.size - 1).coerceAtLeast(1))
+            }
+        }
+        Row(
+            modifier = Modifier
+                .then(if (fits) Modifier.fillMaxWidth() else Modifier.horizontalScroll(scroll))
+                .selectableGroup()
+        ) {
+            options.forEachIndexed { i, label ->
+                val on = i == selected
+                Row(
+                    modifier = Modifier
+                        .then(if (fits) Modifier.weight(needs[i].value + 24f) else Modifier)
+                        .heightIn(min = 40.dp)
+                        .clip(CircleShape)
+                        .background(if (on) pill else Color.Transparent)
+                        .selectable(selected = on, role = Role.Tab) {
+                            if (!on) haptics.tick()
+                            onSelect(i)
+                        }
+                        .padding(horizontal = if (fits) 4.dp else 14.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = label,
+                        style = style,
+                        color = if (on) scheme.onSurface else scheme.onSurfaceVariant,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                    trailingIcon(i)?.let {
+                        Icon(
+                            it, contentDescription = null, tint = scheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 3.dp).size(12.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Rounded progress bar without Material's gap and stop dot. Fills up smoothly. */
+@Composable
+internal fun Track(progress: Float, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary) {
+    val track = MaterialTheme.colorScheme.surfaceVariant
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(progress) { shown.animateTo(progress.coerceIn(0f, 1f), tween(600, easing = FastOutSlowInEasing)) }
+    Canvas(modifier.fillMaxWidth().height(8.dp)) {
+        val r = CornerRadius(size.height / 2)
+        drawRoundRect(track, cornerRadius = r)
+        if (shown.value > 0f) drawRoundRect(
+            color, size = Size((size.width * shown.value).coerceAtLeast(size.height), size.height), cornerRadius = r
+        )
+    }
+}
+
 /** Punto de estado verde/rojo (ok / no-ok). */
 @Composable
 internal fun StatusDot(ok: Boolean) {
@@ -229,7 +414,7 @@ internal fun StatusDot(ok: Boolean) {
             .size(10.dp)
             .clip(CircleShape)
             .background(
-                if (ok) (if (isSystemInDarkTheme()) Color(0xFF4CAF50) else Color(0xFF2E7D32))
+                if (ok) palette.ok
                 else MaterialTheme.colorScheme.error
             )
     )

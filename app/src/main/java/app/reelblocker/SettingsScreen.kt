@@ -1,9 +1,9 @@
 package app.reelblocker
 
+import androidx.compose.ui.platform.LocalConfiguration
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -24,20 +24,22 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Accessibility
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.BatteryFull
 import androidx.compose.material.icons.outlined.Block
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Feedback
+import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Pause
@@ -46,26 +48,16 @@ import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Stars
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.Dashboard
-import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -80,14 +72,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
-
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
@@ -135,6 +126,8 @@ fun SettingsScreen(
     var showWidgetInfo by remember { mutableStateOf(false) }
     var showInvite by remember { mutableStateOf(false) }
     var showFeedback by remember { mutableStateOf(false) }
+    var showHowItWorks by remember { mutableStateOf(false) }
+    val devScope = rememberCoroutineScope()
 
     // El hero solo es accionable cuando hay un arreglo de un toque. Si lo que
     // falta es una app apagada, el usuario lo resuelve en la tarjeta de Apps
@@ -150,23 +143,16 @@ fun SettingsScreen(
         else -> null
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.settings_title)) },
-                windowInsets = androidx.compose.foundation.layout.WindowInsets(0)
-            )
-        }
-    ) { padding ->
+    if (showHowItWorks) HowItWorksSheet(onDismiss = { showHowItWorks = false })
+
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader(stringResource(R.string.settings_title))
         Column(
             modifier = Modifier
-                .padding(padding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(bottom = 8.dp)
+                .padding(top = 4.dp, bottom = NavBump)
         ) {
-            Spacer(Modifier.height(8.dp))
-
             // ===== Hero de estado: ¿estoy protegido? =====
             StatusHeroCard(
                 serviceEnabled = serviceEnabled,
@@ -350,6 +336,12 @@ fun SettingsScreen(
                 }
             }
 
+            // ===== Friends and rooms (optional account) =====
+            if (Social.available) {
+                SectionHeader(stringResource(R.string.social_settings_section))
+                SocialSettingsCard()
+            }
+
             // ===== Ajustes y ayuda (fusiona Acerca de + privacidad) =====
             SectionHeader(stringResource(R.string.settings_section_about))
             Text(
@@ -371,6 +363,18 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_row_invite_subtitle),
                     onClick = { showInvite = true },
                     accent = true
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Outlined.AutoAwesome,
+                    title = stringResource(R.string.settings_row_whats_new_title),
+                    onClick = { WhatsNew.open = true }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.AutoMirrored.Outlined.HelpOutline,
+                    title = stringResource(R.string.settings_row_help_title),
+                    onClick = { showHowItWorks = true }
                 )
                 RowDivider()
                 SettingsRow(
@@ -407,7 +411,9 @@ fun SettingsScreen(
             }
             // Promesa de privacidad comprimida en una sola línea.
             Text(
-                text = stringResource(R.string.privacy_promise_compact),
+                text = stringResource(
+                    if (Social.signedIn) R.string.social_privacy_compact else R.string.privacy_promise_compact
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
@@ -472,6 +478,12 @@ fun SettingsScreen(
                         AppClock.devSetToday(ctx, java.time.LocalDate.of(2027, 1, 15))
                         refreshKey++
                     }
+                    if (SocialBackend.isFake) Social.me?.rooms?.forEach { room ->
+                        DevButton("Sala ${room.name}: nido al día 21") {
+                            SocialBackend.devAdvanceNest(room.id, 21)
+                            devScope.launch { Social.sync(ctx) }
+                        }
+                    }
                     DevButton("Fecha: volver a la real") {
                         AppClock.devSetOffset(ctx, 0)
                         refreshKey++
@@ -525,66 +537,18 @@ fun SettingsScreen(
         )
     }
 
-    if (showBreakDialog) {
-        val breakScope = rememberCoroutineScope()
-        val breakSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(
-            onDismissRequest = { showBreakDialog = false },
-            sheetState = breakSheetState
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = 48.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Pause,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(48.dp)
-                )
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = pluralStringResource(R.plurals.break_dialog_title, breakDurationMin, breakDurationMin),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Black,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = stringResource(R.string.break_dialog_body),
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Spacer(Modifier.height(24.dp))
-                Button(
-                    onClick = {
-                        Breaks.start(ctx)
-                        breakScope.launch { breakSheetState.hide() }.invokeOnCompletion {
-                            if (!breakSheetState.isVisible) showBreakDialog = false
-                        }
-                        refreshKey++
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.break_dialog_confirm))
-                }
-                Spacer(Modifier.height(8.dp))
-                TextButton(
-                    onClick = {
-                        breakScope.launch { breakSheetState.hide() }.invokeOnCompletion {
-                            if (!breakSheetState.isVisible) showBreakDialog = false
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.break_dialog_cancel))
-                }
-            }
+    if (showBreakDialog) BastaSheet(onDismiss = { showBreakDialog = false }) { close ->
+        SheetIcon(Icons.Outlined.Pause)
+        SheetTitle(
+            pluralStringResource(R.plurals.break_dialog_title, breakDurationMin, breakDurationMin),
+            stringResource(R.string.break_dialog_body)
+        )
+        SheetButton(stringResource(R.string.break_dialog_confirm)) {
+            Breaks.start(ctx)
+            refreshKey++
+            close()
         }
+        SheetTextButton(stringResource(R.string.break_dialog_cancel), onClick = close)
     }
 
     if (showBreakSettings) {
@@ -673,9 +637,9 @@ private fun ProUpsellCard(onClick: () -> Unit) {
 @Composable
 private fun SectionHeader(text: String) {
     Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 8.dp)
     )
@@ -758,6 +722,7 @@ private fun AppRow(
     isPro: Boolean,
     onOpenPaywall: () -> Unit
 ) {
+    val haptics = rememberHaptics()
     val ctx = LocalContext.current
     // Variante instalada: para YouTube puede ser la oficial o un fork
     // (ReVanced/RVX/Vanced). El toggle sigue guardandose bajo el paquete
@@ -780,6 +745,8 @@ private fun AppRow(
     // Confirmación al apagar: el usuario no debería desactivar el bloqueo
     // de una red social sin querer.
     var showDisableConfirm by remember { mutableStateOf(false) }
+    // Small screen or large text: the options go under the name, not squeezing it.
+    val narrow = LocalConfiguration.current.run { screenWidthDp / fontScale < 380f }
 
     Column {
         Row(
@@ -831,15 +798,21 @@ private fun AppRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (canExpand && narrow) {
+                    Spacer(Modifier.height(6.dp))
+                    OptionsPill(count = optionCount, expanded = expanded, onClick = { expanded = !expanded })
+                }
             }
-            if (canExpand) {
+            if (canExpand && !narrow) {
+                Spacer(Modifier.width(8.dp))
                 OptionsPill(count = optionCount, expanded = expanded, onClick = { expanded = !expanded })
-                Spacer(Modifier.width(10.dp))
             }
+            Spacer(Modifier.width(10.dp))
             Switch(
                 checked = enabled && installed,
                 enabled = installed,
                 onCheckedChange = { newValue ->
+                    haptics.toggle(newValue)
                     if (locked) {
                         onOpenPaywall()
                     } else if (newValue) {
@@ -995,6 +968,7 @@ private fun IgSubOption(
     onCheckedChange: (Boolean) -> Unit,
     onLockedClick: () -> Unit
 ) {
+    val haptics = rememberHaptics()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1037,13 +1011,16 @@ private fun IgSubOption(
         Switch(
             checked = checked,
             enabled = isPro,
-            onCheckedChange = onCheckedChange
+            onCheckedChange = {
+                haptics.toggle(it)
+                onCheckedChange(it)
+            }
         )
     }
 }
 
 @Composable
-private fun AppIcon(icon: android.graphics.drawable.Drawable?, fallbackLetter: String, enabled: Boolean) {
+internal fun AppIcon(icon: android.graphics.drawable.Drawable?, fallbackLetter: String, enabled: Boolean) {
     val alpha = if (enabled) 1f else 0.35f
     Box(
         modifier = Modifier

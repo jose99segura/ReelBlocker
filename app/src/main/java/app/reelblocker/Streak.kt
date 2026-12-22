@@ -244,6 +244,12 @@ object Streak {
         return v
     }
 
+    /** Last day the streak was counted, or null right after a break or a graduation. */
+    fun lastValidDate(ctx: Context): LocalDate? =
+        prefs(ctx).getString(KEY_LAST_DATE, null)?.let {
+            try { LocalDate.parse(it) } catch (_: Exception) { null }
+        }
+
     fun current(ctx: Context): State {
         val p = prefs(ctx)
         val count = p.getInt(KEY_COUNT, 0)

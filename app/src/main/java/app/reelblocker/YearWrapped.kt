@@ -56,10 +56,11 @@ object YearWrapped {
 
     private fun today(): LocalDate = AppClock.today()
 
-    fun currentYear(): Int? = seasonYear(today())
+    /** Null outside the season and while [Features.WRAPPED] is off: card, notification and stories all ask here. */
+    fun currentYear(): Int? = if (Features.WRAPPED) seasonYear(today()) else null
 
     fun isVisible(ctx: Context): Boolean =
-        shouldShow(today(), Stats.lifetimeBlocks(ctx), prefs(ctx).getInt(KEY_DISMISSED_YEAR, 0))
+        Features.WRAPPED && shouldShow(today(), Stats.lifetimeBlocks(ctx), prefs(ctx).getInt(KEY_DISMISSED_YEAR, 0))
 
     fun dismiss(ctx: Context) {
         val year = currentYear() ?: return

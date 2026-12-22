@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Builds self-contained mockup pages: replaces {{img:name}} placeholders in *.src.html with
 # downscaled, base64-inlined sprites from app/src/main/res/drawable-nodpi.
-# Usage: bash docs/mockups/build.sh   (from the repo root)
+# Usage: bash docs/mockups/build.sh   [file.src.html ...]   (from the repo root)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 RES=app/src/main/res/drawable-nodpi
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-for src in docs/mockups/*.src.html; do
+[ $# -gt 0 ] || set -- docs/mockups/*.src.html
+for src in "$@"; do
   out="${src%.src.html}.html"
   cp "$src" "$out"
   for name in $(grep -o '{{img:[a-z_]*}}' "$src" | sort -u | sed 's/{{img:\(.*\)}}/\1/'); do

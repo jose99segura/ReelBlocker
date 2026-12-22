@@ -1,0 +1,4 @@
+# Compiled ahead of time on install, so the first launch and the first scroll
+# of each screen are already smooth. Libraries ship their own profiles.
+HSPLapp/reelblocker/**->**(**)**
+Lapp/reelblocker/**;

@@ -23,6 +23,11 @@ if (localPropertiesFile.exists()) {
 }
 def revenueCatApiKey = (localProperties.getProperty("revenuecat.apiKey")
         ?: (project.findProperty("REVENUECAT_API_KEY") ?: "")).toString().trim()
+// Social (4.0): server URL and Google *web* OAuth client id, from
+// local.properties. Neither is a secret. Missing either: a debug build uses the
+// in-app fake server and a release build hides everything social (SocialBackend).
+def socialApiUrl = (localProperties.getProperty("social.apiUrl") ?: "").trim()
+def googleWebClientId = (localProperties.getProperty("google.webClientId") ?: "").trim()
 gradle.taskGraph.whenReady { graph ->
     def releaseTask = graph.allTasks.any { it.project == project && it.name.toLowerCase().contains("release") }
     if (releaseTask && !revenueCatApiKey.startsWith("goog_")) {
@@ -45,6 +50,8 @@ android {
         versionName "4.0"
 
         buildConfigField "String", "REVENUECAT_API_KEY", "\"${revenueCatApiKey}\""
+        buildConfigField "String", "SOCIAL_API_URL", "\"${socialApiUrl}\""
+        buildConfigField "String", "GOOGLE_WEB_CLIENT_ID", "\"${googleWebClientId}\""
     }
 
     signingConfigs {
@@ -145,6 +152,11 @@ dependencies {
 
     // Confetti en la evolucion de la mascota (sistema de rachas).
     implementation 'nl.dionsegijn:konfetti-compose:2.0.4'
+
+    // "Continue with Google" for the optional social account (rooms, nest).
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
 
     // Tests JVM unitarios (sin device/emulador): logica pura.
     testImplementation 'junit:junit:4.13.2'

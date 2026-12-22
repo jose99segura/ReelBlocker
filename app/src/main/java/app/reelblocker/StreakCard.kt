@@ -21,7 +21,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,17 +60,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import nl.dionsegijn.konfetti.compose.KonfettiView
 import nl.dionsegijn.konfetti.core.Party
 import nl.dionsegijn.konfetti.core.Position
 import nl.dionsegijn.konfetti.core.emitter.Emitter
-import java.util.concurrent.TimeUnit
 
 /**
- * Hero principal — sin card chrome. Mascota posada sobre una isla flotante
- * (sombra de luz suave). Tipografia como unica estructura.
+ * Home hero, without card chrome: the creature in its ring and the day count.
  *
  * Tap en la mascota: bounce + wobble + haptic. NO navega.
  */
@@ -116,21 +114,10 @@ fun StreakCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 12.dp, bottom = 8.dp),
+                .padding(bottom = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Nivel — micro-label arriba, accent color, letter-spaced.
-            Text(
-                text = stringResource(state.level.displayNameRes).uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = state.level.accentColor,
-                letterSpacing = 2.sp
-            )
-
-            Spacer(Modifier.height(6.dp))
-
-            // Mascota dentro del anillo, posada sobre la isla flotante.
+            // Creature inside the ring of its 21 days.
             // El tap aqui dispara solo la animacion de bounce.
             MascotWithRing(
                 level = state.level,
@@ -156,7 +143,7 @@ fun StreakCard(
                 },
                 label = "streak-count"
             ) { count ->
-                Row(verticalAlignment = Alignment.Bottom) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = count.toString(),
                         fontSize = 64.sp,
@@ -165,12 +152,10 @@ fun StreakCard(
                         letterSpacing = (-3).sp,
                         lineHeight = 64.sp
                     )
-                    Spacer(Modifier.width(8.dp))
                     Text(
-                        text = pluralStringResource(R.plurals.plural_days, count),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 16.dp)
+                        text = pluralStringResource(R.plurals.home_days_in_a_row, count),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
@@ -205,19 +190,15 @@ fun StreakCard(
                 state.count >= graduationGoal -> {
                     subtext = stringResource(R.string.streak_state_ready_to_graduate)
                     subtextStyle = MaterialTheme.typography.bodyMedium
-                    subtextColor = species.accentTint
+                    subtextColor = MaterialTheme.colorScheme.primary
                 }
                 else -> {
-                    // Copy discreto y enigmático — no menciona la especie, ni
-                    // "guardar", ni el inventario. Solo deja una pista de que
-                    // algo está pasando, pequeño y bajo.
                     val remaining = graduationGoal - state.count
-                    subtext = if (remaining == 1)
-                        stringResource(R.string.streak_state_mystery_one)
-                    else
-                        stringResource(R.string.streak_state_mystery_many, remaining)
-                    subtextStyle = MaterialTheme.typography.labelSmall
-                    subtextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
+                    subtext = pluralStringResource(
+                        R.plurals.home_days_to_graduate, remaining, remaining, stringResource(species.displayNameRes)
+                    )
+                    subtextStyle = MaterialTheme.typography.bodyMedium
+                    subtextColor = MaterialTheme.colorScheme.onSurfaceVariant
                 }
             }
             Text(
@@ -225,7 +206,7 @@ fun StreakCard(
                 style = subtextStyle,
                 color = subtextColor,
                 textAlign = TextAlign.Center,
-                letterSpacing = 0.5.sp
+                modifier = Modifier.padding(horizontal = 32.dp)
             )
         }
 
@@ -267,8 +248,7 @@ private fun MascotWithRing(
     onTap: () -> Unit
 ) {
 
-    // Levitación mística — la mascota flota por encima del nido,
-    // oscilando suavemente, con un halo que palpita detrás.
+    // The creature floats gently.
     val mysticTransition = rememberInfiniteTransition(label = "mystic")
     val floatY by mysticTransition.animateFloat(
         initialValue = -6f,
@@ -279,19 +259,6 @@ private fun MascotWithRing(
         ),
         label = "float-y"
     )
-    val haloPulse by mysticTransition.animateFloat(
-        initialValue = 0.55f,
-        targetValue = 1.0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(2200, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "halo-pulse"
-    )
-
-    // Sin lift: la mascota se posa dentro del nido (la oscilación sigue dando vida).
-    val lift = 0.dp
-
     // Animacion de bounce / wobble — solo afecta a la mascota interna.
     val bounceScale = remember { Animatable(1f) }
     val bounceRotation = remember { Animatable(0f) }
@@ -322,65 +289,30 @@ private fun MascotWithRing(
     }
 
     val mascotTapDescription = stringResource(R.string.cd_mascot_tap)
+    val accent = species.accentTint
+    val trackColor = MaterialTheme.colorScheme.surfaceVariant
     Box(
-        modifier = Modifier.size(width = 308.dp, height = 308.dp),
-        contentAlignment = Alignment.TopCenter
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(284.dp),
+        contentAlignment = Alignment.Center
     ) {
-        // 1) Anillo segmentado — un puntito por día hasta la graduación (goal = MascotLevel.ADULT.minDays).
-        //    Los días completados se encienden con el accent color de la especie;
-        //    los pendientes quedan como track tenue. Feedback claro desde día 1.
-        val trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
-        val litColor = level.accentColor
-        val segments = goal
-        val litCount = days.coerceIn(0, segments)
-        val gapDeg = 3f
-        val segDeg = (360f / segments) - gapDeg
-        // El offset Y compensa que el dibujo de la mascota deja huecos en la
-        // parte superior del Canvas; sin esto el ring queda visualmente alto.
-        Canvas(
-            modifier = Modifier
-                .size(308.dp)
-                .align(Alignment.Center)
-                .graphicsLayer { translationY = 18.dp.toPx() }
-        ) {
-            val strokeWidth = 7.dp.toPx()
-            val inset = strokeWidth / 2f + 4.dp.toPx()
-            val arcSize = Size(size.width - 2 * inset, size.height - 2 * inset)
-            val topLeft = Offset(inset, inset)
-            for (i in 0 until segments) {
-                val startAngle = -90f + i * (360f / segments) + gapDeg / 2f
-                drawArc(
-                    color = if (i < litCount) litColor else trackColor,
-                    startAngle = startAngle,
-                    sweepAngle = segDeg,
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-                )
-            }
+        // Glow in the species colour, then the ring of days.
+        Canvas(Modifier.fillMaxSize()) {
+            val r = 165.dp.toPx()
+            drawCircle(
+                Brush.radialGradient(listOf(accent.copy(alpha = 0.26f), Color.Transparent), center, r),
+                radius = r
+            )
+            val stroke = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round)
+            val d = 262.dp.toPx()
+            val topLeft = Offset(center.x - d / 2, center.y - d / 2)
+            drawArc(trackColor, 0f, 360f, false, topLeft, Size(d, d), style = stroke)
+            val progress = (days / goal.toFloat()).coerceIn(0f, 1f)
+            if (progress > 0f) drawArc(accent, -90f, 360f * progress, false, topLeft, Size(d, d), style = stroke)
         }
 
-        // 2) Isla flotante — pedestal achatado, delante del anillo.
-        //    Padding inferior para que el ring tenga margen por debajo.
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(R.drawable.pedestal_island),
-            contentDescription = null,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 12.dp)
-                .size(width = 180.dp, height = 120.dp),
-            contentScale = androidx.compose.ui.layout.ContentScale.FillBounds
-        )
-
-        // 3) Halo + mascota delante de la isla (el huevo se posa sobre el nido).
-        //    Padding superior para bajar la mascota dentro del anillo.
-        Box(
-            modifier = Modifier
-                .padding(top = 28.dp)
-                .size(220.dp),
-            contentAlignment = Alignment.Center
-        ) {
+        Box(modifier = Modifier.size(220.dp), contentAlignment = Alignment.Center) {
             val accessoriesVersion = Accessories.version.intValue
             val worn = LocalContext.current.let { c -> remember(accessoriesVersion) { Accessories.worn(c) } }
             // Equipped aura replaces the default halo; both float with the mascot.
@@ -388,33 +320,11 @@ private fun MascotWithRing(
                 aura = worn.aura,
                 animate = animate,
                 spriteRes = species.spriteRes(level),
-                mascotFraction = 180f / 300f,
+                mascotFraction = 200f / 300f,
                 modifier = Modifier
                     .requiredSize(300.dp)
-                    .graphicsLayer { translationY = floatY.dp.toPx() - lift.toPx() }
-            ) else
-            // Halo místico detrás de la mascota — palpita y flota con ella.
-            Canvas(
-                modifier = Modifier
-                    .size(200.dp)
-                    .graphicsLayer {
-                        translationY = floatY.dp.toPx() - lift.toPx()
-                    }
-            ) {
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            level.accentColor.copy(alpha = 0.42f * haloPulse),
-                            level.gradientEnd.copy(alpha = 0.18f * haloPulse),
-                            Color.Transparent
-                        ),
-                        center = Offset(size.width / 2f, size.height / 2f),
-                        radius = size.minDimension / 2f
-                    ),
-                    radius = size.minDimension / 2f,
-                    center = Offset(size.width / 2f, size.height / 2f)
-                )
-            }
+                    .graphicsLayer { translationY = floatY.dp.toPx() }
+            )
 
             // La mascota — clickeable, anima con bounce/wobble + flotación mística.
             AnimatedContent(
@@ -426,12 +336,12 @@ private fun MascotWithRing(
                 label = "mascot-evolution"
             ) { currentLevel ->
                 val mascotModifier = Modifier
-                    .size(180.dp)
+                    .size(200.dp)
                     .graphicsLayer {
                         scaleX = bounceScale.value
                         scaleY = bounceScale.value
                         rotationZ = bounceRotation.value
-                        translationY = floatY.dp.toPx() - lift.toPx()
+                        translationY = floatY.dp.toPx()
                     }
                     .semantics {
                         role = Role.Button

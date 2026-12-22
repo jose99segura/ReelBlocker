@@ -51,7 +51,7 @@ object Premium {
 
     /** Announced 2027 prices, shown in the Founder banner and Home cards. */
     const val ANNUAL_PRICE = "19,99 €"
-    const val MONTHLY_PRICE = "2,99 €"
+    const val MONTHLY_PRICE = "3,99 €"
 
     enum class Plan { FOUNDER, ANNUAL, MONTHLY }
 

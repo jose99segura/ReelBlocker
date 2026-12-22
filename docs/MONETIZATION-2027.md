@@ -1,7 +1,7 @@
 # Monetization plan 2027
 
 > **Update 2026-12-02 — final prices:** from 2027-01-01 Pro is **subscription only: 19,99 €/year
-> (`basta_pro_annual`) or 2,99 €/month (`basta_pro_monthly`), no lifetime plan.** `basta_pro` (5,99 €
+> (`basta_pro_annual`) or 3,99 €/month (raised from 2,99 € on 2026-12-22) (`basta_pro_monthly`), no lifetime plan.** `basta_pro` (5,99 €
 > one-time) is sold only until the cutoff and its price is never raised; Founders keep Pro forever.
 > Anything below that mentions 14,99 €/year, 24,99 € lifetime or raising `basta_pro` is superseded.
 > RevenueCat offering: `$rc_lifetime` → `basta_pro` (Founder window), `$rc_annual` →
@@ -56,7 +56,7 @@ What changed in the app:
 Jose's manual steps (in this order, before the mid-December release):
 
 1. Play Console: create the subscriptions `basta_pro_annual` (auto-renewing yearly base plan,
-   19,99 €, no trial) and `basta_pro_monthly` (auto-renewing monthly base plan, 2,99 €, no trial) and
+   19,99 €, no trial) and `basta_pro_monthly` (auto-renewing monthly base plan, 3,99 €, no trial) and
    activate them. Keep `basta_pro` as is (never raise it).
 2. RevenueCat: create an account and a project "Basta!", add a **Google Play** app with package
    `app.reelblocker`.

@@ -481,6 +481,7 @@
     <string name="mascot_species_phoenix">Phénix</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="mascot_species_hydra">Hydre</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">
@@ -657,7 +658,7 @@
     <string name="social_home_waiting">en attente de %1$s</string>
     <string name="social_home_pick_egg">Élevée ! Choisissez le prochain œuf</string>
     <string name="social_signin_title">Élevez une créature ensemble</string>
-    <string name="social_signin_body">Un salon, un œuf et tes amis. Les jours où la majorité reste protégée, il grandit.</string>
+    <string name="social_signin_body">Un salon, un œuf et tes amis. Les jours où la majorité reste protégée, il grandit. À deux, un seul suffit.</string>
     <string name="social_signin_optional">C\'est facultatif : l\'appli fonctionne pareil sans compte.</string>
     <string name="social_signin_shared">Ton salon voit ton nom, ta mascotte, ta série et si tu étais protégé chaque jour. Le serveur conserve aussi ton e-mail et le temps récupéré.</string>
     <string name="social_signin_never">Jamais partagé : quelles applis tu utilises, quand, ni ce que tu regardes.</string>
@@ -693,7 +694,10 @@
     <string name="social_nest_day">Jour %1$d sur %2$d</string>
     <string name="social_nest_sad">Hier n\'a pas compté, elle est un peu triste. Elle ne perd aucun jour.</string>
     <string name="social_today">Aujourd\'hui : %1$d sur %2$d</string>
-    <string name="social_today_needed">Il en faut %1$d pour que la journée compte</string>
+    <plurals name="social_today_needed">
+        <item quantity="one">Il en faut %1$d pour que la journée compte</item>
+        <item quantity="other">Il en faut %1$d pour que la journée compte</item>
+    </plurals>
     <string name="social_today_enough">Assez pour que la journée compte. Tenez bon jusqu\'à minuit.</string>
     <string name="social_state_protected">protégé aujourd\'hui</string>
     <string name="social_state_pending">pas encore de nouvelles aujourd\'hui</string>
@@ -769,6 +773,9 @@
     <string name="bestiary_previous">Créature précédente</string>
     <string name="bestiary_pro_species">Espèce Pro</string>
     <string name="bestiary_raised_on">Élevée le</string>
+    <string name="bestiary_room_only">Seulement en salon</string>
+    <string name="bestiary_hint_room">Elle ne naît que dans un salon entre amis. Choisis son œuf en le créant.</string>
+    <string name="bestiary_go_rooms">Aller aux salons</string>
     <string name="bestiary_story_locked">Élève-la 21 jours pour découvrir son histoire.</string>
     <string name="bestiary_time">Temps récupéré</string>
     <string name="bestiary_to_raise">À élever</string>
@@ -788,6 +795,7 @@
     <string name="mascot_lore_classic">Personne ne sait d\'où elle vient. Elle fut la première à rester attendre avec toi.</string>
     <string name="mascot_lore_dragon">Il garde son feu pour l\'essentiel. Il ne le gâche pas pour des vidéos de quinze secondes.</string>
     <string name="mascot_lore_kitsune">Une queue lui pousse pour chaque habitude dont il prend soin.</string>
+    <string name="mascot_lore_hydra">Une tête pour chaque ami qui est resté.</string>
     <string name="mascot_lore_kraken">Il vit si profond que les notifications ne l\'atteignent pas.</string>
     <string name="mascot_lore_owl">La nuit, quand les autres scrollent, il observe.</string>
     <string name="mascot_lore_phoenix">Chaque série brisée est une nouvelle chance de brûler.</string>
@@ -857,7 +865,7 @@
     <string name="stats_where_title">Où il t\'a arrêté</string>
     <string name="whats_new_bestiary_body">Tes créatures sur un chemin, des fiches numérotées et l’histoire de chaque espèce.</string>
     <string name="whats_new_bestiary_title">Un meilleur Bestiaire</string>
-    <string name="whats_new_rooms_body">Élevez une créature ensemble. Avec Pro.</string>
+    <string name="whats_new_rooms_body">Élevez ensemble l\'Hydre, qui ne naît que dans les salons. Avec Pro.</string>
     <string name="whats_new_rooms_title">Des salons entre amis</string>
     <string name="whats_new_species_body">Phénix, Kraken et Kitsune rejoignent le Bestiaire.</string>
     <string name="whats_new_species_title">Trois nouvelles créatures</string>

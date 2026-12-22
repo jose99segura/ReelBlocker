@@ -60,6 +60,14 @@ class MascotSpeciesTest {
     fun cubrimos_las_8_especies() {
         val total = MascotSpecies.freeSpecies().size + MascotSpecies.proSpecies().size
         assertEquals(MascotSpecies.available().size, total)
-        assertEquals(8, MascotSpecies.entries.size)
+        assertEquals(8, total)
+    }
+
+    @Test
+    fun `the hydra hatches only in rooms`() {
+        assertTrue(MascotSpecies.HIDRA.roomOnly)
+        assertFalse(MascotSpecies.HIDRA in MascotSpecies.available())
+        assertEquals(MascotSpecies.entries.size, MascotSpecies.forRooms().size)
+        assertEquals(MascotSpecies.HIDRA, MascotSpecies.forRooms().first())
     }
 }

@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
 /** One creature's page: portrait, story, phases and, once raised, how it went. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun BeastScreen(species: MascotSpecies, onOpenPaywall: () -> Unit) {
+internal fun BeastScreen(species: MascotSpecies, onOpenPaywall: () -> Unit, onOpenRooms: () -> Unit) {
     val ctx = LocalContext.current
     val beasts = remember { readBestiary(ctx).sortedBy { it.number } }
     val index = beasts.indexOfFirst { it.species == species }.coerceAtLeast(0)
@@ -99,8 +99,9 @@ internal fun BeastScreen(species: MascotSpecies, onOpenPaywall: () -> Unit) {
                     val collected = beast.collected
                     when {
                         collected != null -> RaisedDetails(beast, collected)
+                        beast.stamp != null -> RoomRaisedDetails(beast.stamp)
                         beast.active -> Unit
-                        else -> HowToGetIt(beast, onOpenPaywall)
+                        else -> HowToGetIt(beast, onOpenPaywall, onOpenRooms)
                     }
                 }
             }
@@ -145,6 +146,7 @@ private fun Identity(beast: BeastEntry) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             BastaChip(stringResource(if (beast.species.isPro) R.string.badge_pro else R.string.bestiary_free))
+            if (beast.species.roomOnly) BastaChip(stringResource(R.string.bestiary_room_only))
             if (beast.species.isNew) BastaChip(
                 stringResource(R.string.bestiary_new), container = scheme.primaryContainer, content = scheme.primary
             )
@@ -244,6 +246,16 @@ private fun RaisedDetails(beast: BeastEntry, collected: Collection.CollectedMasc
     }
 }
 
+/** A creature raised in a room: when and with whom. */
+@Composable
+private fun RoomRaisedDetails(stamp: Stamp) = SettingsCard {
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+        DetailRow(stringResource(R.string.bestiary_raised_on), formatAcquired(stamp.date))
+        RowDivider(0.dp)
+        DetailRow(stringResource(R.string.bestiary_with), stamp.roomName)
+    }
+}
+
 @Composable
 private fun DetailRow(label: String, value: String) {
     Row(
@@ -256,16 +268,18 @@ private fun DetailRow(label: String, value: String) {
 }
 
 @Composable
-private fun HowToGetIt(beast: BeastEntry, onOpenPaywall: () -> Unit) {
-    val locked = beast.species.isPro && !Premium.isProLive
-    if (locked) Button(
-        onClick = onOpenPaywall,
+private fun HowToGetIt(beast: BeastEntry, onOpenPaywall: () -> Unit, onOpenRooms: () -> Unit) {
+    // The Rooms tab explains Pro itself, so this one always leads there.
+    val inRoom = beast.species.roomOnly
+    val locked = !inRoom && beast.species.isPro && !Premium.isProLive
+    if (locked || inRoom) Button(
+        onClick = if (inRoom) onOpenRooms else onOpenPaywall,
         shape = ButtonShape,
         modifier = Modifier.fillMaxWidth().padding(horizontal = CardMargin).heightIn(min = 54.dp)
-    ) { Text(stringResource(R.string.inventory_slot_pro_caption), fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+    ) { Text(stringResource(if (inRoom) R.string.bestiary_go_rooms else R.string.inventory_slot_pro_caption), fontSize = 16.sp, fontWeight = FontWeight.Bold) }
     if (locked) return
     Text(
-        stringResource(R.string.bestiary_hint_next),
+        stringResource(if (inRoom) R.string.bestiary_hint_room else R.string.bestiary_hint_next),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,

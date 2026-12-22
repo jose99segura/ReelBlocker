@@ -11,8 +11,8 @@ import java.time.temporal.TemporalAdjusters
 
 /**
  * In-app stand-in for basta-api, debug builds only. Speaks the same JSON as the
- * contract (basta-api/docs/api.md) and applies its rules: strict majority, no
- * reset on a missed day, graduation at 21, Pro eggs, one cheer a day.
+ * contract (basta-api/docs/api.md) and applies its rules: strict majority
+ * (one is enough in a room of two), no reset on a missed day, graduation at 21, Pro eggs, one cheer a day.
  *
  * Every room has three made-up friends whose days are a fixed function of the
  * date, so moving the debug clock always tells the same story.
@@ -196,7 +196,7 @@ class FakeSocialApi(
     private fun friendStreak(f: Friend): Int = generateSequence(today()) { it.minusDays(1) }
         .takeWhile { friendProtected(f, it) }.count()
 
-    private fun needed(members: Int) = members / 2 + 1
+    private fun needed(members: Int) = if (members == 2) 1 else members / 2 + 1
 
     private fun settle(r: JSONObject) {
         var d = LocalDate.parse(r.getString("settled")).plusDays(1)
@@ -261,7 +261,7 @@ class FakeSocialApi(
         )
         val log = r.getJSONArray("log")
         for (i in log.length() - 1 downTo maxOf(0, log.length() - 14)) feed.put(log.getJSONObject(i))
-        val allowed = MascotSpecies.available().filter { !it.isPro || isPro() }.map { it.name }
+        val allowed = MascotSpecies.forRooms().filter { !it.isPro || isPro() }.map { it.name }
         return JSONObject()
             .put("room", JSONObject().put("id", id).put("name", r.getString("name")).put("inviteCode", r.getString("code"))
                 .put("inviteUrl", "https://bastareels.com/g/" + r.getString("code")))

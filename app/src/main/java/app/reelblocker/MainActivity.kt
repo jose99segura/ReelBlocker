@@ -312,7 +312,7 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         Sprites.prime(
             ctx,
             listOf(Collection.currentSpecies(ctx).spriteRes(level)) +
-                MascotSpecies.available().map { it.spriteRes(MascotLevel.ADULT) }
+                (if (Social.available) MascotSpecies.forRooms() else MascotSpecies.available()).map { it.spriteRes(MascotLevel.ADULT) }
         )
     }
 
@@ -364,7 +364,14 @@ private fun AppRoot(onResetOnboarding: () -> Unit) {
         }
 
         Overlay(BestiaryNav.open, onBack = { BestiaryNav.open = null }) {
-            BeastScreen(it, onOpenPaywall = { showPaywall = true })
+            BeastScreen(
+                it,
+                onOpenPaywall = { showPaywall = true },
+                onOpenRooms = {
+                    BestiaryNav.open = null
+                    currentScreen = Screen.Rooms
+                }
+            )
         }
 
         var newsPending by remember { mutableStateOf(WhatsNew.shouldShow(ctx)) }

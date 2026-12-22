@@ -66,6 +66,13 @@ placeholder sprites (tinted copies of existing eggs), swap names and webps when 
 | Tests | `MascotSpeciesTest`, `CollectionLogicTest` | random next species, stars and level-up choices correct with 8 |
 | Art (Jose + `mascot_gen/`) | — | 12 final webps at the quality of the current five, by 28 Dec |
 
+**Fourth species, only in rooms (added 22 Dec):** `HIDRA` (working name, placeholder art). It is
+`roomOnly`: outside `available()`, the 8 of the personal Bestiary, the stars and the next-egg pool;
+any room can pick it (`forRooms()`), and the room's stamp discovers it in the Bestiary. Not worth
+more than the others, just different: a reason to open a room. It stays hidden while
+`Social.available` is false. **Needs 4 final webps (`mascot_hidra_*`) before the 2 Jan freeze**;
+without them, drop it from `forRooms()` and `ROOM_SPECIES`, and from the "What's new" rooms text.
+
 ## M2 — Server `basta-api` (22–27 Dec)
 
 **Status 2026-12-22:** every endpoint, the nest job and a private panel (`/admin`) are built and
@@ -82,7 +89,7 @@ New private repo `C:\Personal Dev\basta-api` (account `jose99segura`), shaped li
 | Rooms: create (name + species, Pro rule), join by code, leave, max 10, max 3 per user | integration tests |
 | Pro check with RevenueCat (`src/lib/pro.ts`, cache 6 h, forced re-check on Pro eggs) — **done 2026-12-21** | unit tests; needs `REVENUECAT_SECRET_KEY` to work for real |
 | `POST /stats` (7-day batch upsert, streak clamp) | rejects impossible streak jumps |
-| **Nest rule as a pure function** `settleDay(members, protectedSet) → counted` + job that settles days (all synced or 36 h), advances, graduates at 21, writes `room_bestiary` + `stamp` | unit tests: majority, ties (2 of 4 doesn't count), joins mid-day, idempotent re-run, graduation |
+| **Nest rule as a pure function** `settleDay(members, protectedSet) → counted` + job that settles days (all synced or 36 h), advances, graduates at 21, writes `room_bestiary` + `stamp` | unit tests: majority, ties (2 of 4 doesn't count, 1 of 2 does), joins mid-day, idempotent re-run, graduation |
 | `GET /rooms/:id` (nest, today's state, feed), `GET /rooms/:id/week`, `POST /cheers`, `POST /rooms/:id/next-egg` | shapes match `docs/api.md` |
 | Delete-account web page | works without the app |
 | **Deploy (needs Jose's OK):** `basta_prod` DB + role, A record `api.bastareels.com`, Coolify app, `docker-compose.coolify.yml` (no `networks:`, `${VAR:?}`, log rotation, healthcheck, non-root, `mem_limit` recomputed), manual migration as `basta_prod`, ownership + grants checked, DB seen in the B2 backup | checklist in personal `CLAUDE.md` Part 2, all 10 steps |
@@ -113,7 +120,7 @@ Built against a fake `SocialApi` first, so it does not wait for the deploy.
 |---|---|---|
 | Client + cache | new `Social.kt` (`SocialApi` interface, OkHttp impl, fake impl for debug), own prefs file `social_prefs` **not** in backup rules | offline: app identical to without account |
 | Sign-in | Credential Manager + Google ID (`androidx.credentials`); sign-in sheet (prototype: "Entrar con Google"); then `Purchases.logIn(<server user id>)`, `logOut()` on sign-out | token stored, display name chosen, avatar = species; a Pro user can pick a Pro egg |
-| Create / join room | `RoomCreateScreen` (name + egg picker over 8 species, Pro rule) and join-by-code sheet | |
+| Create / join room | `RoomCreateScreen` (name + egg picker over the 8 species plus the Hydra, Pro rule) and join-by-code sheet | |
 | Room screen | `RoomScreen` with tabs Nest / Week, seats around the nest, "today 2 of 4", feed + cheer, sad state | matches prototype |
 | Invite | reuse `Invite.kt` share; deep link `bastareels.com/g/<code>` (intent filter + `assetlinks.json` on the site) | link opens the join sheet; without the app goes to Play |
 | Graduation together | reuse `GraduationCelebrationScreen` layout + `ShareCard` with member avatars | stamp shows in the personal Bestiary |

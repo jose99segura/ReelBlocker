@@ -77,12 +77,13 @@ All persistent state lives in one `SharedPreferences` file (`reelblocker_prefs`)
 ### Social (4.0, optional account)
 
 `Social.kt` (session, cache, sync) talks to `basta-api` through `SocialApi.kt`; shapes and the pure
-7-day log are in `SocialModels.kt`. UI: `SocialScreens.kt` (room, graduation together),
+7-day log are in `SocialModels.kt`. UI: `SocialScreens.kt` (create, room, podium, graduation together; pages use `RoomPage`, not Material app bars),
 `SocialSheets.kt` (sign-in, profile, join, invite), `SocialCards.kt` (Home, Settings, Bestiary
 stamps, and the Rooms tab); `SocialNav.route` overlays them on the tabs. State is in `social_prefs`, never backed up.
 `SocialBackend` differs per build type: debug falls back to an in-app fake server
 (`app/src/debug/`), release hides social unless `social.apiUrl` and `google.webClientId` are set.
-Contract: `basta-api/docs/api.md`. Only protected/streak/minutes per day are ever sent.
+Contract: `basta-api/docs/api.md`. `MascotSpecies.HIDRA` is
+`roomOnly`: it hatches only in rooms, so use `available()` for one user and `forRooms()` for room eggs, never `entries`. Only protected/streak/minutes per day are ever sent.
 
 ### Mascot rendering (webp sprites)
 

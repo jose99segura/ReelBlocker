@@ -481,6 +481,7 @@
     <string name="mascot_species_phoenix">Fênix</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="mascot_species_hydra">Hidra</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">
@@ -657,7 +658,7 @@
     <string name="social_home_waiting">falta %1$s</string>
     <string name="social_home_pick_egg">Criada! Escolham o próximo ovo</string>
     <string name="social_signin_title">Criem uma criatura juntos</string>
-    <string name="social_signin_body">Uma sala, um ovo e seus amigos. Nos dias em que a maioria fica protegida, ele cresce.</string>
+    <string name="social_signin_body">Uma sala, um ovo e seus amigos. Nos dias em que a maioria fica protegida, ele cresce. Se forem dois, basta um.</string>
     <string name="social_signin_optional">É opcional: o app funciona igual sem conta.</string>
     <string name="social_signin_shared">Sua sala vê seu nome, sua mascote, sua sequência e se você esteve protegido a cada dia. O servidor também guarda seu e-mail e o tempo recuperado.</string>
     <string name="social_signin_never">Nunca é compartilhado: quais apps você usa, quando ou o que assiste.</string>
@@ -693,7 +694,10 @@
     <string name="social_nest_day">Dia %1$d de %2$d</string>
     <string name="social_nest_sad">Ontem não contou e ela está meio triste. Não perde nenhum dia.</string>
     <string name="social_today">Hoje: %1$d de %2$d</string>
-    <string name="social_today_needed">São necessários %1$d para o dia contar</string>
+    <plurals name="social_today_needed">
+        <item quantity="one">É necessário %1$d para o dia contar</item>
+        <item quantity="other">São necessários %1$d para o dia contar</item>
+    </plurals>
     <string name="social_today_enough">O bastante para hoje contar. Aguentem até a meia-noite.</string>
     <string name="social_state_protected">protegido hoje</string>
     <string name="social_state_pending">sem notícias hoje</string>
@@ -769,6 +773,9 @@
     <string name="bestiary_previous">Criatura anterior</string>
     <string name="bestiary_pro_species">Espécie Pro</string>
     <string name="bestiary_raised_on">Criada em</string>
+    <string name="bestiary_room_only">Só em salas</string>
+    <string name="bestiary_hint_room">Só nasce em uma sala com amigos. Escolha o ovo dela ao criar a sala.</string>
+    <string name="bestiary_go_rooms">Ir para Salas</string>
     <string name="bestiary_story_locked">Crie-a por 21 dias para descobrir a história dela.</string>
     <string name="bestiary_time">Tempo recuperado</string>
     <string name="bestiary_to_raise">Por criar</string>
@@ -788,6 +795,7 @@
     <string name="mascot_lore_classic">Ninguém sabe de onde veio. Foi a primeira a ficar esperando com você.</string>
     <string name="mascot_lore_dragon">Guarda seu fogo para o que importa. Não o gasta em vídeos de quinze segundos.</string>
     <string name="mascot_lore_kitsune">Ganha uma cauda para cada hábito de que cuida.</string>
+    <string name="mascot_lore_hydra">Uma cabeça para cada amigo que ficou.</string>
     <string name="mascot_lore_kraken">Vive tão fundo que as notificações não chegam até ele.</string>
     <string name="mascot_lore_owl">À noite, quando os outros rolam a tela, ela observa.</string>
     <string name="mascot_lore_phoenix">Cada sequência perdida é outra chance de arder.</string>
@@ -857,7 +865,7 @@
     <string name="stats_where_title">Onde ele parou você</string>
     <string name="whats_new_bestiary_body">Suas criaturas em um caminho, fichas numeradas e a história de cada espécie.</string>
     <string name="whats_new_bestiary_title">Um Bestiário melhor</string>
-    <string name="whats_new_rooms_body">Criem uma criatura juntos. Com o Pro.</string>
+    <string name="whats_new_rooms_body">Criem juntos a Hidra, que só nasce em salas. Com Pro.</string>
     <string name="whats_new_rooms_title">Salas com amigos</string>
     <string name="whats_new_species_body">Fênix, Kraken e Kitsune chegam ao Bestiário.</string>
     <string name="whats_new_species_title">Três criaturas novas</string>

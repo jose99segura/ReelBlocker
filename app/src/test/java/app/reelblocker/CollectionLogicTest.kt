@@ -90,7 +90,7 @@ class CollectionLogicTest {
 
     @Test
     fun pro_user_con_todas_coleccionadas_repite_sin_marcar_paywall() {
-        val all = MascotSpecies.entries.toSet()
+        val all = MascotSpecies.available().toSet()
         val result = Collection.selectNextSpecies(
             collected = all,
             justArchived = MascotSpecies.CLASICA,
@@ -218,9 +218,9 @@ class CollectionLogicTest {
 
     @Test
     fun pro_con_todo_coleccionado_elige_entre_todas() {
-        val all = MascotSpecies.entries.toSet()
+        val all = MascotSpecies.available().toSet()
         val choices = Collection.levelUpChoices(all, MascotSpecies.BUHO, isPro = true)
-        assertEquals(MascotSpecies.entries.toList(), choices)
+        assertEquals(MascotSpecies.available(), choices)
     }
 
     @Test

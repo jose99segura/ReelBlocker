@@ -470,6 +470,7 @@
     <string name="mascot_species_phoenix">Phönix</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="mascot_species_hydra">Hydra</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">
@@ -646,7 +647,7 @@
     <string name="social_home_waiting">es fehlt %1$s</string>
     <string name="social_home_pick_egg">Geschafft! Wählt das nächste Ei</string>
     <string name="social_signin_title">Zieht gemeinsam ein Wesen groß</string>
-    <string name="social_signin_body">Ein Raum, ein Ei und deine Freunde. An Tagen, an denen die meisten geschützt bleiben, wächst es.</string>
+    <string name="social_signin_body">Ein Raum, ein Ei und deine Freunde. An Tagen, an denen die meisten geschützt bleiben, wächst es. Zu zweit reicht einer.</string>
     <string name="social_signin_optional">Freiwillig: Die App funktioniert ohne Konto genauso.</string>
     <string name="social_signin_shared">Dein Raum sieht deinen Namen, dein Maskottchen, deine Serie und ob du am jeweiligen Tag geschützt warst. Der Server speichert außerdem deine E-Mail und die gewonnene Zeit.</string>
     <string name="social_signin_never">Nie geteilt: welche Apps du nutzt, wann und was du ansiehst.</string>
@@ -682,7 +683,10 @@
     <string name="social_nest_day">Tag %1$d von %2$d</string>
     <string name="social_nest_sad">Gestern hat nicht gezählt, deshalb ist es etwas traurig. Es verliert keine Tage.</string>
     <string name="social_today">Heute: %1$d von %2$d</string>
-    <string name="social_today_needed">%1$d nötig, damit der Tag zählt</string>
+    <plurals name="social_today_needed">
+        <item quantity="one">%1$d nötig, damit der Tag zählt</item>
+        <item quantity="other">%1$d nötig, damit der Tag zählt</item>
+    </plurals>
     <string name="social_today_enough">Genug, damit heute zählt. Haltet bis Mitternacht durch.</string>
     <string name="social_state_protected">heute geschützt</string>
     <string name="social_state_pending">heute noch keine Meldung</string>
@@ -755,6 +759,9 @@
     <string name="bestiary_previous">Vorheriges Wesen</string>
     <string name="bestiary_pro_species">Pro-Art</string>
     <string name="bestiary_raised_on">Aufgezogen am</string>
+    <string name="bestiary_room_only">Nur in Räumen</string>
+    <string name="bestiary_hint_room">Sie schlüpft nur in einem Raum mit Freunden. Wähle ihr Ei beim Erstellen.</string>
+    <string name="bestiary_go_rooms">Zu den Räumen</string>
     <string name="bestiary_story_locked">Zieh sie 21 Tage auf, um ihre Geschichte zu entdecken.</string>
     <string name="bestiary_time">Zurückgewonnene Zeit</string>
     <string name="bestiary_to_raise">Noch aufzuziehen</string>
@@ -774,6 +781,7 @@
     <string name="mascot_lore_classic">Niemand weiß, woher sie kam. Sie blieb als Erste, um mit dir zu warten.</string>
     <string name="mascot_lore_dragon">Er spart sein Feuer für das Wichtige auf. An Fünfzehn-Sekunden-Videos verschwendet er es nicht.</string>
     <string name="mascot_lore_kitsune">Für jede Gewohnheit, die er pflegt, wächst ihm ein Schweif.</string>
+    <string name="mascot_lore_hydra">Ein Kopf für jeden Freund, der geblieben ist.</string>
     <string name="mascot_lore_kraken">Er lebt so tief, dass ihn keine Benachrichtigung erreicht.</string>
     <string name="mascot_lore_owl">Nachts, wenn andere scrollen, beobachtet sie.</string>
     <string name="mascot_lore_phoenix">Jede gerissene Serie ist eine neue Chance zu brennen.</string>
@@ -843,7 +851,7 @@
     <string name="stats_where_title">Wo es dich gestoppt hat</string>
     <string name="whats_new_bestiary_body">Deine Wesen auf einem Weg, nummerierte Karten und die Geschichte jeder Art.</string>
     <string name="whats_new_bestiary_title">Ein besseres Bestiarium</string>
-    <string name="whats_new_rooms_body">Zieht gemeinsam ein Wesen auf. Mit Pro.</string>
+    <string name="whats_new_rooms_body">Zieht zusammen die Hydra auf: Sie schlüpft nur in Räumen. Mit Pro.</string>
     <string name="whats_new_rooms_title">Räume mit Freunden</string>
     <string name="whats_new_species_body">Phönix, Kraken und Kitsune kommen ins Bestiarium.</string>
     <string name="whats_new_species_title">Drei neue Wesen</string>

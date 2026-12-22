@@ -115,6 +115,14 @@ data class RoomDetail(
 ) {
     val me: Member? get() = members.firstOrNull { it.isMe }
 
+    /** Preselected next egg: one the room has not raised yet, if any is left. */
+    val suggestedEgg: MascotSpecies
+        get() {
+            val options = MascotSpecies.forRooms().filter { it in allowedSpecies }
+            return options.firstOrNull { sp -> bestiary.none { it.species == sp } }
+                ?: options.firstOrNull() ?: MascotSpecies.DEFAULT
+        }
+
     companion object {
         const val MAX_MEMBERS = 10
 
@@ -135,7 +143,7 @@ data class RoomDetail(
                 ),
                 needsNextEgg = o.optBoolean("needsNextEgg"),
                 allowedSpecies = o.optJSONArray("allowedSpecies").strings()
-                    .mapNotNull { name -> MascotSpecies.available().firstOrNull { it.name == name } }.toSet(),
+                    .mapNotNull { name -> MascotSpecies.forRooms().firstOrNull { it.name == name } }.toSet(),
                 todayMembers = today.getInt("members"),
                 todayProtected = today.getInt("protected"),
                 todayNeeded = today.getInt("needed"),

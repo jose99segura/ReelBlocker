@@ -481,6 +481,7 @@
     <string name="mascot_species_phoenix">Fenice</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="mascot_species_hydra">Idra</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">
@@ -657,7 +658,7 @@
     <string name="social_home_waiting">manca %1$s</string>
     <string name="social_home_pick_egg">Cresciuta! Scegliete il prossimo uovo</string>
     <string name="social_signin_title">Crescete una creatura insieme</string>
-    <string name="social_signin_body">Una stanza, un uovo e i tuoi amici. Nei giorni in cui la maggioranza resta protetta, cresce.</string>
+    <string name="social_signin_body">Una stanza, un uovo e i tuoi amici. Nei giorni in cui la maggioranza resta protetta, cresce. Se siete in due, ne basta uno.</string>
     <string name="social_signin_optional">È facoltativo: l\'app funziona allo stesso modo senza account.</string>
     <string name="social_signin_shared">La tua stanza vede il tuo nome, la mascotte, la serie e se ogni giorno eri protetto. Il server conserva anche la tua email e il tempo recuperato.</string>
     <string name="social_signin_never">Mai condiviso: quali app usi, quando o cosa guardi.</string>
@@ -693,7 +694,10 @@
     <string name="social_nest_day">Giorno %1$d di %2$d</string>
     <string name="social_nest_sad">Ieri non ha contato ed è un po\' triste. Non perde nessun giorno.</string>
     <string name="social_today">Oggi: %1$d su %2$d</string>
-    <string name="social_today_needed">Ne servono %1$d perché il giorno conti</string>
+    <plurals name="social_today_needed">
+        <item quantity="one">Ne serve %1$d perché il giorno conti</item>
+        <item quantity="other">Ne servono %1$d perché il giorno conti</item>
+    </plurals>
     <string name="social_today_enough">Abbastanza perché oggi conti. Resistete fino a mezzanotte.</string>
     <string name="social_state_protected">protetto oggi</string>
     <string name="social_state_pending">ancora nessuna notizia oggi</string>
@@ -769,6 +773,9 @@
     <string name="bestiary_previous">Creatura precedente</string>
     <string name="bestiary_pro_species">Specie Pro</string>
     <string name="bestiary_raised_on">Cresciuta il</string>
+    <string name="bestiary_room_only">Solo nelle stanze</string>
+    <string name="bestiary_hint_room">Nasce solo in una stanza con amici. Scegli il suo uovo quando la crei.</string>
+    <string name="bestiary_go_rooms">Vai alle stanze</string>
     <string name="bestiary_story_locked">Crescila per 21 giorni per scoprire la sua storia.</string>
     <string name="bestiary_time">Tempo recuperato</string>
     <string name="bestiary_to_raise">Da crescere</string>
@@ -788,6 +795,7 @@
     <string name="mascot_lore_classic">Nessuno sa da dove sia venuta. È stata la prima a restare ad aspettare con te.</string>
     <string name="mascot_lore_dragon">Conserva il suo fuoco per ciò che conta. Non lo spreca in video da quindici secondi.</string>
     <string name="mascot_lore_kitsune">Gli cresce una coda per ogni abitudine di cui si prende cura.</string>
+    <string name="mascot_lore_hydra">Una testa per ogni amico rimasto.</string>
     <string name="mascot_lore_kraken">Vive così in profondità che le notifiche non lo raggiungono.</string>
     <string name="mascot_lore_owl">Di notte, quando gli altri scorrono, lui osserva.</string>
     <string name="mascot_lore_phoenix">Ogni serie spezzata è un\'altra occasione per ardere.</string>
@@ -857,7 +865,7 @@
     <string name="stats_where_title">Dove ti ha fermato</string>
     <string name="whats_new_bestiary_body">Le tue creature lungo un percorso, schede numerate e la storia di ogni specie.</string>
     <string name="whats_new_bestiary_title">Un Bestiario migliore</string>
-    <string name="whats_new_rooms_body">Crescete una creatura insieme. Con Pro.</string>
+    <string name="whats_new_rooms_body">Allevate insieme l\'Idra, che nasce solo nelle stanze. Con Pro.</string>
     <string name="whats_new_rooms_title">Stanze con gli amici</string>
     <string name="whats_new_species_body">Fenice, Kraken e Kitsune arrivano nel Bestiario.</string>
     <string name="whats_new_species_title">Tre nuove creature</string>

@@ -1,22 +1,19 @@
 package app.reelblocker
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountCircle
@@ -25,8 +22,11 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,9 +35,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -98,7 +103,7 @@ internal fun RoomsScreen(onOpenPaywall: () -> Unit) {
             when {
                 !Social.signedIn -> Box(Modifier.padding(horizontal = 24.dp)) { SignInContent() }
                 rooms.isEmpty() -> EmptyRooms()
-                else -> NestsCard(rooms)
+                else -> rooms.forEach { RoomCard(it, Social.rooms[it.id]) }
             }
             // With rooms, creating and joining live in the header.
             if (!Social.signedIn || rooms.isEmpty()) SettingsCard {
@@ -118,7 +123,10 @@ private fun EmptyRooms() = Column(
     modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally
 ) {
-    MascotCanvas(MascotLevel.EGG, Modifier.size(150.dp), species = MascotSpecies.DRAGON)
+    val egg = MascotSpecies.forRooms().first()
+    MascotCanvas(
+        MascotLevel.EGG, Modifier.padding(vertical = 24.dp).size(170.dp).creatureGlow(egg.accentTint, 150.dp), species = egg
+    )
     Text(
         stringResource(R.string.social_card_title),
         style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, textAlign = TextAlign.Center
@@ -170,6 +178,60 @@ private fun NestRow(summary: RoomSummary, detail: RoomDetail?) {
             }
         }
         Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Rooms tab: one room as a big card in its creature's colour, with everyone's face. */
+@Composable
+private fun RoomCard(summary: RoomSummary, detail: RoomDetail?) {
+    val scheme = MaterialTheme.colorScheme
+    val nestDays = detail?.nest?.nestDays ?: summary.nestDays
+    val species = detail?.nest?.species ?: summary.species
+    val goal = detail?.nest?.graduationDays ?: MascotLevel.ADULT.minDays
+    val accent = species.accentTint
+    Surface(
+        onClick = { SocialNav.open(SocialNav.Route.Room(summary.id)) },
+        shape = CardShape,
+        color = scheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = CardMargin)
+    ) {
+        Column(
+            modifier = Modifier
+                .background(Brush.verticalGradient(0f to accent.copy(alpha = 0.26f), 0.8f to Color.Transparent))
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                MascotCanvas(
+                    MascotLevel.forDays(nestDays), Modifier.size(124.dp),
+                    sad = detail?.nest?.sad == true, species = species
+                )
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        summary.name, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis
+                    )
+                    NestCount(nestDays, goal, 44.sp)
+                }
+            }
+            Track(nestDays / goal.toFloat(), color = accent)
+            if (detail != null) Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Faces(detail.members.map { it.mascot to it.today.color })
+                val pickEgg = detail.needsNextEgg
+                Text(
+                    text = if (pickEgg) stringResource(R.string.social_home_pick_egg)
+                           else stringResource(R.string.social_home_today, detail.todayProtected, detail.todayMembers),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (pickEgg) scheme.primary else scheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
     }
 }
 

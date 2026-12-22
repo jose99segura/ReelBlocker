@@ -106,4 +106,15 @@ class SocialModelsTest {
     @Test fun `unknown feed items are skipped`() {
         assertNull(FeedItem.from(JSONObject("""{"type":"something_new"}""")))
     }
+
+    @Test fun `people tied share a step of the podium`() {
+        fun row(position: Int, days: Int) = RankRow(position, "x$position$days", MascotSpecies.CLASICA, false, days)
+        val ranking = listOf(row(1, 6), row(1, 6), row(2, 4), row(3, 2), row(4, 0))
+        assertEquals(listOf(2, 1, 1), podiumSteps(ranking).map { it.size })
+        // Everybody level, or nobody protected yet: no podium, only the list.
+        assertEquals(0, podiumSteps(listOf(row(1, 3), row(1, 3))).size)
+        assertEquals(0, podiumSteps(listOf(row(1, 0))).size)
+        // Nobody stands on a step with zero days.
+        assertEquals(1, podiumSteps(listOf(row(1, 2), row(2, 0))).size)
+    }
 }

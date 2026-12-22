@@ -65,7 +65,8 @@ shared creature, **the Nest** ("el Nido"). Mockups of every screen: `docs/mockup
    server with RevenueCat**, never taken from the app (decided 2026-12-21). When a nest graduates,
    the room picks the next egg (same rule).
 2. **A nest day counts when the majority holds.** A calendar day counts if **more than half** of the
-   room's members were protected that day (room of 4 → 3; room of 2 → both). Member count is taken
+   room's members were protected that day (room of 4 → 3). **In a room of 2, one is
+   enough** (decided 2026-12-22: needing both made the most common room the hardest). Member count is taken
    at the start of the day, so joins and leaves don't change a day already in progress.
 3. **It never breaks.** A day the majority fails simply doesn't count. The creature shows the
    existing `sad` rendering (`MascotCanvas`) after a day that didn't count, and recovers on the next
@@ -153,6 +154,8 @@ Standard personal stack (personal `CLAUDE.md` Part 2; reference implementation `
 
 - **Three new PRO species** (6th, 7th and 8th). Shortlist and art from the `mascot_gen/` pipeline; Jose
   picks the three. Four webp sprites each (egg, cracking, hatchling, adult) in `drawable-nodpi/`.
+- **One room-only species** (added 22 Dec, working name Hidra): any room can pick its egg, it never
+  hatches alone and does not count in the 8. Also needs four sprites.
 - Code per `CLAUDE.md` "Adding a sixth mascot species": enum entry, `spriteRes`, `mascot_species_*`
   strings ×6, inventory constellation anchors for 6, 7 and 8 satellites (the Bestiary becomes 8 slots), copy that hard-codes "5 species"
   in every locale (`inventory_hero_subtitle_complete`, `howitworks_section_graduation_body`, …).

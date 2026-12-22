@@ -58,7 +58,8 @@ internal object BestiaryPath {
 internal fun BestiaryPath(beasts: List<BeastEntry>, modifier: Modifier = Modifier, onOpen: (MascotSpecies) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val here = beasts.indexOfLast { !it.silhouette }
+    // The room creature waits at the end: having it does not mean having walked there.
+    val here = beasts.indexOfLast { !it.silhouette && !it.species.roomOnly }
     BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = CardMargin)) {
         // With enlarged text or a very narrow screen the labels keep half the width.
         val disc = BestiaryPath.Disc.coerceAtMost(maxWidth * 0.36f)
@@ -177,9 +178,10 @@ private fun PathLabel(beast: BeastEntry, left: Boolean) {
             color = if (beast.silhouette) scheme.onSurfaceVariant else scheme.onSurface,
             textAlign = if (left) TextAlign.Start else TextAlign.End
         )
-        if (beast.discovered) StarRow(beast.stars, StreakGold, starSize = 14.dp)
+        if (beast.discovered && !beast.species.roomOnly) StarRow(beast.stars, StreakGold, starSize = 14.dp)
         else Text(
             text = when {
+                beast.species.roomOnly -> stringResource(R.string.bestiary_room_only)
                 beast.active -> stringResource(
                     R.string.inventory_active_day_progress, beast.activeDays, MascotLevel.ADULT.minDays
                 )
@@ -189,7 +191,7 @@ private fun PathLabel(beast: BeastEntry, left: Boolean) {
             },
             style = MaterialTheme.typography.bodySmall,
             fontWeight = if (beast.species.isNew) FontWeight.Bold else FontWeight.Normal,
-            color = if (beast.species.isNew && beast.silhouette) scheme.primary else scheme.onSurfaceVariant,
+            color = if (beast.species.roomOnly || (beast.species.isNew && beast.silhouette)) scheme.primary else scheme.onSurfaceVariant,
             textAlign = if (left) TextAlign.Start else TextAlign.End
         )
     }

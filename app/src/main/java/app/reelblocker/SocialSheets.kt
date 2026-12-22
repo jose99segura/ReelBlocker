@@ -287,7 +287,7 @@ internal fun RoomInviteSheet(room: RoomDetail, onDismiss: () -> Unit) {
 @Composable
 internal fun NextEggSheet(room: RoomDetail, onOpenPaywall: () -> Unit, onDismiss: () -> Unit) {
     val action = rememberSocialAction()
-    var selected by remember { mutableStateOf(room.allowedSpecies.firstOrNull() ?: MascotSpecies.DEFAULT) }
+    var selected by remember { mutableStateOf(room.suggestedEgg) }
     BastaSheet(onDismiss) {
         SheetTitle(stringResource(R.string.social_next_egg_title))
         EggPicker(selected, allowed = { it in room.allowedSpecies }, onSelect = { selected = it }, onLocked = onOpenPaywall)

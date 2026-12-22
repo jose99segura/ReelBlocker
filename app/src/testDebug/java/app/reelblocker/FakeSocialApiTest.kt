@@ -80,9 +80,15 @@ class FakeSocialApiTest {
         assertTrue(room.needsNextEgg)
         assertTrue(room.me!!.userId in room.bestiary.single().memberIds)
         assertEquals("Piso", Me.from(api.me()).stamps.single().roomName)
-        api.nextEgg(id, MascotSpecies.CLASICA)
+        // The room egg is offered first, and the next new one once it was raised.
+        assertEquals(MascotSpecies.HIDRA, room.suggestedEgg)
+        api.nextEgg(id, MascotSpecies.HIDRA)
         assertEquals(0, api.detail(id).nest.nestDays)
+        assertEquals(MascotSpecies.HIDRA, api.detail(id).nest.species)
         assertFalse(api.detail(id).needsNextEgg)
+        api.devSetNestDays(id, 21)
+        assertEquals(MascotSpecies.CLASICA, api.detail(id).suggestedEgg)
+        assertTrue(Me.from(api.me()).stamps.any { it.species == MascotSpecies.HIDRA })
     }
 
     @Test fun `one cheer a day per friend`() = runBlocking<Unit> {

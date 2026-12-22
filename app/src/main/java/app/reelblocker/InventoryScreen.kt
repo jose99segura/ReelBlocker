@@ -65,9 +65,11 @@ internal class BeastEntry(
     val stars: Int,
     /** Current phase when this is the creature being raised now. */
     val activeLevel: MascotLevel?,
-    val activeDays: Int
+    val activeDays: Int,
+    /** The latest time a room of the user raised it; only read for room-only species. */
+    val stamp: Stamp? = null
 ) {
-    val discovered: Boolean get() = collected != null
+    val discovered: Boolean get() = collected != null || stamp != null
     val active: Boolean get() = activeLevel != null
 
     /** Undiscovered species stay unnamed, except the one at home and the new ones we announce. */
@@ -93,7 +95,14 @@ internal fun readBestiary(ctx: android.content.Context): List<BeastEntry> {
             activeDays = streak.count
         )
     }
-    return inPathOrder(beasts, entries.map { it.species })
+    // Last, and only in builds with rooms: elsewhere nobody could ever raise it.
+    val fromRooms = if (!Social.available) emptyList() else MascotSpecies.entries.filter { it.roomOnly }.mapIndexed { i, sp ->
+        BeastEntry(
+            sp, beasts.size + i + 1, collected = null, stars = 0, activeLevel = null, activeDays = 0,
+            stamp = Social.me?.stamps?.filter { it.species == sp }?.maxByOrNull { it.date }
+        )
+    }
+    return inPathOrder(beasts, entries.map { it.species }) + fromRooms
 }
 
 /**
@@ -130,7 +139,7 @@ fun InventoryScreen() {
         onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
     }
 
-    val beasts = remember(refreshKey) { readBestiary(ctx) }
+    val beasts = remember(refreshKey, Social.me) { readBestiary(ctx) }
     var view by rememberSaveable { mutableIntStateOf(0) }
     val scroll = rememberScrollState()
 
@@ -154,7 +163,9 @@ fun InventoryScreen() {
                 .verticalScroll(scroll),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            BestiaryProgress(beasts.count { it.discovered }, beasts.size)
+            // The room creature is extra: nobody needs friends to complete the Bestiary.
+            val own = beasts.filter { !it.species.roomOnly }
+            BestiaryProgress(own.count { it.discovered }, own.size)
             Segmented(
                 options = listOf(stringResource(R.string.bestiary_view_map), stringResource(R.string.bestiary_view_cards)),
                 selected = view,
@@ -251,7 +262,7 @@ private fun BeastCard(beast: BeastEntry, modifier: Modifier, onOpen: (MascotSpec
                     color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f)
                 )
                 if (beast.active) MiniTag(stringResource(R.string.bestiary_active), palette.okContainer, palette.ok)
-                else if (beast.species.isNew && !beast.discovered) {
+                else if (beast.species.isNew && !beast.discovered && !beast.species.roomOnly) {
                     MiniTag(stringResource(R.string.bestiary_new), scheme.primaryContainer, scheme.primary)
                 }
             }
@@ -273,6 +284,10 @@ private fun BeastCard(beast: BeastEntry, modifier: Modifier, onOpen: (MascotSpec
                 fontWeight = FontWeight.Bold
             )
             when {
+                beast.species.roomOnly -> Text(
+                    stringResource(R.string.bestiary_room_only),
+                    style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = scheme.primary
+                )
                 beast.discovered -> StarRow(beast.stars, StreakGold, starSize = 14.dp)
                 else -> Text(
                     text = when {

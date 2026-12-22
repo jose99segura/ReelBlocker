@@ -470,6 +470,7 @@
     <string name="mascot_species_phoenix">Phoenix</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="mascot_species_hydra">Hydra</string>
 
     <!-- ==================== Tip quotes ==================== -->
     <string-array name="tips_quotes">
@@ -646,7 +647,7 @@
     <string name="social_home_waiting">waiting for %1$s</string>
     <string name="social_home_pick_egg">Raised! Choose the next egg</string>
     <string name="social_signin_title">Raise a creature together</string>
-    <string name="social_signin_body">A room, an egg and your friends. On days when most of you stay protected, it grows.</string>
+    <string name="social_signin_body">A room, an egg and your friends. On days when most of you stay protected, it grows. If there are two of you, one is enough.</string>
     <string name="social_signin_optional">Optional: the app works the same without an account.</string>
     <string name="social_signin_shared">Your room sees your name, your mascot, your streak and whether you were protected each day. The server also stores your email and the time you recovered.</string>
     <string name="social_signin_never">Never shared: which apps you use, when, or what you watch.</string>
@@ -682,7 +683,10 @@
     <string name="social_nest_day">Day %1$d of %2$d</string>
     <string name="social_nest_sad">Yesterday didn\'t count, so it\'s a bit down. It doesn\'t lose any days.</string>
     <string name="social_today">Today: %1$d of %2$d</string>
-    <string name="social_today_needed">%1$d needed for the day to count</string>
+    <plurals name="social_today_needed">
+        <item quantity="one">%1$d needed for the day to count</item>
+        <item quantity="other">%1$d needed for the day to count</item>
+    </plurals>
     <string name="social_today_enough">Enough for today to count. Keep it up until midnight.</string>
     <string name="social_state_protected">protected today</string>
     <string name="social_state_pending">no news yet today</string>
@@ -755,6 +759,9 @@
     <string name="bestiary_previous">Previous creature</string>
     <string name="bestiary_pro_species">Pro species</string>
     <string name="bestiary_raised_on">Raised on</string>
+    <string name="bestiary_room_only">Only in rooms</string>
+    <string name="bestiary_hint_room">It only hatches in a room with friends. Pick its egg when you create one.</string>
+    <string name="bestiary_go_rooms">Go to Rooms</string>
     <string name="bestiary_story_locked">Raise it for 21 days to discover its story.</string>
     <string name="bestiary_time">Time won back</string>
     <string name="bestiary_to_raise">Yet to raise</string>
@@ -774,6 +781,7 @@
     <string name="mascot_lore_classic">Nobody knows where it came from. It was the first to stay and wait with you.</string>
     <string name="mascot_lore_dragon">It saves its fire for what matters. It will not waste it on fifteen-second videos.</string>
     <string name="mascot_lore_kitsune">It grows one more tail for every habit it looks after.</string>
+    <string name="mascot_lore_hydra">One head for each friend who stayed.</string>
     <string name="mascot_lore_kraken">It lives so deep that notifications never reach it.</string>
     <string name="mascot_lore_owl">At night, while others scroll, it watches.</string>
     <string name="mascot_lore_phoenix">Every broken streak is another chance to burn.</string>
@@ -843,7 +851,7 @@
     <string name="stats_where_title">Where it stopped you</string>
     <string name="whats_new_bestiary_body">Your creatures on a path, numbered cards and the story of every species.</string>
     <string name="whats_new_bestiary_title">A better Bestiary</string>
-    <string name="whats_new_rooms_body">Raise a creature together. Part of Pro.</string>
+    <string name="whats_new_rooms_body">Raise the Hydra together: it only hatches in rooms. With Pro.</string>
     <string name="whats_new_rooms_title">Rooms with friends</string>
     <string name="whats_new_species_body">Phoenix, Kraken and Kitsune join the Bestiary.</string>
     <string name="whats_new_species_title">Three new creatures</string>

@@ -480,6 +480,7 @@
     <string name="mascot_species_phoenix">Fénix</string>
     <string name="mascot_species_kraken">Kraken</string>
     <string name="mascot_species_kitsune">Kitsune</string>
+    <string name="mascot_species_hydra">Hidra</string>
 
     <!-- ==================== Tip quotes (rotating) ==================== -->
     <string-array name="tips_quotes">
@@ -656,7 +657,7 @@
     <string name="social_home_waiting">falta %1$s</string>
     <string name="social_home_pick_egg">¡Criada! Elegid el siguiente huevo</string>
     <string name="social_signin_title">Criad una criatura juntos</string>
-    <string name="social_signin_body">Una sala, un huevo y tus amigos. Los días en que la mayoría está protegida, crece.</string>
+    <string name="social_signin_body">Una sala, un huevo y tus amigos. Los días en que la mayoría está protegida, crece. Si sois dos, basta con uno.</string>
     <string name="social_signin_optional">Es opcional: la app funciona igual sin cuenta.</string>
     <string name="social_signin_shared">Tu sala ve tu nombre, tu mascota, tu racha y si cada día estuviste protegido. El servidor guarda además tu correo y el tiempo recuperado.</string>
     <string name="social_signin_never">Nunca se comparte qué apps usas, cuándo ni qué ves.</string>
@@ -692,7 +693,10 @@
     <string name="social_nest_day">Día %1$d de %2$d</string>
     <string name="social_nest_sad">Ayer no contó y está un poco triste. No pierde ningún día.</string>
     <string name="social_today">Hoy: %1$d de %2$d</string>
-    <string name="social_today_needed">Hacen falta %1$d para que el día cuente</string>
+    <plurals name="social_today_needed">
+        <item quantity="one">Hace falta %1$d para que el día cuente</item>
+        <item quantity="other">Hacen falta %1$d para que el día cuente</item>
+    </plurals>
     <string name="social_today_enough">Suficiente para que hoy cuente. Aguantad hasta medianoche.</string>
     <string name="social_state_protected">protegido hoy</string>
     <string name="social_state_pending">sin noticias hoy</string>
@@ -768,6 +772,9 @@
     <string name="bestiary_previous">Criatura anterior</string>
     <string name="bestiary_pro_species">Especie Pro</string>
     <string name="bestiary_raised_on">Criada el</string>
+    <string name="bestiary_room_only">Solo en salas</string>
+    <string name="bestiary_hint_room">Solo nace en una sala con amigos. Elige su huevo al crearla.</string>
+    <string name="bestiary_go_rooms">Ir a Salas</string>
     <string name="bestiary_story_locked">Críala 21 días para descubrir su historia.</string>
     <string name="bestiary_time">Tiempo recuperado</string>
     <string name="bestiary_to_raise">Por criar</string>
@@ -787,6 +794,7 @@
     <string name="mascot_lore_classic">Nadie sabe de dónde vino. Fue la primera en quedarse a esperar contigo.</string>
     <string name="mascot_lore_dragon">Guarda su fuego para lo importante. No lo gasta en vídeos de quince segundos.</string>
     <string name="mascot_lore_kitsune">Le crece una cola por cada hábito que cuida.</string>
+    <string name="mascot_lore_hydra">Una cabeza por cada amigo que se quedó.</string>
     <string name="mascot_lore_kraken">Vive tan hondo que no le llegan las notificaciones.</string>
     <string name="mascot_lore_owl">De noche, cuando otros deslizan, él observa.</string>
     <string name="mascot_lore_phoenix">Cada racha rota es otra oportunidad de arder.</string>
@@ -856,7 +864,7 @@
     <string name="stats_where_title">Dónde te frenó</string>
     <string name="whats_new_bestiary_body">Tus criaturas en un camino, fichas numeradas y la historia de cada especie.</string>
     <string name="whats_new_bestiary_title">Un Bestiario mejor</string>
-    <string name="whats_new_rooms_body">Criad una criatura juntos. Con Pro.</string>
+    <string name="whats_new_rooms_body">Criad juntos la Hidra, que solo nace en salas. Con Pro.</string>
     <string name="whats_new_rooms_title">Salas con amigos</string>
     <string name="whats_new_species_body">Fénix, Kraken y Kitsune llegan al Bestiario.</string>
     <string name="whats_new_species_title">Tres criaturas nuevas</string>

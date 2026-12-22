@@ -66,7 +66,22 @@ enum class MascotSpecies(
         displayNameRes = R.string.mascot_species_kitsune,
         accentTint = Color(0xFFB14CF0),
         tier = Tier.PRO
+    ),
+
+    /** Hatches only in rooms with friends; see [roomOnly]. Placeholder art too. */
+    HIDRA(
+        id = "hidra",
+        displayNameRes = R.string.mascot_species_hydra,
+        accentTint = Color(0xFF17A2A2),
+        tier = Tier.PRO
     );
+
+    /**
+     * Never hatches for one user alone, so it is outside the personal pool,
+     * its count and its stars. Raising it in a room leaves a stamp, and the
+     * stamp is what discovers it in the Bestiary.
+     */
+    val roomOnly: Boolean get() = this == HIDRA
 
     /** One line of story, shown on the creature's page once discovered. */
     @get:androidx.annotation.StringRes
@@ -80,6 +95,7 @@ enum class MascotSpecies(
             FENIX -> R.string.mascot_lore_phoenix
             KRAKEN -> R.string.mascot_lore_kraken
             KITSUNE -> R.string.mascot_lore_kitsune
+            HIDRA -> R.string.mascot_lore_hydra
         }
 
     val isPro: Boolean get() = tier == Tier.PRO
@@ -142,6 +158,12 @@ enum class MascotSpecies(
             MascotLevel.HATCHLING -> R.drawable.mascot_kitsune_hatchling
             MascotLevel.ADULT -> R.drawable.mascot_kitsune_adult
         }
+        HIDRA -> when (level) {
+            MascotLevel.EGG -> R.drawable.mascot_hidra_egg
+            MascotLevel.CRACKING -> R.drawable.mascot_hidra_cracking
+            MascotLevel.HATCHLING -> R.drawable.mascot_hidra_hatchling
+            MascotLevel.ADULT -> R.drawable.mascot_hidra_adult
+        }
     }
 
     /** Huevo (nivel EGG) de la especie. Atajo de [spriteRes]. */
@@ -155,15 +177,18 @@ enum class MascotSpecies(
         val DEFAULT: MascotSpecies = CLASICA
 
         /** The species added in 4.0. */
-        val NEW_IN_40: Set<MascotSpecies> get() = setOf(FENIX, KRAKEN, KITSUNE)
+        val NEW_IN_40: Set<MascotSpecies> get() = setOf(FENIX, KRAKEN, KITSUNE, HIDRA)
 
         /**
-         * Species that exist for the user: every entry, minus the 4.0 ones while
+         * Species one user can raise: every entry but the room-only one, minus the 4.0 ones while
          * [Features.NEW_SPECIES] is off. Use this, not `entries`, for pools,
          * counts and grids; `fromIdOrNull` still parses every id.
          */
         fun available(newSpecies: Boolean = Features.NEW_SPECIES): List<MascotSpecies> =
-            entries.filter { newSpecies || it !in NEW_IN_40 }
+            entries.filter { !it.roomOnly && (newSpecies || it !in NEW_IN_40) }
+
+        /** Eggs a room can pick, the one that only hatches there first. */
+        fun forRooms(): List<MascotSpecies> = entries.filter { it.roomOnly } + available()
 
         fun freeSpecies(): List<MascotSpecies> = available().filter { it.tier == Tier.FREE }
         fun proSpecies(): List<MascotSpecies> = available().filter { it.tier == Tier.PRO }

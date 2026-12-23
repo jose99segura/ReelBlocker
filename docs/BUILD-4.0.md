@@ -10,6 +10,10 @@ Clickable reference for every screen: `docs/mockups/prototype-4.0.html` (build w
 - **Branch:** work on `master` in small commits, one milestone step per commit. On the 2 Jan freeze,
   cut `release/4.0` (worktree `C:\Personal Dev\ReelBlocker-4.0`) and only fix there.
   `release/3.0` stays as the hotfix line for what is live until 4.0 ships.
+- **No 3.0.2 release (decided 2026-12-22):** its fixes ship in 4.0, which already has them (Founder
+  dates computed from the cutoff, `java.time` on Android 7, monthly price 3,99 €). Until 4.0 is out,
+  3.0.1 keeps the old December dates, announces 2,99 €/month and fails on Android 7.0/7.1.
+  `release/3.0` still holds a ready 3.0.2 in case 4.0 slips.
 - **Everything new behind a flag** in one place, so any piece can be switched off at freeze without
   touching code paths:
 
@@ -113,6 +117,16 @@ the app against the real server. Differences from the table below:
 - HTTP uses `HttpURLConnection` like `HintConfig`, no OkHttp.
 - `local.properties` needs `social.apiUrl` and `google.webClientId` (the *web* OAuth client id).
   Missing either: debug uses `FakeSocialApi`, release hides everything social (`SocialBackend`).
+- Server live at `https://api.bastareels.com` since 2026-12-23 (runbook in `basta-api/docs/DEPLOY.md`).
+  Tested the same day from Basta Dev on the Pixel: Google sign-in, profile, the Pro check (refused, then
+  accepted after a one-month promotional `pro` granted to Jose's account until 2027-01-23), creating a
+  room and syncing days. Still untested: a second member joining, cheers, a day settling, invite links
+  in a release build. Google let in an account that was not a listed test user.
+- Google sign-in set up 2026-12-23 in Google Cloud project `basta-518608`: consent screen (external,
+  **testing mode**) and three OAuth clients: web (server), Android `app.reelblocker` with the Play
+  app signing SHA-1, Android `app.reelblocker.debug` with the debug SHA-1. A release build signed
+  locally with the upload key has no client: test sign-in with Basta Dev or a Play internal track.
+  Before launch: publish the consent screen (Público → Publicar app).
 - Signing out does **not** call `Purchases.logOut()`: it would start an anonymous RevenueCat user
   and take Pro away on that phone. `Premium.linkAccount` moves the purchase on sign-in.
 - The app keeps a 7-day protected log (`SocialDays`) because `Streak` only stores a counter.
@@ -141,7 +155,17 @@ Point the app at `api.bastareels.com`; two phones (or phone + emulator) run the 
 in the plan §9 with the fake clock. **2 Jan: freeze** — anything not solid flips its `Features`
 flag off (fallback: social in 4.0.1).
 
-## M5 — Subscription (blocked on Jose: RevenueCat)
+## M5 — Subscription (waiting for Google to accept the service account)
+
+**Set up 2026-12-23:** Play subscriptions `basta_pro_monthly` (base plan `monthly`) and
+`basta_pro_annual` (base plan `annual`) are active. RevenueCat project "Basta!" has the Play app,
+the three products, entitlement `pro` and the current offering `default`. The public key is in
+`local.properties`. Play adds VAT on top of the price typed in: 3,30 € and 16,52 € were entered to
+get 3,99 € and 19,99 € in Spain. Google Cloud project `basta-518608`,
+service account `revenuecat`, invited in Play for this app only; its JSON is saved in RevenueCat.
+Product checks pass; "Can validate subscription purchases" still fails (Google takes up to 36 h:
+check again from 24 Dec, evening of the 25th at the latest). If it still fails then, grant the
+permissions account-wide. **Still missing:** that check, "Connect to Google" (step 8), test purchase.
 
 `docs/MONETIZATION-2027.md` steps 1–7 by Jose, then: `revenuecat.apiKey` in `local.properties`,
 paywall per prototype (yearly preselected, new beasts first in the perks), Founder → subscription
@@ -160,10 +184,9 @@ release notes ×6 · licence-tester purchases · signed bundle from `release/4.0
 
 | By | What | Unblocks |
 |---|---|---|
-| 23 Dec | RevenueCat + subscriptions active in Play | M5, any release build from master |
-| 24 Dec | OK for Coolify app, DNS record, `basta_prod` | M2 deploy |
+| 25 Dec | Nothing to do: re-check the RevenueCat credentials (Google delay) | M5, any release build from master |
 | Before deploy | RevenueCat secret key (`sk_…`) for the server, set only in Coolify | Pro eggs in rooms |
-| 24 Dec | Google Cloud OAuth client (Android, `app.reelblocker`, release + upload SHA-1) | M3 sign-in on a real build |
+| Before launch | Publish the Google consent screen (OAuth clients done 23 Dec) | M3 sign-in for everyone |
 | 24 Dec | The three species (names + concept) | M1 final names/strings |
 | 28 Dec | Final art for the three | M1 done |
 | 1 Jan | The Hydra: name and 4 final webps | keeping it in 4.0 (see M1) |
